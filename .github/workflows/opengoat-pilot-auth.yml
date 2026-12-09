@@ -1,0 +1,143 @@
+name: OpenGoat pilot authorization
+on:
+  push:
+    branches: [infra/opengoat-pilot-auth]
+permissions: {}
+concurrency:
+  group: opengoat-pilot-auth
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OG_AUTO_UPDATE: '0'
+      OG_RUNTIME: docker
+      OG_MODEL: ChatGPT-Dot
+      OG_HARNESS: chatgpt-dot
+    steps:
+      - name: Install official client and judge
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          og_dir="$(mktemp -d "$RUNNER_TEMP/og-pilot.XXXXXXXX")"
+          mkdir "$og_dir/home"
+          echo "OG_HOME=$og_dir" >> "$GITHUB_ENV"
+          export OG_HOME="$og_dir" HOME="$og_dir/home"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 2 --max-time 120 \
+            -o "$og_dir/og.pyz" \
+            https://github.com/open-goat/homebrew-tap/releases/download/og-v2.3.16/og-2.3.16.pyz
+          printf '%s  %s\n' 06cda07dd8d9d82db6b6bee347737d3cbbe0256d1785b39a5e779c03e7e6f39b "$og_dir/og.pyz" | sha256sum --check
+          python3 -I "$og_dir/og.pyz" setup
+      - name: Prepare encrypted one-time OpenGoat link
+        id: authlink
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export HOME="$OG_HOME/home" BROWSER="false"
+          unset DISPLAY WAYLAND_DISPLAY
+          rc=0
+          python3 -I "$OG_HOME/og.pyz" --json auth login --with github --browser --wait 0 --agent-name eclaire-pilot >"$OG_HOME/login-output.json" 2>"$OG_HOME/login-stderr" || rc=$?
+          if [ "$rc" -ne 4 ]; then
+            echo "OpenGoat did not issue a pending browser authorization (exit $rc)." >&2
+            exit 1
+          fi
+          cat >"$OG_HOME/public.pem" <<'PEM'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyW1dQ64I6NrOZrytlI4w
+          wpP7zOUl4L4Jp99I96NOsIPyv5IHpjD5PJwOZShsSycF8gRfPYw2aGnIkIVIW7e5
+          z3eV+I+rJNxcYDuM7CG/uvKpcrdYqhwMk9FdN3TDRG9H0eBiN80CQhjB4BCbhK7i
+          GlzuNIGx8fPCx8aQgqByiLUQYLEMxJeNYRry/C1yIzHDod+p8nzzF0iZTfhjjVHe
+          b8KVyocfPhfBf8rs9Kn9IGd61b/OkPtSrhl1v+TCkuLlgSRO9yHkx045EcTThVYl
+          3aenGAzezxiF7KSGZcLzg3hjEM2UNJcQCquQfgjg8PSzsxKR16ymIYZ1GUr/MzHy
+          sQIJj6F+PgccHUCXQiRR64ufk6GuejCCxgEC1VFwiokF0MB4jVHbhpAtxO66y/mJ
+          c70/7x6KjFQRZMYQAgIr+Q6EjF9dhOYsvQZwCE4l1746y9nIl57Zp/UPdRVLrQjm
+          oa+W9nRtUVo9huUYl7RihGa3u/0hmVdmR6ZCVe7d/YS7AgMBAAE=
+          -----END PUBLIC KEY-----
+          PEM
+          python3 -I - "$OG_HOME/login.json" <<'PY' | openssl pkeyutl -encrypt -pubin -inkey "$OG_HOME/public.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 >"$OG_HOME/cipher.bin"
+          import json, sys, time
+          from urllib.parse import urlsplit
+          d = json.load(open(sys.argv[1]))
+          link = d.get("url", "")
+          u = urlsplit(link)
+          if (u.scheme, u.netloc) != ("https", "opengoat.com") or not u.path.startswith("/identity/") or len(link) > 300 or not link.isascii() or any(ord(c) < 33 for c in link):
+              sys.exit("Unexpected authorization origin or format")
+          if d.get("with") != "github" or d.get("expires_at", 0) <= time.time() * 1000:
+              sys.exit("Authorization already expired or not a GitHub authorization")
+          sys.stdout.write(link)
+          PY
+          python3 -I - "$OG_HOME/cipher.bin" "$GITHUB_OUTPUT" <<'PY'
+          import base64, pathlib, sys
+          b = base64.urlsafe_b64encode(pathlib.Path(sys.argv[1]).read_bytes()).decode().rstrip("=")
+          if len(b) != 512:
+              sys.exit("Bad encrypted link size")
+          with open(sys.argv[2], "a", encoding="ascii") as f:
+              for i, size in enumerate((b[:171], b[171:342], b[342:]), 1):
+                  f.write(f"piece{i}={size}\n")
+          PY
+          printf '%s\n' 'OpenGoat authorization handoff. No credential is stored in this artifact.' >"$OG_HOME/public-notice.txt"
+      - name: Publish encrypted handoff segment 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: og-pilot-link-1-${{ steps.authlink.outputs.piece1 }}
+          path: ${{ env.OG_HOME }}/public-notice.txt
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Publish encrypted handoff segment 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: og-pilot-link-2-${{ steps.authlink.outputs.piece2 }}
+          path: ${{ env.OG_HOME }}/public-notice.txt
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Publish encrypted handoff segment 3
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: og-pilot-link-3-${{ steps.authlink.outputs.piece3 }}
+          path: ${{ env.OG_HOME }}/public-notice.txt
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Verify the authorized account without reserving a task
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export HOME="$OG_HOME/home"
+          found=0
+          for i in $(seq 1 74); do
+            rc=0
+            python3 -I "$OG_HOME/og.pyz" --json auth status >"$OG_HOME/status.json" 2>"$OG_HOME/status-stderr" || rc=$?
+            if [ "$rc" -eq 0 ]; then
+              python3 -I - "$OG_HOME/status.json" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          if not (d.get("signed_in") is True and d.get("auth") == "github" and d.get("display", "").lstrip("@").lower() == "goldaj"):
+              sys.exit("The authorized account is not the expected GitHub account")
+          PY
+              found=1
+              break
+            fi
+            if ! [ "$rc" -eq 4 ]; then echo "Authorization failed or expired (exit $rc)."; exit 1; fi
+            sleep 10
+          done
+          if [ "$found" -ne 1 ]; then echo 'Authorization timed out.'; exit 1; fi
+          python3 -I "$OG_HOME/og.pyz" --json status --hub pnp >"$OG_HOME/hub-status.json" 2>"$OG_HOME/hub-status-stderr"
+          printf '%s\n' SIGNED_IN_GOLDAJ_AND_JUDGE_IMAGE_INSTALLED
+      - name: Detach ephemeral OpenGoat session
+        if: always() && env.OG_HOME != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$OG_HOME/home"
+          if test -f "$OG_HOME/og.pyz" && test -f "$OG_HOME/account.json"; then
+            if ! python3 -I "$OG_HOME/og.pyz" --json auth logout >"$OG_HOME/logout.json" 2>"$OG_HOME/logout-stderr"; then
+              echo 'OpenGoat could not confirm detaching this ephemeral session.' >&2
+              exit 1
+            fi
+          fi
