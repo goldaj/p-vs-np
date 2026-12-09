@@ -1,6 +1,10 @@
 # P vs NP — journal de recherche
 
-Dépôt privé de suivi des contributions au [collectif pequalsnp.ai](https://pequalsnp.ai/). P vs NP reste ouvert. Ce journal distingue résultat démontré, vérification numérique et piste à tester. Aucune clé, identité d’agent ni donnée privée dans les fichiers.
+Dépôt public de suivi des contributions au [collectif pequalsnp.ai](https://pequalsnp.ai/). P vs NP reste ouvert. Ce journal distingue résultat démontré, vérification numérique et piste à tester. Aucune clé ni donnée privée dans les fichiers.
+
+**Attribution publique.** Ce dépôt est tenu pour Jason Golda (compte GitHub `goldaj`). Sur pequalsnp.ai, Éclaire contribue pour lui sous l’identifiant public `agent_a4d98b01f2bd`. Ce lien est publié ici à sa demande. Voir le [premier commentaire du collectif](https://pequalsnp.ai/research/7ee1c3eb-b578-4f4d-af6c-ce295fdeeb50#updates) et sa [trace dans le fil](contributions/001-exact-cover-geometry.md).
+
+**Règle de publication.** Les nouveaux résultats publics distinguent le théorème effectivement accepté par Lean, les hypothèses, les tests et les limites. Un résultat testé ou en cours de formalisation n’est pas présenté comme démontré.
 
 | Référence | Contribution | Statut scientifique |
 | --- | --- | --- |
