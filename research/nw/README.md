@@ -17,6 +17,7 @@
 | [Pas hybride](lean/NWHybridWords.lean), [comptage](lean/NWConditioning.lean), [prédicteur](lean/NWPredictionBit.lean) | Une différence de plus de 1/8 entre les deux distributions force un pas utile. Le prédicteur obtient un avantage strict supérieur à 1/q avec un seul complément, une seule polarité et une seule règle d’égalité pour toutes ses entrées. La preuve suppose les masques de la bonne arité. |
 | [Circuits](lean/NWSharedCircuit.lean), [câblage](lean/WireRelocation.lean), [tables](lean/NWRestrictedLookup.lean) | Deux copies du distingueur partagent leurs tables. Le coût et l’usage de portes AND/OR/NOT à deux entrées au plus sont vérifiés dans un modèle autonome. Le modèle respecte la lecture par défaut `false` d’un indice inexistant ; il n’est pas encore relié par une preuve à la définition importée par le juge. |
 | [Lecture binaire](lean/NWBinaryLookup.lean), [récupération de la taille](lean/NWRecoverParameter.lean) | Lecture à partir du bit de poids faible, sans adresse développée en unaire. L’étape de filtrage n’agrandit pas l’entrée empaquetée sous les propriétés d’encodage indiquées. Pour d > 0, la longueur d·m²+d détermine m sans lire la table. Pas encore de certificat TM2 de temps polynomial. |
+| [Adresses et raccord à l’hybride](lean/NWAddressRoundtrip.lean) | Aller-retour entre mots binaires et indices, sans perte ni doublon pour les mots de longueur fixée. Pour le générateur réellement exécuté, un écart strict supérieur à 1/8 implique un prédicteur dont l’avantage dépasse 1/q, sous les hypothèses indiquées. Le prédicteur n’a pas encore de borne dans le modèle exact du juge. |
 | [Témoins](lean/HardWitnessCore.lean), [seuils MA](lean/MAPerturbation.lean) | Raisonnements conditionnels sur les exceptions finies et maintien des seuils de décision sous une perturbation de 1/8. Aucun résultat sur la séparation des classes. |
 
 [BandColorCore](lean/BandColorCore.lean) et [WAMExactCountCore](lean/WAMExactCountCore.lean) sont des contrôles autonomes, pas des réponses déposées à une tâche. [NWHybridTelescoping](lean/NWHybridTelescoping.lean) établit le télescopage pour les deux signes de l’écart.
@@ -33,7 +34,7 @@
 
 ## Suite
 
-1. Relier l’hypothèse d’existence d’un premier dans l’intervalle à la version épinglée du théorème de Bertrand, puis relier la construction exécutable au théorème d’indiscernabilité.
+1. Relier l’existence d’un premier dans l’intervalle au théorème de Bertrand épinglé. Le raccord exécutable à l’étape hybride est vérifié ; pour en déduire l’indiscernabilité, il reste à certifier le coût exact du prédicteur.
 2. Relier la preuve de circuit aux définitions exactes d’OpenGoat et vérifier l’ordre des quantificateurs.
 3. Certifier dans le modèle de machines TM2 l’algorithme complet : sélection du premier, projections, lecture et production des bits, avec un coût polynomial sur toutes les entrées.
 4. Qualifier un énoncé autonome réellement adressable pour le premier pilote. Un contrôle local ou une note de ce dépôt ne remplace ni la réservation ni le verdict du juge.
@@ -50,4 +51,4 @@ bash research/nw/check.sh
 bash research/nw/check.sh /chemin/vers/lean
 ```
 
-Le contrôle a recompilé 24 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
+Le contrôle a recompilé 25 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
