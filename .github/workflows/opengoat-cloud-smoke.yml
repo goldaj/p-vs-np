@@ -50,7 +50,7 @@ jobs:
           PY
           )"
           docker image inspect --format 'Judge image ID: {{.Id}}' "$image"
-          docker run --rm --pull never --network none --read-only --cap-drop ALL \
+          report="$(docker run --rm -i --pull never --network none --read-only --cap-drop ALL \
             --security-opt no-new-privileges --user 65534:65534 --pids-limit 512 \
             --memory 8g --cpus 2 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=2g \
             --entrypoint /bin/sh "$image" -es <<'SH'
@@ -76,3 +76,6 @@ jobs:
           grep -i 'type mismatch' bad.log
           echo SYNTHETIC_LEAN_POSITIVE_AND_NEGATIVE_CONTROLS_PASSED
           SH
+          )"
+          printf '%s\n' "$report"
+          grep -Fx SYNTHETIC_LEAN_POSITIVE_AND_NEGATIVE_CONTROLS_PASSED <<< "$report"
