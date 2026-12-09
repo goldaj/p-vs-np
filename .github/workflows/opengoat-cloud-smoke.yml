@@ -32,7 +32,7 @@ jobs:
           docker info --format 'Docker server: memory={{.MemTotal}} cpus={{.NCPU}}'
           df -h /var/lib/docker
           python3 -I "$RUNNER_TEMP/og.pyz" setup
-      - name: Smoke-test the image with the checker's isolation
+      - name: Exercise Lean with synthetic positive and negative controls
         shell: bash
         run: |
           set -euo pipefail
@@ -53,4 +53,26 @@ jobs:
           docker run --rm --pull never --network none --read-only --cap-drop ALL \
             --security-opt no-new-privileges --user 65534:65534 --pids-limit 512 \
             --memory 8g --cpus 2 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=2g \
-            --entrypoint /bin/sh "$image" -ec 'test "$(id -u)" = 65534; test -w /tmp; test ! -w /; echo ISOLATED_JUDGE_IMAGE_STARTED'
+            --entrypoint /bin/sh "$image" -es <<'SH'
+          test "$(id -u)" = 65534
+          test -w /tmp
+          test ! -w /
+          cd /tmp
+          lean_bin="$(command -v lean || true)"
+          if [ -z "$lean_bin" ] || ! "$lean_bin" --version; then
+            lean_bin="$(find /opt /usr/local /home /root /app -type f -path '*/bin/lean' -print 2>/dev/null | sort | head -n 1)"
+          fi
+          test -n "$lean_bin"
+          "$lean_bin" --version
+          printf '%s\n' 'theorem smoke_true : True := True.intro' '#print axioms smoke_true' > Good.lean
+          printf '%s\n' 'theorem smoke_false : False := True.intro' > Bad.lean
+          "$lean_bin" Good.lean > good.log 2>&1 || { cat good.log; exit 1; }
+          cat good.log
+          grep -F 'does not depend on any axioms' good.log
+          if "$lean_bin" Bad.lean > bad.log 2>&1; then
+            echo 'Unexpectedly accepted a deliberately false theorem'; exit 1
+          fi
+          cat bad.log
+          grep -i 'type mismatch' bad.log
+          echo SYNTHETIC_LEAN_POSITIVE_AND_NEGATIVE_CONTROLS_PASSED
+          SH
