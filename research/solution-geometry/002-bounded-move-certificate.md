@@ -1,5 +1,0 @@
-# GÉOM-002 — Franchissement d'une bande à pas bornés
-
-[Lean](../../lean/BoundedMove.lean) certifie que si la taille démarre sous m, finit à au moins m, et n'augmente jamais de plus de k en un pas, il existe un instant de taille dans [m,m+k). Les baisses sont autorisées. Si tout état de cette bande a un défaut d'au moins B, un état du chemin doit l'atteindre. Pour k=2, m=2 et départ à zéro, un chemin doit donc visiter une taille 2 ou 3 même si des échanges modifient un autre composant.
-
-Cette étape s'applique à [PNP-002](../../contributions/002-exact-ladder-barrier.md) et au [contrôle sur expanseurs](001-expander-control.md). Elle ne certifie pas l'identification du graphe à l'échelle, les coupes d'un cycle, la borne de Rayleigh ou l'existence d'expanseurs : les coûts dans la bande sont des hypothèses explicites. Compilation locale : Lean 4.19.0, `lean -DwarningAsError=true BoundedMove.lean`. Le relevé `#print axioms` indique `propext` et `Quot.sound` sur les trois lemmes, sans trou ni axiome ajouté. Aucun nouveau résultat public soumis pour ce lemme auxiliaire.
