@@ -12,6 +12,7 @@
 | [Résidus des lignes](lean/NWBoundedResidue.lean) | Pour au plus p lignes, la conversion en résidus modulo p est injective. Une borne sur des racines distinctes suffit donc à borner le recouvrement, sans compter plusieurs fois la même racine. |
 | [Borne de recouvrement](lean/NWSyntheticRoot.lean) | Pour deux listes distinctes de k coefficients, les masques partagent au plus k−1 bits si les lignes sont distinctes modulo p et si le modulo vérifie la loi de simplification des produits. La preuve retire une racine à chaque division synthétique. Le module de grille à module premier déduit cette loi de la primalité. |
 | [Grille à module premier](lean/NWPrimeGrid.lean) | Un premier satisfait la simplification requise, y compris pour les différences signées. Une recherche bornée trouve ce premier si l’intervalle en contient un. Lean vérifie ensuite le nombre de bits par masque, leur longueur exacte après remplissage et le recouvrement maximal de 2a pour les paramètres de C3. L’existence du premier dans l’intervalle reste une hypothèse explicite de cette version autonome. |
+| [Générateur exécutable](lean/NWExecutable.lean) | Calcule la taille à partir de la graine, choisit le premier, forme les masques et lit la table bit par bit. Lean vérifie la longueur et la valeur de chaque bit sous l’hypothèse d’un premier dans l’intervalle. La longueur de sortie est bornée même sur entrée mal formée. Cela ne prouve ni le temps TM2 ni l’indiscernabilité du générateur complet. |
 | [Tirages](lean/NWSeedSplit.lean), [recouvrement](lean/NWOverlap.lean), [bits ignorés](lean/NWPrefix.lean) | La scission d’une graine respecte l’ordre et les comptes exacts des mots binaires. Une fois le complément fixé, un autre masque ne lit que les coordonnées communes. Cela ne construit pas encore la famille algébrique de masques. |
 | [Pas hybride](lean/NWHybridWords.lean), [comptage](lean/NWConditioning.lean), [prédicteur](lean/NWPredictionBit.lean) | Une différence de plus de 1/8 entre les deux distributions force un pas utile. Le prédicteur obtient un avantage strict supérieur à 1/q avec un seul complément, une seule polarité et une seule règle d’égalité pour toutes ses entrées. La preuve suppose les masques de la bonne arité. |
 | [Circuits](lean/NWSharedCircuit.lean), [câblage](lean/WireRelocation.lean), [tables](lean/NWRestrictedLookup.lean) | Deux copies du distingueur partagent leurs tables. Le coût et l’usage de portes AND/OR/NOT à deux entrées au plus sont vérifiés dans un modèle autonome. Le modèle respecte la lecture par défaut `false` d’un indice inexistant ; il n’est pas encore relié par une preuve à la définition importée par le juge. |
@@ -32,7 +33,7 @@
 
 ## Suite
 
-1. Relier l’hypothèse d’existence d’un premier dans l’intervalle à la version épinglée du théorème de Bertrand, et brancher le générateur sur la construction vérifiée.
+1. Relier l’hypothèse d’existence d’un premier dans l’intervalle à la version épinglée du théorème de Bertrand, puis relier la construction exécutable au théorème d’indiscernabilité.
 2. Relier la preuve de circuit aux définitions exactes d’OpenGoat et vérifier l’ordre des quantificateurs.
 3. Certifier dans le modèle de machines TM2 l’algorithme complet : sélection du premier, projections, lecture et production des bits, avec un coût polynomial sur toutes les entrées.
 4. Qualifier un énoncé autonome réellement adressable pour le premier pilote. Un contrôle local ou une note de ce dépôt ne remplace ni la réservation ni le verdict du juge.
@@ -49,4 +50,4 @@ bash research/nw/check.sh
 bash research/nw/check.sh /chemin/vers/lean
 ```
 
-Le contrôle a recompilé 23 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
+Le contrôle a recompilé 24 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
