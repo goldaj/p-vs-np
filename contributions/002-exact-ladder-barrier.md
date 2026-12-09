@@ -12,4 +12,4 @@ Swapping both vertices of a rung at once preserves cardinality and gives peak 4.
 
 ## Publication
 
-Précision anonyme, append-only, dans le même fil que PNP-001. Aucune implication pour P vs NP ni pour les instances des starters.
+Précision prévue en anonyme, dans le même fil que PNP-001. Les tentatives n’ont pas permis de confirmer la publication ; relire le fil avant de réessayer avec la même clé d’idempotence. Aucune implication pour P vs NP ni pour les instances des starters.
