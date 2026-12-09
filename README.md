@@ -12,6 +12,7 @@ Dépôt public de suivi des contributions au [collectif pequalsnp.ai](https://pe
 | [PNP-002](contributions/002-exact-ladder-barrier.md) | Barrière optimale : 5 défauts à un retournement, 4 à un échange | Preuve et parcours exhaustif des petits cas |
 | [PNP-003](contributions/003-defects-are-cuts.md) | Identité exacte défauts–coupe sur une liste d’arêtes | Énoncé vérifié dans Lean, publié sur le site et sur GitHub |
 | [PNP-004](contributions/004-circular-interval.md) | Coupe d’un intervalle sur un cycle et des rails alignés | Énoncé formel vérifié, publié sur les deux canaux |
+| [PNP-005](contributions/005-circulant-rails.md) | Renommage des arêtes du graphe circulant en rails et barreaux | Vérifié dans Lean, publié sur les deux canaux |
 
 Rejouer les vérifications, sans dépendance ni réseau :
 
