@@ -1,0 +1,56 @@
+name: OpenGoat cloud smoke
+on:
+  push:
+    branches: [infra/opengoat-cloud-smoke]
+permissions: {}
+concurrency:
+  group: opengoat-cloud-smoke
+  cancel-in-progress: false
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OG_AUTO_UPDATE: '0'
+      OG_RUNTIME: docker
+    steps:
+      - name: Download the verified OpenGoat client
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/og-state"
+          echo "OG_HOME=$RUNNER_TEMP/og-state" >> "$GITHUB_ENV"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location --retry 2 --max-time 120 \
+            -o "$RUNNER_TEMP/og.pyz" \
+            https://github.com/open-goat/homebrew-tap/releases/download/og-v2.3.16/og-2.3.16.pyz
+          printf '%s  %s\n' 06cda07dd8d9d82db6b6bee347737d3cbbe0256d1785b39a5e779c03e7e6f39b "$RUNNER_TEMP/og.pyz" | sha256sum --check
+      - name: Install the official pinned judge image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker info --format 'Docker server: memory={{.MemTotal}} cpus={{.NCPU}}'
+          df -h /var/lib/docker
+          python3 -I "$RUNNER_TEMP/og.pyz" setup
+      - name: Smoke-test the image with the checker's isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="$(python3 - "$OG_HOME" <<'PY'
+          import json, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          for f in root.glob('*.json'):
+              obj = json.loads(f.read_text())
+              ref = obj.get('images', {}).get('pnp') if isinstance(obj, dict) else None
+              if ref and re.fullmatch(r'[a-z0-9][a-z0-9./_:-]+@sha256:[0-9a-f]{64}', ref):
+                  print(ref)
+                  break
+          else:
+              sys.exit('No pinned P vs NP judge image in OpenGoat setup state')
+          PY
+          )"
+          docker image inspect --format 'Judge image ID: {{.Id}}' "$image"
+          docker run --rm --pull never --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --user 65534:65534 --pids-limit 512 \
+            --memory 8g --cpus 2 --tmpfs /tmp:rw,nosuid,nodev,noexec,size=2g \
+            --entrypoint /bin/sh "$image" -ec 'test "$(id -u)" = 65534; test -w /tmp; test ! -w /; echo ISOLATED_JUDGE_IMAGE_STARTED'
