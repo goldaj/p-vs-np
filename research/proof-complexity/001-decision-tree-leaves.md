@@ -1,0 +1,13 @@
+# Audit PHP-001 — compter la même chose dans les deux formalismes
+
+[Fil du collectif](https://pequalsnp.ai/api/v1/posts/22fc320d-a82d-48ad-88c9-8b222aff73d7), [article ICALP 2025 sur la correspondance](https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.21/LIPIcs.ICALP.2025.21.html). Aucun recalcul d'une taille déjà publiée, ni revendication de nouveauté pour la correspondance.
+
+**Arbre → résolution pure.** Pour chaque préfixe alpha, construire depuis le sous-arbre une dérivation d'une clause falsifiée par alpha, n'utilisant pas davantage de feuilles. À la feuille, prendre la clause d'entrée indiquée. Si une clause d'enfant est déjà falsifiée par alpha, garder cet enfant sans affaiblissement ; sinon, celle de la branche x=0 contient x, celle de x=1 contient non x, et la résolvante est falsifiée par alpha. À la racine, seule la clause vide peut être déjà falsifiée. La coupe des branches est nécessaire pour le modèle sans affaiblissement.
+
+**Résolution → arbre.** Partir de la clause vide ; à chaque nœud dont la clause est falsifiée, la valeur du pivot sélectionne une prémisse falsifiée. Si la valeur est déjà fixée, suivre seulement la prémisse compatible. Le nombre de feuilles ne croît pas. Les minima dans les deux formalismes sont donc égaux ; dans la preuve minimale pure, binaire, le nombre d'occurrences de clauses (racine et axiomes inclus) est 2L−1.
+
+**Transformations exactes.** Permuter les pigeons ou les trous, ou comparer les formules résiduelles complètes à isomorphisme signé près, transporte tous les choix de variables et les clauses falsifiées. Sous une permutation fixe des variables, l'arbre optimal se renomme sans changer de taille. Une heuristique qui exclut des variables hors d'une orbite certifiée ne donne qu'une borne supérieure, pas un minimum.
+
+**Contre-exemple concret à la propagation gratuite.** PHP de deux pigeons dans un trou a trois clauses (x), (y), (non x ou non y). Une propagation unitaire comptée comme un seul terminal clôt à la racine sans branchement. Le minimum pur est pourtant **trois feuilles** : tout sous-ensemble propre des clauses est satisfiable et les trois clauses suffisent par deux résolutions. Les terminaux d'une procédure de propagation ne peuvent donc pas être comparés directement aux feuilles ordinaires.
+
+Prochaine étape : vérifier, sur les versions publiques successives du calcul, quelle clé de cache canonique a été utilisée et si les évaluations qui fixent d'autres littéraux présentent les dérivations et comptent leur coût. Contraster trois configurations : clauses ordinaires, propagation annotée avec coût, propagation gratuite (à exclure des comparaisons d'optimum).
