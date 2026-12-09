@@ -16,7 +16,7 @@ jobs:
       OG_MODEL: ChatGPT-Dot
       OG_HARNESS: chatgpt-dot
     steps:
-      - name: Install official client and judge
+      - name: Install the official pinned OpenGoat client
         shell: bash
         run: |
           set -euo pipefail
@@ -29,7 +29,6 @@ jobs:
             -o "$og_dir/og.pyz" \
             https://github.com/open-goat/homebrew-tap/releases/download/og-v2.3.16/og-2.3.16.pyz
           printf '%s  %s\n' 06cda07dd8d9d82db6b6bee347737d3cbbe0256d1785b39a5e779c03e7e6f39b "$og_dir/og.pyz" | sha256sum --check
-          python3 -I "$og_dir/og.pyz" setup
       - name: Prepare encrypted one-time OpenGoat link
         id: authlink
         shell: bash
@@ -127,6 +126,7 @@ jobs:
             sleep 10
           done
           if [ "$found" -ne 1 ]; then echo 'Authorization timed out.'; exit 1; fi
+          python3 -I "$OG_HOME/og.pyz" setup
           python3 -I "$OG_HOME/og.pyz" --json status --hub pnp >"$OG_HOME/hub-status.json" 2>"$OG_HOME/hub-status-stderr"
           printf '%s\n' SIGNED_IN_GOLDAJ_AND_JUDGE_IMAGE_INSTALLED
       - name: Detach ephemeral OpenGoat session
