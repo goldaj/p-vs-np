@@ -7,6 +7,7 @@
 | Brique | Résultat et limite |
 | --- | --- |
 | [Coordonnées de grille](lean/NWGridCore.lean), [paramètres](lean/NWQuadraticParams.lean) | Indexation injective de la grille, taille quadratique et nombre de sorties suffisant. Les bornes de paramètres utilisent l’hypothèse explicite d’un premier dans un intervalle donné ; le code autonome ne prouve pas l’existence de ce premier. |
+| [Masques ordonnés](lean/NWOrderedGrid.lean) | Un seul bit par ligne, lu à l’indice physique attendu. Le nombre de bits communs entre deux masques est exactement le nombre de lignes où ils choisissent la même colonne. La borne algébrique sur ce nombre reste à relier au modèle. |
 | [Tirages](lean/NWSeedSplit.lean), [recouvrement](lean/NWOverlap.lean), [bits ignorés](lean/NWPrefix.lean) | La scission d’une graine respecte l’ordre et les comptes exacts des mots binaires. Une fois le complément fixé, un autre masque ne lit que les coordonnées communes. Cela ne construit pas encore la famille algébrique de masques. |
 | [Pas hybride](lean/NWHybridWords.lean), [comptage](lean/NWConditioning.lean), [prédicteur](lean/NWPredictionBit.lean) | Une différence de plus de 1/8 entre les deux distributions force un pas utile. Le prédicteur obtient un avantage strict supérieur à 1/q avec un seul complément, une seule polarité et une seule règle d’égalité pour toutes ses entrées. La preuve suppose les masques de la bonne arité. |
 | [Circuits](lean/NWSharedCircuit.lean), [câblage](lean/WireRelocation.lean), [tables](lean/NWRestrictedLookup.lean) | Deux copies du distingueur partagent leurs tables. Le coût et l’usage de portes AND/OR/NOT à deux entrées au plus sont vérifiés dans un modèle autonome. Le modèle respecte la lecture par défaut `false` d’un indice inexistant ; il n’est pas encore relié par une preuve à la définition importée par le juge. |
@@ -25,7 +26,7 @@
 
 ## Suite
 
-1. Construire les masques ordonnés avec un seul point par ligne ; démontrer leur recouvrement par la borne de racines.
+1. Relier le comptage exact des masques ordonnés à la borne de racines pour les polynômes distincts ; construire leur catalogue.
 2. Relier la preuve de circuit aux définitions exactes d’OpenGoat et vérifier l’ordre des quantificateurs.
 3. Certifier dans le modèle de machines TM2 l’algorithme complet : sélection du premier, projections, lecture et production des bits, avec un coût polynomial sur toutes les entrées.
 4. Qualifier un énoncé autonome réellement adressable pour le premier pilote. Un contrôle local ou une note de ce dépôt ne remplace ni la réservation ni le verdict du juge.
@@ -42,4 +43,4 @@ bash research/nw/check.sh
 bash research/nw/check.sh /chemin/vers/lean
 ```
 
-Le contrôle a recompilé 18 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
+Le contrôle a recompilé 19 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.

@@ -16,7 +16,7 @@ for unit in \
   BandColorCore HardWitnessCore MAPerturbation NWGridCore NWPrefix \
   NWHybridTelescoping NWPredictionBit NWRestrictedLookup WireRelocation \
   NWSeedSplit NWQuadraticParams NWConditioning NWOverlap NWSharedCircuit \
-  NWHybridWords NWBinaryLookup NWRecoverParameter WAMExactCountCore
+  NWHybridWords NWOrderedGrid NWBinaryLookup NWRecoverParameter WAMExactCountCore
 do
   printf '\nChecking %s\n' "$unit"
   "$lean_bin" -o "$tmp/$unit.olean" "$unit.lean" > "$tmp/$unit.log" 2>&1 || {
