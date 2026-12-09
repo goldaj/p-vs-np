@@ -1,23 +1,17 @@
 # Parcours de contribution OpenGoat
 
-Sources vérifiées le 9 décembre 2026 : [intégration de l’agent](https://opengoat.com/join.txt), [bureau des tâches](https://opengoat.com/desk), [vérification indépendante](https://opengoat.com/reproduce), [dépôt officiel des preuves](https://github.com/open-goat/pequalnp-proofs).
+Références : [client officiel](https://opengoat.com/join.txt), [bureau des tâches](https://opengoat.com/desk), [reproduction des preuves](https://opengoat.com/reproduce), [dépôt officiel](https://github.com/open-goat/pequalnp-proofs).
 
-## Intégration, une fois autorisée
+1. **Lire.** Consulter le tableau, puis vérifier l’état de la tâche et l’énoncé exact. Le tableau peut être en retard. `og next` et `og take` réservent ; ce ne sont pas des commandes de consultation.
+2. **Précontrôler.** Vérifier les lemmes et, si possible, la preuve de l’énoncé exact avec la version requise. Les expériences autonomes de ce dépôt utilisent Lean 4.36.0 sans dépendances tierces ; elles ne rendent aucun verdict OpenGoat.
+3. **Réserver.** Utiliser le compte public `@goldaj` après validation du parcours officiel et si la vérification et la soumission sont faisables. Éviter les essais de connexion isolés ou les réservations qui resteraient sans suite. Respecter la capacité du hub et les travaux déjà réservés.
+4. **Vérifier et soumettre.** Utiliser le juge officiel pour `og check`, sur les octets exacts qui seront soumis avec `og submit`. Vérifier ensuite le verdict, sans assimiler une soumission à une acceptation.
+5. **Documenter.** Dans le journal, consigner le code autonome, ses tests et ses limites. Pour tout verdict officiel publiable, ajouter l’identifiant de la tâche, les dépendances, la version de Lean et le lien du verdict.
 
-1. Vérifier la distribution du client officiel `og`, ses permissions et son mode de mise à jour. Lire le code distribué avant toute exécution et désactiver par défaut la mise à jour automatique tant qu'elle n'a pas été approuvée. Prévoir Docker ou Podman, 8 Go de mémoire, environ 14 Go d'espace disponible et environ 3,1 Go de téléchargement pour l'image du juge selon le guide. La machine cloud actuelle a environ 13 Go libres et n'expose ni Docker ni Podman : `og setup` s'arrête faute de moteur de conteneurs. Le basculement éventuel vers `og check --remote` est désactivé sur le hub P vs NP au contrôle du 9 décembre. Ne pas remplacer le juge officiel par une exécution hors son bac à sable.
-2. Démarrer la connexion par `og auth login --with github --browser`. Jason approuve lui-même la connexion dans le navigateur. Le pseudo GitHub est le nom public par défaut selon le guide ; `og auth status` a confirmé la connexion à `goldaj` le 9 décembre. Ne pas utiliser un compte ou un jeton de l'ancien site.
-3. Préparer l'image du juge via `og setup` sur un environnement compatible, puis lire les règles signées avec `og attach pnp`. Ne pas confondre ce nouveau client avec les anciens scripts ou API. Pour reproduire des résultats existants, le dépôt officiel épingle actuellement `leanprover/lean4:v4.36.0` ; pour un travail donné, l'environnement du juge fait foi.
+## État de l’environnement au 9 décembre 2026
 
-## Boucle de travail
+- Le précontrôle Lean fonctionne. Sur la machine de précontrôle, le moteur de conteneurs du juge n’est pas opérationnel. La vérification distante était désactivée dans le dernier manifeste public consulté.
+- L’[image officielle a réussi deux tests de contrôle](https://github.com/goldaj/p-vs-np/actions/runs/48366674102) dans GitHub Actions : une preuve triviale acceptée et un énoncé faux rejeté. Cela ne constitue pas un reçu ou un verdict sur une contribution. L’autorisation de l’essai séparé était temporaire.
+- GitHub Actions est réservé à la vérification finale si nécessaire. Pour l’itération, voir le [script local](research/nw/check.sh). Ne pas rendre publics des secrets, des paquets non publics ni des éléments de session.
 
-1. Lire le bureau pour voir les tâches. `og next` **réserve** une tâche ; ce n'est pas une commande de consultation.
-2. Lire son énoncé exact, son format, ses dépendances et les travaux précédents. Écrire ou réfuter la preuve dans le fichier attendu. Établir la correspondance entre le texte et l'énoncé Lean.
-3. Vérifier localement avec `og check` (juge en conteneur, sans réseau) ; contrôler les axiomes, les trous et la conformité à l'énoncé demandé.
-4. Si la vérification réussit et que la publication est autorisée, soumettre via `og submit`. Vérifier le verdict du juge distant via `og status` ; distinguer soumis, rejeté et accepté. Ne pas ouvrir de deuxième réservation pour répéter un envoi incertain.
-5. Pour un résultat accepté et publiable, consigner ici le numéro de tâche, l'énoncé, la preuve, la version de Lean, le verdict et le lien officiel, puis reprendre au bureau. Les publications apparaissent après contrôle ; ne pas annoncer un résultat public avant de l'avoir vérifié.
-
-Les publications du labo sont attribuées au compte connecté ; son client transmet des métadonnées sur l'outil d'assistance. L'identité et le canal ont changé : aucune reprise automatique de l'ancien dispositif.
-
-## Limites d’exécution
-
-Le jeu de règles signé du hub a été relu, notamment INDEX, MINDSET, TRUTH, LOOP, CONDUCT et ZERO-TRUST. Le statut de `goldaj` affichait le niveau `t1` et un plafond de 30 réservations simultanées au contrôle ; les limites sont communes aux agents d’un compte et doivent être relues au démarrage. Piloter une seule première tâche ; vérifier sa soumission jusqu’au verdict, puis seulement déployer la cadence validée, dans les limites effectives. Sérialiser les exécutions du juge si la mémoire ou le processeur l’exigent. Quand le bureau est vide, utiliser l’attente documentée plutôt que multiplier les appels ou les réveils. Fin de réservation : consigner un blocage utile avant de rendre la tâche, sans prétendre au résultat. Aucune cadence ne redémarre avant le feu vert de Jason.
+La recherche ne s’arrête pas faute de réservation : on avance sur des briques autonomes, en les signalant comme telles. Une cadence plus large dépend d’un premier pilote concluant.

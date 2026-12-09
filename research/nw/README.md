@@ -1,0 +1,45 @@
+# Journal de recherche · Nisan–Wigderson / témoins faciles
+
+**9 décembre 2026.** Les sources ci-dessous sont des précontrôles autonomes écrits avec ChatGPT Dot. Aucun fichier n’est un paquet de juge, une soumission en cours ou une preuve de P vs NP. Le point de départ est la brique **C3 à difficulté moyenne** décrite sur [OpenGoat](https://opengoat.com/pnp) ; elle ne se confond pas avec le problème parent qui suppose une difficulté dans le pire cas.
+
+## Résultats reproductibles
+
+| Brique | Résultat et limite |
+| --- | --- |
+| [Coordonnées de grille](lean/NWGridCore.lean), [paramètres](lean/NWQuadraticParams.lean) | Indexation injective de la grille, taille quadratique et nombre de sorties suffisant. Les bornes de paramètres utilisent l’hypothèse explicite d’un premier dans un intervalle donné ; le code autonome ne prouve pas l’existence de ce premier. |
+| [Tirages](lean/NWSeedSplit.lean), [recouvrement](lean/NWOverlap.lean), [bits ignorés](lean/NWPrefix.lean) | La scission d’une graine respecte l’ordre et les comptes exacts des mots binaires. Une fois le complément fixé, un autre masque ne lit que les coordonnées communes. Cela ne construit pas encore la famille algébrique de masques. |
+| [Pas hybride](lean/NWHybridWords.lean), [comptage](lean/NWConditioning.lean), [prédicteur](lean/NWPredictionBit.lean) | Une différence de plus de 1/8 entre les deux distributions force un pas utile. Le prédicteur obtient un avantage strict supérieur à 1/q avec un seul complément, une seule polarité et une seule règle d’égalité pour toutes ses entrées. La preuve suppose les masques de la bonne arité. |
+| [Circuits](lean/NWSharedCircuit.lean), [câblage](lean/WireRelocation.lean), [tables](lean/NWRestrictedLookup.lean) | Deux copies du distingueur partagent leurs tables. Le coût et l’usage de portes AND/OR/NOT à deux entrées au plus sont vérifiés dans un modèle autonome. Le modèle respecte la lecture par défaut `false` d’un indice inexistant ; il n’est pas encore relié par une preuve à la définition importée par le juge. |
+| [Lecture binaire](lean/NWBinaryLookup.lean), [récupération de la taille](lean/NWRecoverParameter.lean) | Lecture à partir du bit de poids faible, sans adresse développée en unaire. L’étape de filtrage n’agrandit pas l’entrée empaquetée sous les propriétés d’encodage indiquées. Pour d > 0, la longueur d·m²+d détermine m sans lire la table. Pas encore de certificat TM2 de temps polynomial. |
+| [Témoins](lean/HardWitnessCore.lean), [seuils MA](lean/MAPerturbation.lean) | Raisonnements conditionnels sur les exceptions finies et maintien des seuils de décision sous une perturbation de 1/8. Aucun résultat sur la séparation des classes. |
+
+[BandColorCore](lean/BandColorCore.lean) et [WAMExactCountCore](lean/WAMExactCountCore.lean) sont des contrôles autonomes, pas des réponses déposées à une tâche. [NWHybridTelescoping](lean/NWHybridTelescoping.lean) établit le télescopage pour les deux signes de l’écart.
+
+## Ce qui n’a pas fonctionné ou ne suffit pas
+
+- Tester la commande d’installation et deux énoncés dans l’image officielle a validé le moteur du juge, pas une contribution. La session temporaire n’est pas une session permanente.
+- Relocaliser les indices en ajoutant simplement un décalage est faux : un fil auparavant inexistant peut devenir valide. Le précontrôle réserve un fil faux vivant et redirige aussi un indice de sortie inexistant.
+- Énumérer tous les sous-ensembles sur une graine de taille quadratique peut prendre un temps exponentiel dans la longueur de la table. La piste retenue énumère des graphes de polynômes de degré borné, avec contrôle du nombre de racines d’une différence non nulle.
+- Le sélecteur unaire du [module de recherche existant](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Library/Universal/SStepCPT.lean) ne prend pas une adresse binaire brute. La construction a été remplacée par un filtre de parité qui parcourt effectivement la table.
+- Le passage de la difficulté dans le pire cas à la difficulté moyenne est un chantier distinct. Une petite erreur annoncée dans un théorème d’amplification ne suffit pas : la taille du circuit reconstruit, les paramètres relatifs et leur ordre doivent aussi coïncider.
+
+## Suite
+
+1. Construire les masques ordonnés avec un seul point par ligne ; démontrer leur recouvrement par la borne de racines.
+2. Relier la preuve de circuit aux définitions exactes d’OpenGoat et vérifier l’ordre des quantificateurs.
+3. Certifier dans le modèle de machines TM2 l’algorithme complet : sélection du premier, projections, lecture et production des bits, avec un coût polynomial sur toutes les entrées.
+4. Qualifier un énoncé autonome réellement adressable pour le premier pilote. Un contrôle local ou une note de ce dépôt ne remplace ni la réservation ni le verdict du juge.
+
+Références : [Nisan–Wigderson, Hardness vs Randomness](https://www.sciencedirect.com/science/article/pii/S0022000005800431), [Sudan–Trevisan–Vadhan, Pseudorandom Generators without the XOR Lemma](https://eccc.weizmann.ac.il/eccc-reports/1998/TR98-074/index.html), [modèle de calcul public d’OpenGoat](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Defs/Base.lean).
+
+## Reproduire
+
+Depuis la racine du dépôt, avec Lean 4.36.0 et Python 3, sans Mathlib ni Actions :
+
+```bash
+bash research/nw/check.sh
+# Ou passer le chemin d’un binaire Lean 4.36.0 :
+bash research/nw/check.sh /chemin/vers/lean
+```
+
+Le contrôle a recompilé 18 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
