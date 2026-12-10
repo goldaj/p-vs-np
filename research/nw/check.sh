@@ -16,7 +16,7 @@ for unit in \
   BandColorCore HardWitnessCore MAPerturbation NWGridCore NWPrefix \
   NWHybridTelescoping NWPredictionBit NWRestrictedLookup WireRelocation \
   NWSeedSplit NWQuadraticParams NWConditioning NWOverlap NWSharedCircuit \
-  NWHybridWords NWOrderedGrid NWCoefficientCatalogue NWBoundedResidue NWSyntheticRoot NWPrimeGrid NWBinaryLookup NWRecoverParameter NWExecutable NWAddressRoundtrip NWPivotWiring NWTwoArms NWConcretePivot NWNumericFooling NWGateBridge NWQuantifierOrder WAMExactCountCore
+  NWHybridWords NWOrderedGrid NWCoefficientCatalogue NWBoundedResidue NWSyntheticRoot NWPrimeGrid NWBinaryLookup NWRecoverParameter NWExecutable NWAddressRoundtrip NWPivotWiring NWTwoArms NWConcretePivot NWNumericFooling NWGateBridge NWQuantifierOrder NWUnaryPrime WAMExactCountCore
 do
   printf '\nChecking %s\n' "$unit"
   "$lean_bin" -o "$tmp/$unit.olean" "$unit.lean" > "$tmp/$unit.log" 2>&1 || {
