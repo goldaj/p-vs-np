@@ -26,6 +26,7 @@
 | [Choix du seuil avant le générateur](lean/NWQuantifierOrder.lean) | Pour un budget de distingueur m^b+b, Lean choisit q(m) positif et borné par un polynôme de degré max(2a,b). Ce choix dépend de a et b, pas de e ni de la table. Le même générateur convient ensuite à toutes les tailles m. Ce théorème autonome est conditionnel à la fenêtre de premiers ; il ne certifie pas le temps TM2. |
 | [Recherche de premier à compteur borné](lean/NWUnaryPrime.lean) | Un compteur qui revient à zéro reproduit exactement le reste de chaque division. Remplacer la recherche d’origine ne change aucune sortie du générateur. Le nombre de mises à jour du compteur, même sans arrêt anticipé, est cubique en longueur de graine à paramètres fixés. Cette borne ne compte pas encore les mouvements de la machine TM2. |
 | [Compteur représenté par deux piles](lean/NWUnaryStacks.lean) | Un reste de p modulo d > 0 est représenté par la longueur de la pile consommée. Lean borne les opérations abstraites de pile par 2p après initialisation, réinitialisations comprises. En comptant aussi l’initialisation, tous les restes de la recherche dans [0,2m] tiennent dans 3(2m+1)^3 opérations comptabilisées. Ce n’est pas encore un programme TM2. |
+| [Générateur exécutant la recherche à piles](lean/NWStackPrime.lean) | La recherche à deux piles calcule le même test de divisibilité et choisit le même premier. Lean prouve l’égalité des sorties pour toute table et toute graine, même mal formées. La borne cubique porte sur la création du compteur et ses transferts, pas sur l’intégralité de la machine TM2. |
 | [Témoins](lean/HardWitnessCore.lean), [seuils MA](lean/MAPerturbation.lean) | Raisonnements conditionnels sur les exceptions finies et maintien des seuils de décision sous une perturbation de 1/8. Aucun résultat sur la séparation des classes. |
 
 [BandColorCore](lean/BandColorCore.lean) et [WAMExactCountCore](lean/WAMExactCountCore.lean) sont des contrôles autonomes, pas des réponses déposées à une tâche. [NWHybridTelescoping](lean/NWHybridTelescoping.lean) établit le télescopage pour les deux signes de l’écart.
@@ -59,4 +60,4 @@ bash research/nw/check.sh
 bash research/nw/check.sh /chemin/vers/lean
 ```
 
-Le contrôle a recompilé 33 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
+Le contrôle a recompilé 34 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
