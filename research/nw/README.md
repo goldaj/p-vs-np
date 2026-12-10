@@ -19,7 +19,8 @@
 | [Lecture binaire](lean/NWBinaryLookup.lean), [récupération de la taille](lean/NWRecoverParameter.lean) | Lecture à partir du bit de poids faible, sans adresse développée en unaire. L’étape de filtrage n’agrandit pas l’entrée empaquetée sous les propriétés d’encodage indiquées. Pour d > 0, la longueur d·m²+d détermine m sans lire la table. Pas encore de certificat TM2 de temps polynomial. |
 | [Adresses et raccord à l’hybride](lean/NWAddressRoundtrip.lean) | Aller-retour entre mots binaires et indices, sans perte ni doublon pour les mots de longueur fixée. Pour le générateur réellement exécuté, un écart strict supérieur à 1/8 implique un prédicteur dont l’avantage dépasse 1/q, sous les hypothèses indiquées. Le prédicteur n’a pas encore de borne dans le modèle exact du juge. |
 | [Câblage du préfixe hybride](lean/NWPivotWiring.lean) | Après fixation des autres bits de la graine et des bits aléatoires de fin, chaque sortie du préfixe lit exactement ses fils d’intersection, dans l’ordre. Le préfixe de i sorties est réalisé dans le modèle autonome avec au plus i·5·2^k portes, où k borne le recouvrement. Le même préfixe est réutilisé dans les deux appels. |
-| [Deux appels au distingueur](lean/NWTwoArms.lean) | Un seul préfixe câblé, deux copies du distingueur, deux constantes partagées et deux portes de décision. Lean relie le circuit à la règle de prédiction et borne sa taille par i·5·2^k + 2·taille du distingueur + 4 dans le modèle autonome. Le raccord final au comptage et au modèle du juge reste à faire. |
+| [Deux appels au distingueur](lean/NWTwoArms.lean) | Un seul préfixe câblé, deux copies du distingueur, deux constantes partagées et deux portes de décision. Lean relie le circuit à la règle de prédiction et borne sa taille par i·5·2^k + 2·taille du distingueur + 4 dans le modèle autonome. L’étape suivante le relie au comptage exact dans le modèle autonome. |
+| [Réduction au petit circuit](lean/NWConcretePivot.lean) | Pour le générateur réel et un distingueur du modèle autonome, un écart strictement supérieur à 1/8 force un circuit prédisant la table avec un avantage supérieur à 1/q et au plus L·5·2^(2a) + 2·taille du distingueur + 4 portes. Hypothèses : existence du premier dans l’intervalle, q ≥ 8L. Ni transport vers le juge ni certificat TM2 à ce stade. |
 | [Témoins](lean/HardWitnessCore.lean), [seuils MA](lean/MAPerturbation.lean) | Raisonnements conditionnels sur les exceptions finies et maintien des seuils de décision sous une perturbation de 1/8. Aucun résultat sur la séparation des classes. |
 
 [BandColorCore](lean/BandColorCore.lean) et [WAMExactCountCore](lean/WAMExactCountCore.lean) sont des contrôles autonomes, pas des réponses déposées à une tâche. [NWHybridTelescoping](lean/NWHybridTelescoping.lean) établit le télescopage pour les deux signes de l’écart.
@@ -36,7 +37,7 @@
 
 ## Suite
 
-1. Relier l’existence d’un premier dans l’intervalle au théorème de Bertrand épinglé. Le raccord exécutable à l’étape hybride est vérifié ; pour en déduire l’indiscernabilité, il reste à certifier le coût exact du prédicteur.
+1. Relier l’existence d’un premier dans l’intervalle au théorème de Bertrand épinglé. Le raccord exécutable à l’étape hybride est vérifié ; pour en déduire l’indiscernabilité, son coût est désormais borné dans le modèle autonome, à transporter vers celui du juge.
 2. Relier la preuve de circuit aux définitions exactes d’OpenGoat et vérifier l’ordre des quantificateurs.
 3. Certifier dans le modèle de machines TM2 l’algorithme complet : sélection du premier, projections, lecture et production des bits, avec un coût polynomial sur toutes les entrées.
 4. Qualifier un énoncé autonome réellement adressable pour le premier pilote. Un contrôle local ou une note de ce dépôt ne remplace ni la réservation ni le verdict du juge.
@@ -53,4 +54,4 @@ bash research/nw/check.sh
 bash research/nw/check.sh /chemin/vers/lean
 ```
 
-Le contrôle a recompilé 27 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
+Le contrôle a recompilé 28 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
