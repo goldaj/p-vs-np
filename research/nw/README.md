@@ -27,6 +27,7 @@
 | [Recherche de premier à compteur borné](lean/NWUnaryPrime.lean) | Un compteur qui revient à zéro reproduit exactement le reste de chaque division. Remplacer la recherche d’origine ne change aucune sortie du générateur. Le nombre de mises à jour du compteur, même sans arrêt anticipé, est cubique en longueur de graine à paramètres fixés. Cette borne ne compte pas encore les mouvements de la machine TM2. |
 | [Compteur représenté par deux piles](lean/NWUnaryStacks.lean) | Un reste de p modulo d > 0 est représenté par la longueur de la pile consommée. Lean borne les opérations abstraites de pile par 2p après initialisation, réinitialisations comprises. En comptant aussi l’initialisation, tous les restes de la recherche dans [0,2m] tiennent dans 3(2m+1)^3 opérations comptabilisées. Ce n’est pas encore un programme TM2. |
 | [Générateur exécutant la recherche à piles](lean/NWStackPrime.lean) | La recherche à deux piles calcule le même test de divisibilité et choisit le même premier. Lean prouve l’égalité des sorties pour toute table et toute graine, même mal formées. La borne cubique porte sur la création du compteur et ses transferts, pas sur l’intégralité de la machine TM2. |
+| [Existence du premier](mathlib/NWBertrand.lean) | Le théorème de Bertrand de Mathlib garantit la fenêtre pour tous les paramètres. La recherche à deux piles trouve donc toujours un premier sur une graine de taille valide ; la borne d’indiscernabilité ne prend plus cette existence comme hypothèse. |
 | [Témoins](lean/HardWitnessCore.lean), [seuils MA](lean/MAPerturbation.lean) | Raisonnements conditionnels sur les exceptions finies et maintien des seuils de décision sous une perturbation de 1/8. Aucun résultat sur la séparation des classes. |
 
 [BandColorCore](lean/BandColorCore.lean) et [WAMExactCountCore](lean/WAMExactCountCore.lean) sont des contrôles autonomes, pas des réponses déposées à une tâche. [NWHybridTelescoping](lean/NWHybridTelescoping.lean) établit le télescopage pour les deux signes de l’écart.
@@ -43,7 +44,7 @@
 
 ## Suite
 
-1. Relier l’existence d’un premier dans l’intervalle au théorème de Bertrand épinglé. Le raccord exécutable à l’étape hybride est vérifié ; pour en déduire l’indiscernabilité, son coût est désormais borné dans le modèle autonome, à transporter vers celui du juge.
+1. Instancier la passerelle dans le modèle de circuits officiel et vérifier l’ordre des quantificateurs. Le module Mathlib a levé l’hypothèse d’existence du premier.
 2. Relier la preuve de circuit aux définitions exactes d’OpenGoat et vérifier l’ordre des quantificateurs.
 3. Certifier dans le modèle de machines TM2 l’algorithme complet : sélection du premier, projections, lecture et production des bits, avec un coût polynomial sur toutes les entrées.
 4. Qualifier un énoncé autonome réellement adressable pour le premier pilote. Un contrôle local ou une note de ce dépôt ne remplace ni la réservation ni le verdict du juge.
@@ -60,4 +61,11 @@ bash research/nw/check.sh
 bash research/nw/check.sh /chemin/vers/lean
 ```
 
-Le contrôle a recompilé 34 modules à partir de leurs sources. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.
+Le contrôle autonome recompile 34 modules. Pour vérifier le 35e avec [Mathlib épinglé](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842), depuis cette révision de Mathlib, sous Lean 4.36.0 :
+
+```bash
+lake exe cache get Mathlib.NumberTheory.Bertrand
+NW_WITH_MATHLIB=1 lake env bash /chemin/vers/p-vs-np/research/nw/check.sh
+```
+
+Les deux modes ont été vérifiés séparément. Le [script de contrôle de grille](tools/nw_grid_audit.py) couvre 1 017 431 paires sur cinq cas finis ; ce n’est pas une preuve de sécurité. Les [sommes SHA-256](SHA256SUMS) identifient les sources et outils contrôlés.

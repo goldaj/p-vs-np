@@ -11,7 +11,7 @@ esac
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$here/lean"
-export LEAN_PATH="$tmp"
+export LEAN_PATH="$tmp${NW_WITH_MATHLIB:+:${LEAN_PATH:-}}"
 for unit in \
   BandColorCore HardWitnessCore MAPerturbation NWGridCore NWPrefix \
   NWHybridTelescoping NWPredictionBit NWRestrictedLookup WireRelocation \
@@ -25,4 +25,12 @@ do
   cat "$tmp/$unit.log"
   if grep -Eq 'sorryAx|declaration uses .sorry.' "$tmp/$unit.log"; then exit 1; fi
 done
+if [[ "${NW_WITH_MATHLIB:-}" == "1" ]]; then
+  printf '\nChecking NWBertrand (Mathlib)\n'
+  "$lean_bin" "$here/mathlib/NWBertrand.lean" > "$tmp/NWBertrand.log" 2>&1 || {
+    cat "$tmp/NWBertrand.log"; exit 1;
+  }
+  cat "$tmp/NWBertrand.log"
+  if grep -Eq 'sorryAx|declaration uses .sorry.' "$tmp/NWBertrand.log"; then exit 1; fi
+fi
 python3 "$here/tools/nw_grid_audit.py"
