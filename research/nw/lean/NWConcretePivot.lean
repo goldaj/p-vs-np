@@ -74,10 +74,26 @@ theorem concretePivotCorrect (e a m p i k : Nat) (table x fixed : List Bool)
 
 #print axioms concretePivotCorrect
 
+theorem concretePivotFanInTwo (e a m p i : Nat) (table fixed : List Bool) (ell : Nat)
+    (test : List SemGate) (out : Nat) (tie flip : Bool)
+    (hd : ∀ g ∈ test, g.2.length ≤ 2) :
+    ∀ g ∈ nwConcretePivot e a m p i table fixed ell test out tie flip, g.2.length ≤ 2 := by
+  intro g hg
+  rw [nwConcretePivot, List.mem_append] at hg
+  rcases hg with h | h
+  · exact sharedLookupFanInTwo _ _ _ h
+  · rw [pivotCircuit, List.mem_append] at h
+    rcases h with ha | ha
+    · simp [pivotConstants] at ha
+      rcases ha with rfl | rfl <;> decide
+    · exact composeArmsFanInTwo _ _ _ _ _ _ _ _ hd _ ha
+
+#print axioms concretePivotFanInTwo
+
 theorem executableGapGivesSmallCircuit (e a m : Nat) (table : List Bool)
     (test : List SemGate) (out : Nat) (q : Int)
     (hq : 8 * Int.ofNat (outputSlots a m) ≤ q)
-    (hd : ∀ g ∈ test, InBinaryBasis g)
+    (hd : ∀ g ∈ test, InBinaryBasis g ∧ g.2.length ≤ 2)
     (prime : ∃ P, primeBase e a m < P ∧ P ≤ 2*primeBase e a m ∧ PrimeByDivisors P)
     (gap :
       let d := seedMultiplier e a * (m*m+1)
@@ -89,7 +105,7 @@ theorem executableGapGivesSmallCircuit (e a m : Nat) (table : List Bool)
     let ell := e*(m+1)
     ∃ c : List SemGate,
       c.length ≤ (outputSlots a m)*(5*2^(2*a))+2*test.length+4 ∧
-      (∀ g ∈ c, InBinaryBasis g) ∧
+      (∀ g ∈ c, InBinaryBasis g ∧ g.2.length ≤ 2) ∧
       (q+2) * Int.ofNat (2^ell) <
         q * (2 * Int.ofNat ((allSeeds ell).countP (fun x =>
           wire (c.foldl runGate x) (ell+c.length-1) == table.getD (addressValue x) false))) := by
@@ -99,14 +115,17 @@ theorem executableGapGivesSmallCircuit (e a m : Nat) (table : List Bool)
   let c := nwConcretePivot e a m p i table fixed (e*(m+1)) test out tie flip
   have cert (x : List Bool) (hx : x.length = e*(m+1)) :=
     concretePivotCorrect e a m p i k table x fixed test out tie flip prime hp hi hx
-      ((memAllSeeds _ _).mp hf) hd
+      ((memAllSeeds _ _).mp hf) (fun g hg => (hd g hg).1)
   have h0 := cert (List.replicate (e*(m+1)) false) (by simp)
   have size : c.length ≤ (outputSlots a m)*(5*2^(2*a))+2*test.length+4 := by
     have h := Nat.mul_le_mul_right (5*2^(2*a)) (Nat.le_of_lt hi)
     have h' := h0.1
     change c.length ≤ _ at h'
     omega
-  refine ⟨c,size,h0.2.1,?_⟩
+  refine ⟨c,size,?_,?_⟩
+  · intro g hg
+    exact ⟨h0.2.1 g hg, concretePivotFanInTwo e a m p i table fixed _ test out tie flip
+      (fun v hv => (hd v hv).2) g hg⟩
   have hc : (allSeeds (e*(m+1))).countP (fun x =>
       wire (c.foldl runGate x) (e*(m+1)+c.length-1) == table.getD (addressValue x) false) =
     (allSeeds (e*(m+1))).countP (fun x =>

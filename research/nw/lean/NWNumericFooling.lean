@@ -62,13 +62,13 @@ def scaledEndpointDifference (n d : Nat) (word : List Bool → List Bool)
 theorem noSmallAgreementImpliesNumericFooling (e a m : Nat) (table : List Bool)
     (test : List SemGate) (out : Nat) (q : Int)
     (hq : 8 * Int.ofNat (outputSlots a m) ≤ q)
-    (hd : ∀ g ∈ test, InBinaryBasis g)
+    (hd : ∀ g ∈ test, InBinaryBasis g ∧ g.2.length ≤ 2)
     (prime : ∃ P, primeBase e a m < P ∧ P ≤ 2*primeBase e a m ∧ PrimeByDivisors P)
     (hard :
       let ell := e*(m+1)
       ∀ c : List SemGate,
         c.length ≤ (outputSlots a m)*(5*2^(2*a))+2*test.length+4 →
-        (∀ g ∈ c, InBinaryBasis g) →
+        (∀ g ∈ c, InBinaryBasis g ∧ g.2.length ≤ 2) →
         q * (2 * Int.ofNat (indexedAccept ell (fun x =>
           wire (c.foldl runGate x) (ell+c.length-1) == table.getD (addressValue x) false))) ≤
           (q+2) * Int.ofNat (2^ell)) :
