@@ -10,7 +10,7 @@ $$
 
 The coefficient $c$ depends on the history. The bound also covers cancellation of the pole. An application below gives the leading term of the charged maximum, including its dependence on the integer lag.
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `e66c5e586642`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `e66c5e586642`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/a60ead220589.json) records adoption of this finding on 16 December 2026 at 16:19:22 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## 1. Reduce to the scalar output
 
