@@ -2,7 +2,7 @@
 
 [OpenGoat proof task e27655ea0651](https://opengoat.com/pnp/lemmas/e27655ea0651) · [Task record](https://opengoat.com/c/pnp/t/e27655ea0651.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 18:51:17 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 18:51:17 UTC. The [official judge record](https://opengoat.com/c/pnp/t/e27655ea0651.json) now gives state `verified`, result `proved` and verdict `3db9477d8642d4058926ee9968873795142e1fd6d2e0fb52e2f098791cdc3eb8`. Its proof digest matches the file on this branch.
 
 ## The integer choice
 
