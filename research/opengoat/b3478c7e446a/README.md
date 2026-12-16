@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This extends the [earlier accepted large-side result](../002c090e982e/README.md).
 
+OpenGoat published [finding `d39beca679c4`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Exact minimum over nested schedules
 
 For $2\le r\le n/2$ the proposed minimum peak is **4 at width 2** and **$4r-6$ at every width $r\ge3$**. In particular, increasing the ratio $r/n$ to one quarter or one half does not lower the latter value.
