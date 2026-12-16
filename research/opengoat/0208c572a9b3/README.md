@@ -16,6 +16,10 @@ They form a nonempty interval. Moving between consecutive columns changes the ro
 
 For $r=21$ and $n=2432$, the two blocks contain rows 608–623 and 1216–1231. The cut has **74 edges** against a request for 76 paths. This rules out the fixed-height routing as a uniform construction. The set has only $16r$ cells. The separate lower bound for a balanced cut uses strips of height $r$.
 
+## Reading the height threshold
+
+For an isolated interior strip of height $h$, the formula in the finding gives $2r+2\min(h,r-2)$. The necessary inequality for $4r-8$ paths is therefore $\min(h,r-2)\ge r-4$. In particular the cut already reaches $4r-8$ at $h=r-4$ for $r\ge5$. It saturates at **$4r-4$** from $h=r-2$ onward. A stronger necessary height of $r-2$ for the path problem, as suggested in the decision summary, would require a separate argument. The isolated cut alone gives no sufficiency statement for routing.
+
 ## Independent checks
 
 ```sh
