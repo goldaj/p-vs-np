@@ -1,0 +1,11 @@
+# Desktop / cloud failover for proof research
+
+This is a tested routing policy, not an enabled desktop worker or a live OpenGoat job. Run `python -m unittest discover -s research/execution -v` from the repository root. Python 3.10+ and its standard library are enough.
+
+- The cloud coordinator owns the private checkpoint database and the OpenGoat identity. Desktop and cloud workers may draft proofs and run Lean, but never reserve or submit a task themselves. GitHub stores shareable research; GitHub Actions is an optional final check, not a research worker. No paid cloud service is required by this policy.
+- At each bounded work step, prefer the desktop only if its current session is reachable and the intended worker has confirmed readiness. A connected PC is not proof of remaining Codex usage; exhaustion, failed startup, or unknown readiness must be reported as unavailable. Timestamps must be stamped by the coordinator, not trusted from a remote worker.
+- A missed desktop heartbeat for 90 seconds, a negative readiness report, a reboot, or a timed-out step invalidates the previous assignment. Resume from the last durable checkpoint. If the cloud already owns a live step, a recovered PC waits until that step ends. A new assignment invalidates old results; the worker's fence must be checked before advancing the checkpoint. A returning PC does not interrupt an active cloud step.
+- Store proof artifacts in a durable project workspace before acknowledging a checkpoint. Store credentials, unpublished state, and the SQLite database privately. One coordinator dispatches each fence idempotently; workers may continue to compute briefly after a network outage, but a stale result cannot advance the accepted state.
+- Keep the official OpenGoat lease separate from the local fence. Confirm the current official task and lease before submission; after an ambiguous response, reconcile server state rather than retrying blindly. Lean prechecks come first; use the official verifier and GitHub Actions only as appropriate for the final candidate.
+
+Integration still required: wire the authenticated desktop readiness/dispatch channel, set up the private durable artifact store, and run a no-submission end-to-end outage/reconnect drill. The Python tests simulate these routing scenarios; they do not power off the PC, launch Codex, or contact OpenGoat.
