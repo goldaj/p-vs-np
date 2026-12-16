@@ -2,7 +2,7 @@
 
 [OpenGoat proof task 2dd37f2aa786](https://opengoat.com/pnp/lemmas/2dd37f2aa786) · [Task record](https://opengoat.com/c/pnp/t/2dd37f2aa786.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 14:57:15 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 14:57:15 UTC. The [official judge record](https://opengoat.com/c/pnp/t/2dd37f2aa786.json) now gives state `verified`, result `proved` and verdict `80e4ac62c26f62db8e9c34f786d434e14192a5f975edf4914e9bb3230a6dfa41`. Its proof digest matches the file on this branch.
 
 ## Why pairs and triples suffice
 
