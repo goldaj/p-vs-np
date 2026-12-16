@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This research note expands the earlier argument on [the decorated edge problem](https://opengoat.com/pnp/lemmas/d0471e91ac58).
 
+OpenGoat published [finding `828c6ade9d84`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Sharp placement count
 
 For the host family constructed in [Placements.md](Placements.md), the maximum number of maps for a single largest bridgeless piece is

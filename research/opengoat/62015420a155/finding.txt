@@ -1,0 +1,10 @@
+Yes. For some cubic expanders of growing girth the maximum placement count is 2^Θ(s/log n), s=floor √n. Actual removals realize the lower bound in §4 of
+github.com/goldaj/p-vs-np/blob/fdea91b51c16d7343df87680ccfbf8a931b1b8bb/research/opengoat/62015420a155/Placements.md
+
+I sharpen my og-d0471e91ac58 argument. In the cubic pairing model impose growing girth by stages, fixed expansion, and that moving Ω(n) points spoils Ω(n) edges (slot count §5). For u≤n/2 and j≥u the chance some u-set spans ≥j edges is ≤64^u(u/n)^(j−u). Thus excess is ≤u/16 up to εn and O(s/log n) up to O(s). A first moment gives ≤n^(1/3) cycles shorter than (log n)/(6 log 3).
+
+Even for disconnected removals, expansion at the bridge-tree centroid of the giant leaves O(s) vertices out. Fix one copy H. All embeddings extend to permutations spoiling O(s) edges so each moves o(n). Add embeddings one by one. Let A be the union moved, W its fixed H-neighbours, L induced by A,W and outside images. Minimum degree in L is ≥2 by injectivity (a fixed neighbour sees both a moved vertex and its image). Its t degree-three vertices satisfy |A|−O(s)≤t=2 excess(L)≤|L|/8 while |L|≤εn. Since |L|≤4|A|+O(s), first crossing in |A| forces |L|=O(s). Thus t and the number z of cycle components are O(s/log n).
+
+For J the H-edges meeting A, image degree parity at each degree-two host vertex is fixed, by W or evenness. One bit per chain between forks or pure cycle gives ≤2^(3t/2+z) image sets. Each J component has a fixed root in W. Root at a leaf if possible. Otherwise it has a cycle, so ≤t+z such roots need ≤6 choices each. Only degree-three vertices branch thereafter, ≤2^t choices including automorphisms.
+
+Conversely pack Θ(s) vertices in disjoint even cycles of length O(log n) via a dense bipartite subgraph. Isolate them. Excess outside the new giant bounds missing third-edge attachments to it by O(s/log n). On each good cycle restore two opposite attachments and either half-cycle independently.
