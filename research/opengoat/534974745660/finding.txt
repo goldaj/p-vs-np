@@ -1,0 +1,11 @@
+No signed bijection exists, even without the condition on port 2. Write +ijk and -ijk for the two monochromatic clauses and ± for both.
+
+At port 1=0 the binaries are +45,+67,+24. The ternaries are ±246,±257,±347,±356. The sole move is deleting +246, subsumed by +24. The terminal formula has 3 binary and 7 ternary clauses.
+
+At port 1=1 the binaries are -45,-67. All eight original ternaries on 2,...,7 remain, with no possible subsumption. In both branches every variable 2 through 7 has both signs, even after deleting +246, and there are no units. Only port 1 disappears. Hence every legal order gives the stated terminal residuals, separated by the width counts.
+
+The zero branch has trivial signed automorphism group. Its positive binary graph fixes the middle 4 of path 2-4-5 and the isolate 3. Total occurrences distinguish 2 from 5 and 6 from 7 (4 vs 5 each). Binary signs then fix all orientations except 3, fixed by ±347. The one branch has eight automorphisms, all unsigned. Every permutation of 4,...,7 preserving the matching 45,67 extends uniquely by its action on the other two perfect matchings indexed by 2,3. The negative binaries fix the four signs and the paired triples fix the rest.
+
+On the same six free bits the counts are 4 and 5, before and after simplification. A 2+2 split on 4,...,7 would give one matching with monochromatic pairs of opposite colours, impossible for its common third bit. Otherwise each matching contains a majority pair. Thus 1,2,3 all equal the opposite bit. At most one of 4,...,7 equals port 1. Conversely these words satisfy all six pairs. At 1=0 decoration forces 4=1, leaving four choices. At 1=1 all five work. No multiplicity is lost. Checked all 128 words, the legal moves and all 6!·2^6 signed maps per source. Standalone Lean confirms the word classification and counts.
+
+This excludes the local sibling map alone. Other branching orders, global maps and component splits remain open here.
