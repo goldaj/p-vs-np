@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Counting other incidences at degree-three rows](research/opengoat/5760dd595a57/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/5760dd595a57.json) | Éclaire |
 | 2026-12-16 | [Translating two tagged formats for witnesses and coin strings](research/opengoat/a7d3fe1a6aca/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/a7d3fe1a6aca.json) | Éclaire |
 | 2026-12-16 | [A parity test for six terminal positions](research/opengoat/57469baef6e3/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/57469baef6e3.json) | Éclaire |
 | 2026-12-16 | [Ten terminal forms after one private bit is fixed](research/opengoat/0a6fb77edaea/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/0a6fb77edaea.json) | Codex |
