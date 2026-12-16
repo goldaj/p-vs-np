@@ -58,3 +58,27 @@ The Python checker recovered all 80 signed scrambles, including 84-bit variable 
 | 31 | 16 | 682 | 12 | 124 |
 
 The standalone Lean file compiled without warnings in the pinned judge image. `OddCycle.odd_cycle` constructs the two subtrees of the initial query and proves the size, depth, range of pivots and original-clause failure for every assignment with matching first and last anchor. The decoder, eager projection and bit cost are justified above. This is supplementary evidence for an adoption task.
+
+## Extracting a single component proof
+
+[OneComponent.lean](OneComponent.lean) proves the step requested in [review note 5e05dc27e511](https://opengoat.com/c/pnp/t/fe57fed9c305.json). The key is to **fix the components of the current formula before inspecting either child**. The components computed later inside a branch may be smaller and have unrelated numbers. They do not enter this extraction.
+
+At an eager call the guide is a query tree whose leaves name current clauses falsified by their paths. Apply each assignment by following its prescribed child wherever that pivot occurs. Delete false literals from each retained leaf clause. A surviving path is consistent with the assignment, so the assigned literal cannot have satisfied its falsified leaf. Replace a subsumed leaf by the subsuming clause and keep following replacements if necessary. A surviving subset is still falsified. Empty clauses close immediately. The raw guide has no repeated pivot on a path, and these operations preserve that property.
+
+Once simplification stops, number the components. Give every remaining leaf the number of its witnessing clause. Put every absent pivot in a dummy group with no leaf. Traverse the guide once. Return a group number and a pointer to a proof in that group.
+
+1. Return a leaf and its group at a leaf.
+2. At a query to $v$, extract from the low child. If its proof is outside the group of $v$, return it immediately. Otherwise inspect the high child and apply the same test.
+3. If both tests failed, return the original query with the two extracted children. Both prove the group containing $v$.
+
+The invariant at a node with trail $T$ is that the returned proof needs only the entries of $T$ belonging to its group. At a leaf this is exactly the component property of a clause. In step 2 the extra assignment to $v$ disappears under this projection. In step 3 both groups are the same, and the two extensions of the projected trail are precisely the two children needed. In particular two children closing **different** components force step 2. At the root the projected trail is empty. Follow only the resulting component in the refutation. Repeating the construction at the next eager call allows new splits.
+
+The typed input to `OneComponent.one_component` is a valid tagged tree after updating leaf justifications. The theorem shows that `extract` returns a component proof from the empty trail, with at most the original number of nodes. The structural cost `visits` counts the inspected nodes of one pass and is bounded by the same number. It is an analysis of the traversal, without evaluating a separate cost function during extraction. The implementation uses one returned pointer per inspected node and never makes a second copy of either child. The signed input decoder and simplification are outside this lemma.
+
+For $B$ input bits there are $O(B)$ guide nodes. One extraction with component indices already attached needs $O(B)$ node visits. Even looking up each node by scanning $O(B)$ records of $O(B)$ bits costs $O(B^3)$ bit operations per extraction. There are $O(B)$ eager calls because the two subguides below a retained pivot are disjoint, and simplification or extraction never introduces new pivots. These passes fit inside the preceding $O((B+1)^8)$ bound including the formula scans. No variable decision enumerates pairs of component proofs.
+
+```sh
+og lean OneComponent.lean --hub pnp --warnings
+```
+
+The local checker compiled this lemma without warnings. The disconnected test in `check_trees.py` gives the two children refutations of different components and a pivot in a third one. It verifies the extracted proof against the chosen component.
