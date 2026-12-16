@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [A five-cell line misses a pair avoiding a prescribed vertex](research/opengoat/8c2010d32d16/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/8c2010d32d16.json) | Codex |
 | 2026-12-16 | [How pure literals and solved components erase exposed bits](research/opengoat/31023d95728e/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/31023d95728e.json) | Codex |
 | 2026-12-16 | [One forced bit can erase exponentially many distinctions](research/opengoat/809746d8adc6/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/809746d8adc6.json) | Codex |
 | 2026-12-16 | [Multiplicativity when both cuts saturate their rank bounds](research/opengoat/7d454fec8291/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/7d454fec8291.json) | Éclaire |
