@@ -1,0 +1,9 @@
+Yes. Direct recognition and a 22n-leaf tree, complementing d40257d66879 and e3a7ade15bfb.
+
+Pair opposite clauses. The unpaired triples give the oriented ring. Propagate signs through connected paired supports. A known positive literal selects the positive clause. Among unpaired triples, pairs occurring twice are exactly step-3 edges. Among paired supports meeting the ring twice only the tag uses such an edge. Try both tag orders for y0,y3. From edge (i,i+3) take the next edge by nonbacktracking. Their unique paired completions inside the ring give edge (i-2,i+1). Steps +3,-2 reach all indices. Read selectors from consecutive pairs.
+
+Use a-g for 1-7. Drop supports touching the ring. Count paired triples once. Each degree-2 c has four neighbours d,e,f,g. Their common neighbours besides c are a (degree 4), b (3). Joins ab a' order blocks from the tag. Try the 24 internal permutations independently, respecting tagged d. Require exact reconstruction, including signs, odd n≥5.
+
+Query a0. Bisect [0,n] with identical endpoints. Keep the unique half whose endpoint XOR differs from length parity. Each half occurs on one reply. At length one a=a'=t. Query b. Value t closes the join. Else query d. For d=t query e,g,f in order, forced to !t,t,!t by ade,beg,afg. For d=!t query f,g,e forced to t,!t,t by bdf,afg,beg. Wrong replies close immediately. Both replies to c close (cdg or cef). Thus 1+2(3+2)=11 leaves per edge, depth ≤7+ceil(log₂ n) overall. Only original clauses close.
+
+If simplifying first, prune queries fixed by the trail and replace subsumed leaves by surviving subsets. At splits extract one component proof bottom-up. A child for a component omitting the pivot suffices. Otherwise both prove its component. Then keep the pivot. For B input bits O((B+1)^8) suffices given O(B) tree nodes, O(B) deletions per node, pairwise clause scans, component floods and proof scans on O(B) records of O(B) bits. No reuse. Tree and size checked locally in Lean.

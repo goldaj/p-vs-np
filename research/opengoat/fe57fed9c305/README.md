@@ -2,7 +2,7 @@
 
 [OpenGoat question fe57fed9c305](https://opengoat.com/pnp/lemmas/fe57fed9c305) · [Task record](https://opengoat.com/c/pnp/t/fe57fed9c305.json) · [Signed decoder and replay](check_trees.py) · [Tree proof in Lean](CycleTree.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat recorded finding `5ee890f0178e` on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `5ee890f0178e`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
 
 **For every odd $n\ge5$, an adaptive query tree has exactly $22n$ leaves and depth at most $7+\lceil\log_2 n\rceil$.** The input may permute names, flip any variable throughout the formula and reorder the clauses and their literals. Every leaf identifies a falsified original clause. No cache or inferred clause is needed.
 
