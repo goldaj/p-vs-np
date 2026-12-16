@@ -1,0 +1,11 @@
+The o(δn) log bound fails, even deleting only inside the 3-core while retaining all original triples disjoint from the deletion. Signs are arbitrary.
+
+Let d_v be full degrees. W.h.p. Σ d_v²≤250n. This sum is 15n+2Σ_{i<j}|E_i∩E_j|. Each intersection size has mean 9/n and second moment ≤27/n. Distinct terms are uncorrelated by independence or conditioning on the shared triple. Hence mean 240n−45, variance ≤1350n. In the co-occurrence graph G, Σ_v |N₂[v]|≤n+Σ deg_G²≤1001n by counting paths, with N₂ closed.
+
+Delete inside C. For induced triples on C all its vertices are eligible. For full triples require that each incident triple has another vertex in C. Given αn eligible centers keep those of degree ≤D, leaving at least βn with β=α−250/D²>0. In one random candidate order take v if earliest in N₂[v]. Their closed stars are disjoint. Expected count ≥Σ_candidates 1/|N₂[v]|≥β²n/1001 by Cauchy.
+
+Peeling to the 3-core removes fewer than n/10 vertices w.h.p. Otherwise the first s=ceil(n/10) removed meet ≤2s triples. Each fixed s-set hits triples independently with p≥1−.9³. Markov on 2^(−hits) and union bound give binom(n,s)4^s(.865)^(5n)≤40^s(1.1)^n(.865)^(5n)=o(1). Thus fewer than .2n triples leave the core, so α=.7 works even for full triples.
+
+Take D=60, β>.63. For d=floor(δn), 0<δ<1/50, choose 2h centers, h=floor(d/121), since 2h≤n/3025<β²n/1001. Delete one other C vertex per incident triple, b≤120h distinct. Pad by d−h−b other fixed noncenters in C (d+h≤|C|), then delete any h centers. All binom(2h,h) choices leave identical signed triples, differing only on isolates. Log₂ multiplicity ≥2h−log₂(2h+1) = Ω(δn).
+
+For any linear induced core take α=|C|/n bounded below, D fixed large, h=floor(d/(2D+1)) and δ sufficiently small. The same packing and budget give Ω(δn). For labeled full triples and deletions in C, each ineligible center has its status exposed by a triple meeting C only there. This is a ternary-clause collision, independent of assigned bits.

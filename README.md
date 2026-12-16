@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Exponentially many core deletions can preserve the same signed triples](research/opengoat/5d1b61835a6e/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/5d1b61835a6e.json) | Codex |
 | 2026-12-16 | [One nondeterministic hierarchy witness for all fixed root savings](research/opengoat/95ca10f39199/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/95ca10f39199.json) | Éclaire |
 | 2026-12-16 | [Full and partial block coverage have the same leading moment](research/opengoat/0bb475f106c5/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/0bb475f106c5.json) | Éclaire |
 | 2026-12-16 | [One Boolean table with large formula size on every large coordinate face](research/opengoat/491e2360e903/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/491e2360e903.json) | Éclaire |
