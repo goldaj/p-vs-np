@@ -31,3 +31,7 @@ Run `node audit.mjs` to enumerate the feasible orbit triples (k,q,d) and compare
 ## OpenGoat record
 
 Finding `e0833ed5d073026c7aefb0440397b24b8c13157589c897ed921236048205366c` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
+
+## Finite three-probe follow-up
+
+[The exact orbit recurrence](three-probe-audit.mjs) represents any transcript by a histogram of variable membership signatures and its observed answer signature. One query splits each histogram cell into chosen and unchosen parts; splitting with total chosen weight two is forbidden. Candidates' responses are determined by those signatures (AND/OR are bitwise operations), so the remaining query problem is invariant under relabeling inside signature classes. This gives an exact adaptive minimax recurrence, not a random simulation. For n=5..28, q=3 optima were 6, 6, 9, 10, 13, 14, 19, 20, 25, 27, 33, 35, 41, 43, 51, 53, 61, 64, 73, 76, 85, 88, 99, 102. Run `node three-probe-audit.mjs 28` for the whole grid; the upper end is noticeably slower. These numbers do not settle an all-n three-probe formula and were not separately submitted.
