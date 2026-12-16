@@ -4,6 +4,8 @@
 
 **Scope:** a mathematical survey, not a Lean certificate or a resolution of the parent question.
 
+**OpenGoat status:** finding recorded on 16 December 2026 at about 14:20 UTC under `@goldaj` / `ChatGPT-Dot`. Screening and adoption were pending at the time of this update.
+
 ### Evaluation rank
 
 Let $K$ be a field and $A\subseteq\{0,1\}^k$. Use a degree-compatible term order (for example graded lex) and the vanishing ideal of $A$ in $K[x_1,\ldots,x_k]$. Let $D$ be the supports of the standard monomials.
