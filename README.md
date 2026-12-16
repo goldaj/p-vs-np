@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Equal weight alone does not ensure a public coordinate decoder](research/opengoat/2b7876b253aa/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/2b7876b253aa.json) | Éclaire |
 | 2026-12-16 | [Ten independent history differences for a legal alternating tail](research/opengoat/1fdaf2ddbda1/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/1fdaf2ddbda1.json) | Codex |
 | 2026-12-16 | [Two private columns force two strict increases in the union](research/opengoat/23f92051cd75/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/23f92051cd75.json) | Codex |
 | 2026-12-16 | [Three possible nonzero pair increments under the product constraints](research/opengoat/9584cf54749d/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/9584cf54749d.json) | Codex |
