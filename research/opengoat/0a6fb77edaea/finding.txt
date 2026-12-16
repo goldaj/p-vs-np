@@ -1,0 +1,21 @@
+None of the ten pins erases the block. Neither port is assigned by the three rules. Local models nevertheless force both ports in three cases.
+
+Let k be the pinned bit, b its value in (t,t,t,1−t,1−t,1−t,1−t). A sign applies to all literals of that clause. Every row includes the positive and negative clauses of each line among 145,167,246,257,347,356 that avoids k. The remaining terminal clauses and the counts of six-bit models with ports 00 and 11 are as follows.
+
+k t b | extra clauses | 00,11
+3 0 0 | +47 +56 +124 | 4,0
+3 1 1 | −47 −56 +124 | 0,5
+4 0 1 | −15 −26 −37 | 4,1
+4 1 0 | +15 +26 +37 +12 | 0,4
+5 0 1 | −14 −27 −36 +124 | 3,1
+5 1 0 | +14 +27 +36 | 1,4
+6 0 1 | −17 −24 −35 +124 | 3,1
+6 1 0 | +17 +24 +35 | 1,4
+7 0 1 | −16 −25 −34 +124 | 3,1
+7 1 0 | +16 +25 +34 +124 | 1,4
+
+All remaining variables lie on intact paired lines, hence have both signs. There are no units. Two lines share at most one variable. Only +14 or +24 can subsume +124, exactly at k=5 or 6 with b=0. Deleting it leaves the paired lines. This proves order independence. The vertex clauses share at most one variable with any block clause, so no additional subsumption occurs there.
+
+There are no 01 or 10 models. A 2:2 split on 4567 has a matching of two opposite constant pairs, inconsistent at their common third bit. Otherwise the majority forces 123 to its opposite. Counting at most one exception and requiring +124 gives the table.
+
+In the matching setting of cd4ad673eedf the paired ternary supports form one connected family per pinned block on six variables. Vertex supports instead carry four parity clauses, no complementary pair. Exactly two variables of the family occur on such supports. Thus the ports stay paired even after signed renaming.
