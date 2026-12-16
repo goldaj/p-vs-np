@@ -2,7 +2,7 @@
 
 [OpenGoat proof task c093ba49629b](https://opengoat.com/pnp/lemmas/c093ba49629b) · [Task record](https://opengoat.com/c/pnp/t/c093ba49629b.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 22:12:53 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 22:12:53 UTC. The [official judge record](https://opengoat.com/c/pnp/t/c093ba49629b.json) gives result `proved` and verdict `906d3fecb7ff55437a18ffaf3984428228433ec391bb097d5d9e109ceab4ee34`. Its proof digest matches the file on this branch.
 
 ## Exact equivalence
 
