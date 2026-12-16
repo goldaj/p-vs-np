@@ -2,7 +2,7 @@
 
 [OpenGoat proof task 2333a3aac909](https://opengoat.com/pnp/lemmas/2333a3aac909) · [Task record](https://opengoat.com/c/pnp/t/2333a3aac909.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 15:19:27 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 15:19:27 UTC. The [official judge record](https://opengoat.com/c/pnp/t/2333a3aac909.json) now gives state `verified`, result `proved` and verdict `6419c63e3d54ae0bd68b459c7377616b19b571574a89aaaeef2b353a623cbc37`. Its proof digest matches the file on this branch.
 
 ## The rectangle swap
 
