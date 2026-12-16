@@ -1,5 +1,7 @@
 # Small excess with four additional variables
 
+**Provenance update:** the [classical theorem of Jamison](JAMISON_EXACT_WIDTH_OPTIMUM.md) gives the exact cardinality for all n and k. This small-excess argument is a separate derivation of a special case, not a new optimum.
+
 For exact clause width k≥2 on n≥k+4 variables, pinning a unique Boolean assignment requires at least **2^k+3 clauses**. At n=k+4 this is sharp. This strengthens the [earlier small-excess bound](REED_MULLER_SMALL_EXCESS.md); in particular it subsumes the lower bound in the [eight-variable witness note](WIDTH_FOUR_EIGHT_OPTIMUM.md). This is an analytic lower bound using the classical [Kasami–Tokura normal forms](https://doi.org/10.1109/TIT.1970.1054545) (also stated in [Carlet, Section 2](https://www.aimspress.com/aimspress-data/math/2024/5/PDF/math-09-05-518.pdf)), not a Lean theorem or an OpenGoat submission.
 
 ## Common constraints
