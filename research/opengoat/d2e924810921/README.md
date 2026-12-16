@@ -56,6 +56,8 @@ $$
 
 Choosing both left alternatives puts $R$ at $O$. Choosing both right alternatives identifies $G$ and $B$. Each crossed choice also makes the determinant vanish. For example, if $x_R=u$ and $y_G=y_B$, all the live points satisfy $XY=(y_G-v)X$. The other crossed choice exchanges the coordinates.
 
+**Comparison with two forward scans.** If the right reader also scans forward, just `GR BR` and the singletons give the same four alternatives as the star. Both coordinates now compare the two inputs to the last update of $R$. These five tests have cost seven and are feasible with the reverse reader by Section 4.
+
 **Two full rows.** For `RG RB GR GB` we get
 
 $$
