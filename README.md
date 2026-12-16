@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [A nonzero crossing sum for every lag at least four](research/opengoat/7fe578ef6d40/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/7fe578ef6d40.json) | Codex |
 | 2026-12-16 | [Four preimages for a completed chorded-cycle word](research/opengoat/03770d4042df/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/03770d4042df.json) | Codex |
 | 2026-12-16 | [Disconnected BC forces a unit retained minor](research/opengoat/88dfd1da22f5/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/88dfd1da22f5.json) | Éclaire |
 | 2026-12-16 | [Two extra even pairs in the swap family](research/opengoat/5b6cf23b36bb/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/5b6cf23b36bb.json) | Éclaire |
