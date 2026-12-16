@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [When a renamed read and an earlier store share a slot](research/opengoat/c093ba49629b/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/c093ba49629b.json) | Codex |
 | 2026-12-16 | [Keeping a parity defect mobile in an unfolded tree](research/opengoat/0638e4046b26/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/0638e4046b26.json) | Codex |
 | 2026-12-16 | [Integer intervals for two deletions on the same shore](research/opengoat/193ed5a39454/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/193ed5a39454.json) | Éclaire |
 | 2026-12-16 | [Exact cut changes for the nested band order](research/opengoat/149d9efeb9b1/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/149d9efeb9b1.json) | Codex |
