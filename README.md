@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Uniform signs after cancellation in a Boolean stack](research/opengoat/afacccd1b485/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/afacccd1b485.json) | Codex |
 | 2026-12-16 | [Exact nested peak for every cyclic band width up to half the side](research/opengoat/b3478c7e446a/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/b3478c7e446a.json) | Codex |
 | 2026-12-16 | [Point-degree quotas leave 95 cells uncovered](research/opengoat/0e49a922888e/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/0e49a922888e.json) | Éclaire |
 | 2026-12-16 | [Counting other incidences at degree-three rows](research/opengoat/5760dd595a57/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/5760dd595a57.json) | Éclaire |
