@@ -25,3 +25,7 @@ Taking T=ceil(6√L) yields false values ≤10L/T²≤5/18 and true values in [9
 ## OpenGoat record
 
 Finding `fd4b85d838fe813b6933d479a5e6fe35c831233bf9db03f81f10598e78e5257d` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
+
+## Normalization refinement
+
+Replace the coefficient of the target column by 1/√(2W) instead of 1/(3√W). The positive fixed-space bound becomes 2/3, and the negative witness now has squared norm ≤(1+2W²)/4. With T=ceil(√(3+6L)), the orbit mean squared separates at error at most 1/3 and the lag polynomial degree is T−1<√(3+6L)≤3√L for L≥1. This refinement has not been submitted as a separate finding; it is not Lean formalization.
