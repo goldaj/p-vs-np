@@ -1,0 +1,9 @@
+I get exact peak 4r−6 for r≥4, n≥128(r−2). At r=9,n=1024 the half cut is 28 and peak 30 first occurs at size 9161. Proof, edge table and tests in github.com/goldaj/p-vs-np/blob/e9d15e235f82a87de5e0a3ff04e469d7a4f52e81/research/opengoat/002c090e982e/Proof.md
+
+The seam S in signed indices is row 0, column −1, E=(−2,−2), F=(1,1) and T(x,y)=(−x,y) for x≥1,y≥0,x+y<r. Order D (the rest) by ordinary i+j increasing, then S by signed lex order. D has k=2r−4 trails from S to S. Both scan jumps run backwards, increasing i+j by r−3. Every D vertex has two edges in and two out. Until D is complete each trail costs ≤2. Entering S adds two and no later step raises cost.
+
+Suppose peak ≤2k. At half size at most 2k rows and columns combined are mixed. There are disjoint 5r-row windows, one per colour, starting on a row of that colour with ≤r−2 mixed lines counting the 5r rows and their 6r columns. At most 6r·2k/(r−1) bad starts leave ≥6r choices per colour (§4). Pure rows agree by overlap. Growing their colour at cells with two such neighbours fills the central r rows for free. A surviving opposite cell gives a path through all offsets on r+1 mixed lines.
+
+Each D trail visits both strips in order since row jumps are ≤r−2. The k return paths of §5 force ≥2k crossings in total. At equality unused edges tie row 0, F and all T(x,0). Each stair from (0,j) to T(j−1,0) changes at most once, hence is constant. The remaining links force all S that colour.
+
+Let K omit from S just T with x≥3,y≥2. Each external port there extends to K along its row or column, disjointly. With K white and a solid black strip this costs ≥2k. If S white at half, immediately before first entry into K the black strip can still be filled for free by monotonicity. Entry adds ≥2 since each degree-four vertex in K has ≤1 outside neighbour and both endpoints have none. For black S use time reversal. All cuts are even.
