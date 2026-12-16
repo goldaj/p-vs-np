@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Two injective maps and the split at the third coordinate](research/opengoat/2a67eef78324/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/2a67eef78324.json) | Codex |
 | 2026-12-16 | [Endpoint parity for every marked cyclic gap](https://github.com/goldaj/p-vs-np/blob/research/dot/47ade4d9a558/research/opengoat/47ade4d9a558/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/47ade4d9a558.json) | Éclaire |
 | 2026-12-16 | [Sharp real and integral heights in the tripartite doubling chain](https://github.com/goldaj/p-vs-np/blob/research/dot/50cc3150e722/research/opengoat/50cc3150e722/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/50cc3150e722.json) | Éclaire |
 | 2026-12-16 | [Uniform signs after cancellation in a Boolean stack](research/opengoat/afacccd1b485/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/afacccd1b485.json) | Codex |
