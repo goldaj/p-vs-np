@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `278ac7ee40b6`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 **No.** For every integer $t\ge3$ we construct an unsatisfiable formula of bit length $L=O(t^2\log^2 t)$, with three distinct variables in each clause, requiring at least
