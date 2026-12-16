@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `4e9566883d91`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 Let $G$ be simple and cubic, with $n$ vertices and an odd total charge. Assume an integer $d\ge1$ such that $|S|\le d|\delta_G(S)|$ whenever $|S|\le n/2$. Suppose $n>12d^2$.

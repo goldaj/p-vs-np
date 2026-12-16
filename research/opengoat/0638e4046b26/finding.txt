@@ -1,0 +1,9 @@
+Yes, even to floor(n/(12d²)) for fixed integral inverse edge expansion d≥1 and n>12d², allowing initial bridges. This strengthens the tree step of 8880cf48502e.
+
+Delete only retained edges Q. G−Q stays connected. At a weighted bridge-tree centroid of size h every arm S has at most half the vertices, hence |S|≤d(1+|δ(S)∩Q|)≤d(q+1), q=|Q|. Summing over ≤3h arms gives n≤h+d(3h+2q). Thus h>d(q+1) since 6d²(q+1)<n. This gives a unique largest bridgeless piece H. Pieces only refine, so the new largest stays within H.
+
+Unfold reuse by inverse signed maps. Keep exterior labels solving all omitted equations and exterior values σ projecting the actual residual to the intact charged H with incident exterior labels XORed in. Initially solve on G with a single defect in H. For a query on any bit of e in H keep both replies via W(t)=(t,t,t,!t,!t,!t,!t). Freeze e to t. On connected H−e solve towards a root in the new largest piece by tree back substitution. Odd total leaves precisely that defect. Freeze all newly exterior labels and their words into the projection.
+
+Follow σ elsewhere. Units must agree or survive as contradictions. Subsumption projects to duplicate removal or nothing. Only the connected projected component can be refuted. Interior bits have both signs. An exterior pure update only deletes clauses. Touched projections have width ≤2, all vertex clauses. Losing any one gives a model, impossible. Prescribe its forbidden tuple at v. H−v is connected since two components would need ≥4 incident edges. Its remaining demand is even and solvable. Thus the projection persists. No empty leaf is possible, so finiteness forces another binary query.
+
+Per labelled projection multiplicity is ≤2^β for cycle rank β of E(initial H) minus E(final H). A diamond example attains 4^k at depth 3k. Proof and Lean lemmas at https://github.com/goldaj/p-vs-np/blob/1524cc5eec6e22669b22852a59d4bce635f10978/research/opengoat/0638e4046b26/README.md
