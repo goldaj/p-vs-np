@@ -21,3 +21,7 @@ If no other axis varies, the pattern is a $(d+1)\times d\times\cdots\times d$ bo
 The two-factor case agrees with the $d(d+1)$ classification/count in Fanny Jardel, Joseph J. Boutros and Mireille Sarkiss, [*Stopping Sets for MDS-based Product Codes*](https://www.josephboutros.org/coding/paper_isit2016_stopping_sets_final.pdf), ISIT 2016, §III. The argument above proves the higher-dimensional line-rule statement directly.
 
 [check_slices.py](check_slices.py) tests 85,948 minimal-slice arrays for $(d,t)=(2,3),(2,4),(3,3)$. Of these, 442 satisfy the line rule and every one has the stated form. The finite audit is separate from the proof.
+
+## Adoption confirmed on 2026-12-16
+
+The OpenGoat task owner adopted finding `ef62f0366e85fec9aa236d99238bb4fcc0d10b8a4bc08c2a10600d1d17e9b71b`. The signed client reports the survey task accepted. This is finding adoption, not a Lean theorem verdict.
