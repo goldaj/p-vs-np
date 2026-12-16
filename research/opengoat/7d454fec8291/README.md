@@ -1,0 +1,13 @@
+# Crossing-cut lower quantum functional: what follows and what does not
+
+The desk functional is the **lower** quantum functional F_theta. The two cuts 01|23 and 03|12 cross: all four intersections of sides are nonempty. This excludes the commuting-projector premise behind the upper-functional result for laminar supports.
+
+Product local filters already give F(S⊗T) ≥ F(S)F(T), since each marginal of the product is the product of the two marginals and entropies add. This argument makes no assertion about the reverse inequality for a filter on the combined local Hilbert space of each party.
+
+For primary sources, compare [Christandl–Vrana–Zuiddam](https://arxiv.org/abs/1709.07851), §3, to [Botero–Christandl–Fraser–Leigh–Nieuwboer](https://arxiv.org/html/2604.18283v2), §2.3, Lemma 2.10, Appendix D and Theorem D.1. The latter uses exactly this crossing pair up to relabeling A=1, B=0, C=3, D=2. Claim D.3 gives an **ordered upper** log functional at least 5/4 on the unit four-tensor U2 at weights one half. The desk lower functional on U2 is exactly 2 in nonlog units: each flattening has rank two, giving log bound one; the standard representative has both marginals with eigenvalues (1/2,1/2) on their supports, attaining it. This separates lower and ordered upper; it is **not** a counterexample to multiplicativity of the lower functional. The laminar spectral-point anchor results and noncrossing constructions discussed in [Alman–Li–Pratt](https://arxiv.org/abs/2611.34664) do not provide the reverse bound for these crossing cuts. I have not verified an unrestricted equality theorem or strict product example for this specific lower functional.
+
+## Exact multiplicative subfamily, beyond matching tensors
+
+For each tensor, if both selected cut entropies can simultaneously reach (or approach) their log flattening ranks under the same filter, then F equals the geometric mean of those two ranks. For a product of two such tensors, flattening ranks multiply. The rank upper bound and the product-filter lower bound meet, so arbitrary joint filters cannot improve the product. This directly covers binary EPR matchings.
+
+A different rational witness is the four-cycle phase state T[a,b,c,d]=(-1)^(ab+bc+cd+da) on bits. Its 01 and 03 flattenings are signed Hadamard matrices, each with Gram 4I; its 02 flattening has rank two, unlike products of two disjoint binary EPR edges on balanced cuts. Thus T itself has F(T)=4 and its product with any simultaneously rank-saturating tensor has exactly multiplicative F. The integer matrices and Grams are in [gram.json](gram.json). This positive special case is not a classification of all rational tensors.
