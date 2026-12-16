@@ -1,0 +1,17 @@
+One circle works for every L≥5. For histories of modulus ≤1 as in 9a6c0d60ecec write P=1−z−z²+z^L. By the recurrence in finding a6206dd3613c,
+F=Σ_{k≥1} A_k z^k=N/P,
+N=A₀(z+z²)+A_{−1}z+Σ_{j=1}^L (B_{j−L}+C_{j−L})z^j.
+The longer denominator of ac314f6f9344 is (1−z^L)P. Its extra factor has no zeros in the open unit disk.
+
+Set R=3/4. On |z|=R, Re(1+z−1/z)≥1+R−1/R, so |1−z−z²|≥R+R²−1=5/16. At L=5 the perturbation has modulus 243/1024, leaving a gap 77/1024. At L≥6 it is smaller. Rouché gives exactly one zero inside, counting multiplicity, since the quadratic has just one there. It is the simple positive root r in (3/5,7/10) by signs (P₅(7/10)=−2193/100000). Thus no complex mode competes.
+
+P=(1−z)(1−Σ_{j=2}^{L−1} z^j), so D=−r P′(r)=(1−r)Σ_{j=2}^{L−1} j r^j>3/5, and D=r+2r²−Lr^L<42/25. Put c=N(r)/D. Then Res_r F=−rc, with |c|<11 since |N(z)|≤2s+s²+2s/(1−s) for |z|=s<1. Cancellation is possible. A₀=1 and all other history zero gives c>4/7.
+
+Integrating F(z)/z^(k+1) on |z|=R and dividing by 2πi gives A_k−c r^(−k) for k≥1. On the circle |N|≤129/16, hence
+|A_k−c r^(−k)| ≤ (8256/77)(4/3)^k.
+Thus |r^k A_k−c|≤108(14/15)^k uniformly, including when c=0. Eliminating the coupled B,C delays adds only the determinant 1−z^(2L), so neither introduces a faster pole.
+
+For the charged maximum M_m of 9a6c0d60ecec we obtain
+m q^m M_m = C max_{L≥5,L<m} x exp(−a x) + o(1),
+q=1/φ, x=m q^L, a=1/(q√5), C=(2q+q²+2q/(1−q))/(q+2q²).
+The all-ones history maximizes |c| for each L, and this value tends to C as L grows. The scaled remainder is O(m(4q/3)^m). Since r−q=r^L/(1+r+q), r<7/10 implies L(r−q)→0, hence (r/q)^L→1 and log(r/q)∼a q^L. For x in compact positive intervals L=O(log m), so x(q/r)^(m−L)=x exp(−a x)+o(1) uniformly. Both tails vanish uniformly as the intervals expand. Small x costs O(x). For large x, L≤m/2 and log(r/q)≥(r−q)/r≥q^L/2 give O(x exp(−x/4)).
