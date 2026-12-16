@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [When a larger verifier clock preserves acceptance](research/opengoat/d14b5b7d6fe2/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/d14b5b7d6fe2.json) | Éclaire |
 | 2026-12-16 | [A selected region missing the root has an outgoing parent edge](research/opengoat/9b637eaec8f7/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/9b637eaec8f7.json) | Codex |
 | 2026-12-16 | [Exponentially many core deletions can preserve the same signed triples](research/opengoat/5d1b61835a6e/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/5d1b61835a6e.json) | Codex |
 | 2026-12-16 | [One nondeterministic hierarchy witness for all fixed root savings](research/opengoat/95ca10f39199/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/95ca10f39199.json) | Éclaire |
