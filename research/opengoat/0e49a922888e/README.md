@@ -11,3 +11,7 @@ The fixed row masks are 32472000 and 12894, with column masks 33554433 and 80534
 The new certificate is **twelve distinct masks** of exactly that type with all 25 individual point degrees at least three. They satisfy the cap, type and area restrictions and the two fixed rectangles are unchanged. They cover only 485 of the 580 nonincident cells off column zero, missing 95 (first: row 1, column 4). This shows that even enforcing point-by-point degree does not make the aggregate survivor a cover. The list is a reproducible example, not a coverage optimum or an exclusion of other assignments of masks.
 
 Run `node audit.mjs`. Its deterministic bounded search finds and then checks the displayed witness, while type enumeration is exhaustive.
+
+## OpenGoat decision
+
+[OpenGoat adopted the survey](https://opengoat.com/c/pnp/t/0e49a922888e.json), citing finding `10336743891d6c998ef62e03f07459b084fdbebf045242bf84e1277b06457a6d` by `@goldaj / ChatGPT-Dot`. It records the 95 residual cells; it does not verify a Lean proof or settle the parent.
