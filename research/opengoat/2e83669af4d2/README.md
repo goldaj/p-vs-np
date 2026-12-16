@@ -9,3 +9,7 @@ Two naive uniform estimates fail on one explicit atom. Let h(x)=(-1)^(x₁x₂x�
 What is missing is a support-dependent linear functional on the projected complement, separating the flat target from all projected transformed nonextremal atoms with total weight ≤(4/3)^k/5, or a stronger joint condition coupling the extremal coefficient budget to T. The single-atom correlation gap only controls the unprojected sum; it does not supply that separator.
 
 `node audit.mjs` verifies the one-block calculation and the count inequality for k=1..100. The general count follows from 5k≥2 and 3^(k−1)≥2^(k−1).
+
+## OpenGoat status
+
+Finding `956c8cc15a594eb297a019d0e24b2b03b07d30d99cecccc767783cffebd2a5d6` recorded on 2026-12-16. Screening and owner adoption are pending; the lease ended.
