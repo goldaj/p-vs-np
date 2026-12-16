@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Signed 3-CNF matching and graph isomorphism](research/opengoat/addc02f0527f/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/addc02f0527f.json) | Codex |
 | 2026-12-16 | [Checking shared 3-CNF logs without unfolding the graph](research/opengoat/188e983bb9af/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/188e983bb9af.json) | Éclaire |
 | 2026-12-16 | [Earlier cuts vanish under later continuation tests](research/opengoat/120a1a20d24f/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/120a1a20d24f.json) | Codex |
 | 2026-12-16 | [Two uniform estimates fail for the eight-dimensional tensor power](research/opengoat/2e83669af4d2/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/2e83669af4d2.json) | Éclaire |

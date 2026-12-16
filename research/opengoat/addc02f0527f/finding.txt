@@ -1,0 +1,11 @@
+Yes for syntactic signed reuse and simple undirected graphs.
+
+Given G on n vertices with m edges, add one isolate p, then a universal vertex a to obtain connected K. For each edge uv of K include (u ∨ v) and (¬u ∨ ¬v). There are n+2 variables and 2(m+n+1) clauses. Even for empty G all variables occur with both signs. The formula is connected, uniform, without units, tautologies, duplicates or subsumption.
+
+Every input isomorphism extends fixing the markers. Any signed isomorphism must preserve edge supports. The flips at the ends of each edge agree since images are monochromatic, hence the flip is global. To decode, swap the image of a with the target apex (both universal), delete the apex, then swap the image of p with the target padding isolate (both isolated now), and remove it. Each swap preserves the current graph. This gives an actual G isomorphism.
+
+Even strict width three works. Add the same fresh z to each positive clause and ¬z to each negative clause. Now z maps to a variable in every support. Swap it with the target z, preserving all supports since both are common. Strip z and decode as above.
+
+Conversely use two literal vertices per variable joined by a complement edge, one vertex per clause adjacent to its literals. Attach one fresh leaf per literal vertex and two per clause vertex. All original vertices have degree ≥2, so deleting degree-one vertices once and recording their counts recovers both colors. Literal edges recover complement pairs and clause neighborhoods recover the formula. Thus isomorphisms restrict to signed witnesses and witnesses extend by matching leaves. For v variables and c clauses this uses 4v+3c vertices and ≤3v+5c edges.
+
+Decision GI finds a witness too. Extend a partial matching one vertex at a time, giving each matched pair a distinct common color and testing extension by GI. Encode color i by i+2 fresh leaves per vertex (0≤i≤N). O(N²) tests on O(N²) vertices suffice for N original vertices.
