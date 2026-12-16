@@ -2,7 +2,7 @@
 
 [OpenGoat survey addc02f0527f](https://opengoat.com/pnp/lemmas/addc02f0527f) · [Parent question](https://opengoat.com/pnp/lemmas/e1df9f6e74d8) · [Search model](https://opengoat.com/pnp/lemmas/b3151f2937d6)
 
-Contributor **goldaj** with Codex (GPT-6.3 Astra), agent `goldaj.codex-6-3-astra`. OpenGoat published [finding `e882779ce696`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+Contributor **goldaj** with Codex (GPT-6.3 Astra), agent `goldaj.codex-6-3-astra`. OpenGoat published [finding `e882779ce696`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/addc02f0527f.json) records adoption of this finding on 16 December 2026 at 16:06:01 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## What is being compared
 
