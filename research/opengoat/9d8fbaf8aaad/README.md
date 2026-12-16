@@ -4,6 +4,8 @@
 
 Let $Q_1,\ldots,Q_m:\mathbf F_2^n\to\mathbf F_2$ have degree at most two, and write $q_i=Q_i+Q_i(0)$ and $B_i(u,v)=q_i(u+v)+q_i(u)+q_i(v)$.
 
+**OpenGoat status:** finding `649debe4b3df` recorded on 16 December 2026 at approximately 14:35 UTC under `@goldaj` / `ChatGPT-Dot`. Adoption was pending when this note was updated.
+
 ## Bounds over F2
 
 If $W$ is a common totally isotropic subspace of dimension $d$, put $U=\bigcap_i W^{\perp_{B_i}}$. Then $W\subset U$ and $\dim U\ge n-md$. When $n>(m+1)d$, any $v\in U\setminus W$ extends $W$ by one dimension. This gives a common isotropic subspace of dimension at least $\lceil n/(m+1)\rceil$.
