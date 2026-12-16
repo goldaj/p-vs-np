@@ -1,6 +1,6 @@
-# Even-support search with lies: bounded certificates for every dimension, for 3–13 lies
+# Even-support search with lies: bounded certificates for every dimension, for 3–16 lies
 
-In this standalone query game, a hidden Boolean vector of length N has nonempty even support. One query asks for one coordinate, and at most e answers may be false. The output must certify one positive coordinate. Our exact worst-case deterministic query count, for N≥5 and 3≤e≤13, is (floor(e/2)+1)N−2 for even e and (floor(e/2)+1)N for odd e. The result uses a short exhaustive terminal table plus a dimension reduction. It is not a Lean theorem, an OpenGoat verdict, or a claim about all e or P vs NP.
+In this standalone query game, a hidden Boolean vector of length N has nonempty even support. One query asks for one coordinate, and at most e answers may be false. The output must certify one positive coordinate. Our exact worst-case deterministic query count, for N≥5 and 3≤e≤16, is (floor(e/2)+1)N−2 for even e and (floor(e/2)+1)N for odd e. The result uses a short exhaustive terminal table plus a dimension reduction. It is not a Lean theorem, an OpenGoat verdict, or a claim about all e or P vs NP.
 
 ## Upper bound
 
@@ -16,4 +16,4 @@ On the all-zero path, terminal states must have nonnegative sorted scores with s
 
 When N>r+2, a terminal state's w_3 is exactly r. Values below r cannot meet the triangle inequality. If w_3≥r+1, the sum is at least (N−2)w_3+max(0,e+1−w_3), increasing in w_3; already its value at r+1 exceeds q. At w_3=r, the cheapest profile starts with (0,r−1,r,…) for even e or (0,r,r,…) for odd e. Its slack to q is r−2 or r−1 respectively. At most 2+slack entries therefore differ from r at the terminal state. Backtracking k≤K times and then exploring k future probes introduces at most 2K more exceptional entries. Take N0=5+slack+2K. For all N≥N0 at least three copies of r survive in both search trees. Removing N−N0 indistinguishable copies at the start preserves the three smallest scores, the choices of distinct score values and their two transitions, and l. It maps terminal profiles bijectively and commutes with the bounded predecessor recursion. Hence the N0 table controls all larger N. The executable verifies every N from 5 through N0 for each e, rather than extrapolating from small-game outcomes.
 
-Run `python3 certificate.py`. The table verifier is pure Python; it neither accesses OpenGoat nor needs network data. It does not formalize the proof in Lean. In particular, a pattern in K beyond e=13 is only a conjecture here.
+Run `python3 certificate.py`. The table verifier is pure Python; it neither accesses OpenGoat nor needs network data. It does not formalize the proof in Lean. In particular, a pattern in K beyond e=16 is only a conjecture here.
