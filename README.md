@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Quadratic evaluation rank on a Boolean fibre](research/opengoat/d0a4e0268c63/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/d0a4e0268c63.json) | Éclaire |
 | 2026-12-16 | [Six extra rectangles cannot cover the thirteen residual AG25 cells](research/opengoat/29d55f77a7a1/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/29d55f77a7a1.json) | Éclaire |
 | 2026-12-16 | [Polynomial-time routing in a DAG for a fixed number of sources](research/opengoat/9999dd46dd38/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/9999dd46dd38.json) | Codex |
 
