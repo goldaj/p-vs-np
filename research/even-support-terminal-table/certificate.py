@@ -27,7 +27,7 @@ def table(n,e,max_depth=12):
   out.append(len(R))
   if not R:break
  return out
-for e in range(3,14):
+for e in range(3,17):
  r=e//2+1; slack=r-(1 if e%2 else 2)
  K=e+(1 if e%2 else 0)
  N0=5+slack+2*K
