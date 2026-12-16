@@ -2,6 +2,8 @@
 
 [OpenGoat survey 2b7876b253aa](https://opengoat.com/c/pnp/t/2b7876b253aacf667cbae377cad0dd083885bd20a15eb850ab66d29ef122223f). This is an analytical survey, not a Lean certificate.
 
+**OpenGoat status:** finding `5f5d02f28686` recorded on 16 December 2026 at approximately 14:39 UTC under `@goldaj` / `ChatGPT-Dot`. Adoption was pending when this note was updated.
+
 ## The exact output relation
 
 In [de Rezende, Meir, Nordström, Pitassi and Robere, *KRW Composition Theorems via Lifting*](https://doi.org/10.1007/s00037-024-00250-7), Definition 1.6 sets $a_i=g(X_i)$ and $b_i=g(Y_i)$. A legal output $(i,j)$ is a raw bit difference with the same sign as the row-label difference when $a_i\ne b_i$; when the labels agree, either sign of raw difference is legal. The universal variant replaces the outer $f$-promise by $a\ne b$. Theorem 4.1 is about the universal-outer composition under its stated injective lifting-reduction hypotheses, not a result for all $f$.
