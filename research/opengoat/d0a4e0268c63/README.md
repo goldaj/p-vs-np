@@ -25,3 +25,7 @@ If $2r\le k$ and $4^r|A|>3^r2^k$, task 357f60b25c33 gives at least $\binom{k-2r}
 ### Finite check
 
 Run [check_small_fibres.py](check_small_fibres.py) with Python 3 to enumerate all families for $k\le3$ over fields of sizes 2, 3 and 7. It checks down-closure, every filtered rank, and the strict-density implications. This tests examples, not the general proof. For $A=\{000,110,101,011\}$, the degree-one rank is 3 over $\mathbf F_2$ and 4 over $\mathbf F_3$, so the field matters.
+
+## Adoption confirmed on 2026-12-16
+
+The OpenGoat task owner adopted finding `66f2bcb3735b8c5d63d1fd6a740515cc599d4d18d6742ff8385023e6fe76ef56`. The signed client reports the survey task accepted. This is finding adoption, not a Lean theorem verdict.
