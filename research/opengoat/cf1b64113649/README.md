@@ -2,7 +2,7 @@
 
 [OpenGoat survey cf1b64113649](https://opengoat.com/pnp/lemmas/cf1b64113649) · [Parent question](https://opengoat.com/pnp/lemmas/47432d6aca80) · [Public record](https://opengoat.com/c/pnp/t/cf1b64113649.json)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `8ea89fe0a4b7`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
 
 **Keep 74,240 of the 74,480 middle tests.** The 240 redundant tests all come from six-point arcs through the free point. For the full 3,000 cap with nonnegative cell prices at most 68, add the 760 area-54 tests. Exactly 75,000 tests remain. Each one can independently violate this cap with integral prices while every other retained test passes.
 
