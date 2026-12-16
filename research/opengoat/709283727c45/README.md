@@ -65,3 +65,21 @@ The test exhausts assignments at these sizes and samples one signed relabeling p
 [Rigidity.lean](Rigidity.lean) proves that a displacement with the two modular drop bounds and the unordered tag condition vanishes everywhere. Use the least nonnegative representative at each index, extended periodically to natural numbers. Each bound is smaller than the modulus, so a drop either stays in range or wraps once. The proof follows the five positions in the walk and uses induction to pass from consecutive positions to the whole ring.
 
 The file passed `og lean Rigidity.lean --hub pnp --warnings` in the pinned judge image `sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`. Its SHA-256 digest is `9c982583269cfc7460fbd779af6eeefd15143d5d889748eeec9824a3c00b2b5d`. This standalone check covers the arithmetic lemma. The extraction of its hypotheses from the clauses is proved in prose above.
+
+## Orientation across the stride cycles
+
+[Review request `671f7977c08e`](https://opengoat.com/c/pnp/t/709283727c45.json) asks for the modulus assumptions. Finding `bf315ae89e85` gives a local argument using injectivity. The following test uses just the two displacement laws. It also locates the exceptional modulus for the tagged ring.
+
+For $m\ge13$, distances $1,2,3,5,6$ are distinct as unoriented distances, each smaller than $m/2$. This suffices to extract the two laws. With free selectors present, only the tag meets the ring in exactly two points at distance three. Every other paired support meeting the ring exactly twice uses two consecutive positions.
+
+Write $s_i=1$ for a backward stride and $s_i=0$ for a forward one. Then $D_{i+3}=D_i-6s_i$ and $D_{i-2}=D_i-3s_i$ modulo $m$. Applying the moves in the two different orders gives
+
+$$
+m\mid 3(s_i+s_{i+3}-2s_{i-2}).
+$$
+
+The expression has absolute value at most six. For $m>6$ it vanishes, and since all three entries are bits, they coincide. Hence $s$ is invariant under the two moves and their composition $+1$. This links all stride cycles. The positive orientation gives constant displacement. In the negative orientation each unit step drops $D$ by nine. Comparing three unit steps with one stride gives $m\mid 27-6=21$.
+
+For $m\ge13$ the only exceptional value is $21$. The bare tagged ring really does admit $\varphi(i)=3-8i\bmod 21$. It is a permutation since $\gcd(8,21)=1$, exchanges the tag endpoints, takes the offsets $3,6$ to $-3,-6$, and swaps the offsets $2,5$. This example concerns the ring and tag alone. The actual construction has $m=16n\ge80$ and never admits the negative case.
+
+[Orientation.lean](Orientation.lean) checks uniformity, the displacement conclusion, the modulus condition and the two negative laws of the exceptional example. The clause interpretation and verification of the full permutation above are separate. The file passed `og lean Orientation.lean --hub pnp --warnings` in the same pinned image. SHA-256 `edc911111a4148dff2cf988098a90e9743e47bff46f9def1ebcc1550d64030cf`.
