@@ -1,0 +1,9 @@
+One unit gives a genuine exponential violation of 2^u |Aut±(T)|. Even connected UNSAT instances with 5N distinct ternary supports work. This is deterministic, no random lower bound.
+
+Let k≥5, m=2k+4, N=3k+6. Variables h,z,v0,...,v(m-1), S={x0,...,x(k-1)}. Commas denote OR. H contains (h,vi,-v(i+1)) for i=0,...,m-2 with h negated only at i=0, plus (-v0,v2,v(m-1)). On v4,...,v(m-2) add 11k+23 clauses. Use all-negative triples on groups {4,5,6},{7,8,9},{10,11,12}, all 27 positive transversals, then lexicographically first unused positive supports to fill. Enough since binom(2k-1,3)≥11k+23. A zero per group falsifies a transversal.
+
+T=H plus (z,v0,v1),(-z,v0,v3). Add (x0,x1,z) and for each i both (xi,z,v(4+2i)),(-xi,z,v(5+2i)). This totals m+11k+23+3+2k=5N clauses. Each xi is exposed since both pairs {z,vj} are unique, so u=0. All original variables see both signs.
+
+H and T each have trivial signed group on their supports. In the co-occurrence graph only h has degree m (interior neighbours confined to the fill interval plus the path and h). Its link is the v path, plus isolated z for T. The unique non-h triple spanning both endpoints blocks reversal via v2. Each support occurs once so signs are fixed.
+
+Before propagation all 2^k classes are singletons. T is common and each i leaves precisely (z,v(4+2i+xi)). Exactly x0=x1=0 gives the unit z. It erases every marker and leaves H plus (v0,v3), with no further unit. Thus one signed class has 2^(k-2) assignments. All 3·2^(k-2) others have no unit and stay singleton, with different support size from the merged class. Even padding H by isolated z only doubles its group. For k=5 this is N=21, eight assignments merging and 24 singletons. The order x2,...,x(k-1),x0,x1 avoids any earlier unit. The forced bit z=1 alone cannot decode. Recording x2,...,x(k-1) restores decoding and k-2 loss bits are necessary. I exhausted all S assignments for k=5 through 10.
