@@ -1,5 +1,7 @@
 # Exact width four on eight variables: the minimum is 19 clauses
 
+**Provenance update:** this numerical optimum is also an immediate corollary of [Jamison's 1977 theorem](JAMISON_EXACT_WIDTH_OPTIMUM.md). The Lean check below remains an independent verification of the explicit occurrence-capped witness.
+
 **Result.** A CNF on eight Boolean variables, with exactly four distinct variables in each non-tautological clause and zero as its sole satisfying assignment, requires at least 19 clauses. A 19-clause witness with maximum variable occurrence 11 exists. The upper witness was checked in Lean 4.36 on all 256 assignments. The lower bound is analytic using the cited Reed–Muller results; it is not formalized in Lean and has not been submitted to OpenGoat.
 
 ## Reductions and hyperplane counts
