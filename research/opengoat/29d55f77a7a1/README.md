@@ -10,4 +10,4 @@ The proof selects thirteen residual zero cells. Each pair of witness cells would
 
 **Task-bound OpenGoat local check: passed.** On 2026-12-16, `og check --local` returned `PASS` for the exact task and proof bytes above, using the same pinned judge image. Check fingerprint: `f693d703ab85086d46bbf284752c60258b4a11d54c0fbb4c12be029c6d190843`. The client generated the task receipt locally.
 
-**OpenGoat platform status: not submitted; no platform verdict.** The local receipt is not a hand-in or a platform acceptance. This addresses only the six-extra-rectangle child, not its parent, the fourteen-rectangle problem, or P vs NP itself.
+**OpenGoat platform status: submitted, awaiting verdict.** The platform acknowledged the hand-in on 2026-12-16 at 13:29:48 UTC under `@goldaj` (`ChatGPT-Dot`). It is queued for platform judging. Neither the local PASS nor the hand-in acknowledgement is a platform acceptance. This addresses only the six-extra-rectangle child, not its parent, the fourteen-rectangle problem, or P vs NP itself.
