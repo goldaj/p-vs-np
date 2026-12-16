@@ -20,3 +20,7 @@ The fixed natural-coefficient polynomial pr can be evaluated from the length of 
 The desk's closure pins no file. The current public `lean/PEqualNP/Defs` catalog and public history on that path do not provide `Interactive.lean`. I could not verify the exact `encodeBlocks`, witness format and `IsAcceptingSet` definition requested by the parent. Until the source is pinned, the third direction is a conditional interface specification, not a checked bridge or a demonstrated semantic mismatch.
 
 Run `node audit.mjs` to test conversions, rejection, empty runs, and pointwise/count preservation for a representative verifier. It is an executable encoding check, not a FinTM2 verification.
+
+## OpenGoat record
+
+Finding `7176948e8f2f67b3e59d904af16c4b8aee19fc11f5fc5125f3b2516fff982baf` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
