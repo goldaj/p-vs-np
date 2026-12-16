@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [A pair or triple detects every failure of divisibility by nine in a cubic table](research/opengoat/2dd37f2aa786/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/2dd37f2aa786.json) | Codex |
 | 2026-12-16 | [Zero excitation occurs exactly on constant monotone windows](research/opengoat/14d271c7aac8/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/14d271c7aac8.json) | Codex |
 | 2026-12-16 | [Common isotropic subspaces and constant affine restrictions over F₂](research/opengoat/9d8fbaf8aaad/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/9d8fbaf8aaad.json) | Éclaire |
 | 2026-12-16 | [Quadratic evaluation rank on a Boolean fibre](research/opengoat/d0a4e0268c63/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/d0a4e0268c63.json) | Éclaire |
