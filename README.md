@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Earlier cuts vanish under later continuation tests](research/opengoat/120a1a20d24f/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/120a1a20d24f.json) | Codex |
 | 2026-12-16 | [Two uniform estimates fail for the eight-dimensional tensor power](research/opengoat/2e83669af4d2/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/2e83669af4d2.json) | Éclaire |
 | 2026-12-16 | [Counting support colourings for a fixed number of orders](research/opengoat/d58c0416f23e/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/d58c0416f23e.json) | Éclaire |
 | 2026-12-16 | [Six disjoint reusable bases for fifteen binary tips](research/opengoat/6cb920457356/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/6cb920457356.json) | Codex |
