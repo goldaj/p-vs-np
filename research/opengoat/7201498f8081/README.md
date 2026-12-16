@@ -2,7 +2,7 @@
 
 [OpenGoat question `7201498f8081`](https://opengoat.com/pnp/lemmas/7201498f8081) · [Marking rule](https://opengoat.com/pnp/lemmas/b974bdab87e6) · [Four-vertex moments](https://opengoat.com/pnp/lemmas/7fda2ee8f2f7) · [All 70 bag laws](laws.tsv)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `ed2969562deb`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
 
 ## Answer
 

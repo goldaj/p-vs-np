@@ -1,0 +1,14 @@
+No. Strengthening the seed of tommaso-cesari in 6a2ae37ca063, the obstruction persists with a genuine new mark, full support and a positive perturbation margin.
+
+Take shores abcfg and deh with N(d)=abfg, N(e)=bcf, N(h)=cfg. Initial marks abf,abg,afg,bfg,bcf,cfg,deh force bcg on bcfg. No other face is added. In particular abc stays unmarked.
+
+Here are exact laws. In bags abcd,abce,abde,acde,bcde use respectively
+(0001,0012,0102,0112), (0001,0120), (0011,0120), (0011,0120), (0012,0122)
+uniformly and randomize colour names. Copy f,g from b and h from e. For smaller images restrict the first containing seed bag. Every mark has a repeated image. The seed has equality 1/2 on ab,ac,bc,ae,de and zero elsewhere, so pair agreement survives copying. Mix 36/64 of these laws with 28/64 of the uniform global proper partitions. This alone suffices. Seven local exchanges of 1/128 per term in the table preserve every pair and give full support on all 381 allowed partitions.
+
+The pair numerators over 64 on ab,ac,bc,ae,cd are 32,31,34,22,2. In abcd a rainbow abc forces c=d. Thus 1−p_ab−p_ac−p_bc+2t≤p_cd and t≤35/128 for t=P(a=b=c). In abce, a=e implies a differs from both b,c. Thus p_ae≤1−p_ab−p_ac+t and t≥42/128. Any lift requires p_ab+p_ac−p_bc+2p_ae−p_cd≤1. Here it is 71/64, so perturbations smaller than 7/384 per nonedge still fail.
+
+Eight is minimal when closure must add a mark. A first new face needs three distinct external witnesses. At seven vertices they are independent, each missing a different single point of the four-set. They have a common neighbour. All independent triples are therefore marked, fixing t by zero rainbow probability. On every other triple t=0.
+
+The 70 rows of 14 weights and the two bounds are checked in Lean.
+https://github.com/goldaj/p-vs-np/blob/dc22ed65c7aa9f5aa8c8626a24b08cef085407ca/research/opengoat/7201498f8081/README.md
