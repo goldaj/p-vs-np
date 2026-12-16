@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Multiplicativity when both cuts saturate their rank bounds](research/opengoat/7d454fec8291/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/7d454fec8291.json) | Éclaire |
 | 2026-12-16 | [Separating true and false inputs by averaging reflections](research/opengoat/50752bcc0ff0/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/50752bcc0ff0.json) | Éclaire |
 | 2026-12-16 | [Why the two decorated port branches cannot match](research/opengoat/534974745660/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/534974745660.json) | Codex |
 | 2026-12-16 | [When a larger verifier clock preserves acceptance](research/opengoat/d14b5b7d6fe2/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/d14b5b7d6fe2.json) | Éclaire |
