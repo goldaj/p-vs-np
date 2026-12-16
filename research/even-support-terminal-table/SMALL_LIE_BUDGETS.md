@@ -1,6 +1,6 @@
 # Any support divisor with at most two lies
 
-For a nonempty support of size divisible by d≥2, N≥2d, the exact deterministic query counts with respectively zero, one, or two lies (for d≥3 in the two-lie statement) are N−d, N−d+2, and N−d+4. The upper bounds are the greedy bound from [the general divisibility note](MULTIPLE_SUPPORT.md). The two-lie case uses a depth-three finite certificate coupled over all d,N.
+For a nonempty support of size divisible by d≥2, N≥2d, the exact deterministic query counts with respectively zero, one, or two lies (for d≥3 in the two-lie statement) are N−d, N−d+2, and N−d+4. The upper bounds are the greedy bound from [the general divisibility note](MULTIPLE_SUPPORT.md). A depth-three certificate is included, followed below by a uniform analytic strategy that avoids any finite computation.
 
 In the stronger lower-bound game, the player wins automatically if the d+1 smallest coordinates no longer give all d-subsets within e lies. Otherwise those subsets share no common coordinate. With sorted zero-minus-one scores w and l positive replies, this automatic win condition is l+w2+…+w_(d+1)>e. It is monotone under further zero replies.
 
@@ -17,3 +17,14 @@ Thus three steps back the only possible profile has d zeros and otherwise ones, 
 To bound d and N, removing arbitrarily many excess ones leaves the decision tree unchanged as long as at least 19 initial ones remain: over the next three queries at most three ones can move, and at most three ones can enter the first d+1 scores (initially those are all nonpositive). For d≥20, also remove d−20 initial zeros and reduce d by the same amount, until d=20 and N=40. At most three zeros can move so there are always abundant zeros of the same score; the copies being removed can always be taken from the first d+1 scores other than the minimum. Dropping these zeros from the sum and shrinking d leaves the threshold test unchanged. The retained zeros and ones cannot run out, so the set of available distinct scores is unchanged at every coupled step. For each d between 3 and 19 compare N>d+20 to N=d+20; check the rest individually. The verifier checks 171 representative states. The d=2 two-lie case has its separate terminal argument; no claim is made for all higher e or N<2d.
 
 No Lean verification or OpenGoat verdict.
+
+## Analytic last three replies
+
+Let S mean one −1, d zeros and otherwise positive scores, with l=1. The adversary must keep l plus the sum of the d smallest scores excluding the minimum at most two.
+
+- In S with three slots left, reply zero to a negative or positive score, one to a zero. The resulting cases are A (d+1 zeros, l=1), unchanged type S, or B (two −1, d−1 zeros, l=2), each with two slots.
+- In A with two slots, reply zero to a positive score, then zero on the last query. If asked at zero reply one; one slot then remains with one −1, d zeros, l=2. At this last state reply one to a zero and zero otherwise.
+- In B with two slots, a negative score receives zero and reduces to that same l=2 last state. A positive score receives zero, then a final zero is safe. A zero receives one, giving three −1, d−2 zeros, l=3; the final zero reply is safe. If it raises a zero to +1, the selected d-score sum is at most −2+1.
+- In S with two slots, first give zero. A query to −1 produces A with one slot, on which a zero is safe. A zero query produces one −1, d−1 zeros, l=1; give one on a final zero score and zero otherwise. A positive query leaves S with one slot, on which a zero is safe.
+
+Every described intermediate and terminal state meets the bound. A positive value used in the upper bound after losing a zero is a freshly created +1. This closes the lower bound for all d≥3 without relying on truncation or search.
