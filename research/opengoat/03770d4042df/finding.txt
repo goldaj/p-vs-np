@@ -1,0 +1,11 @@
+No. For w=(b,u) with first bit b, signed equivalence is exactly equality of tails u up to reversal. Thus the fibre is two words for a palindrome, four otherwise.
+
+Pin port 1 then 2. After one pin no unit or pure is available in the block, even if +24 subsumes +246. Equal pins t leave a separate private part satisfied by (t,1−t,1−t,1−t,1−t) on 3..7. Keep the cycle component. Unequal pins close by branching on at most five private bits. The three matchings on 4..7 forbid a two-two split and force bits 1..3 opposite the majority.
+
+Each vertex now has a complementary binary pair enforcing XOR c(i)=w[i mod m] XOR [i=0]. Every variable has both signs and no binary spans just one block, so no further simplification applies.
+
+The connected components of intersecting complementary ternary supports are precisely the intact blocks. A signed map has constant flip on each support since both forbidden triples are monochrome. These flips agree throughout each block. Its unique unpaired positive 124 forbids flipping. Binary pairs join the blocks cyclically and distinguish equality from inequality. Thus the map preserves the charged cycle. Conversely exchange ports by (12)(56) in each reversed block. This exchanges lines 145/246 and 167/257, fixing the rest and lifting every charge isomorphism.
+
+An adjacency map without immediate returns has fixed direction. It preserves antipodes, so must send the only unequal antipodal pair {0,m} to itself. For fixed target the image of 0 and direction determine the map and hence w via c(i+m). Lean proves this four-word bound. Half-turn toggles b and reflection about 0 reverses u. Hence (2^(m−1)+2^ceil((m−1)/2))/2 classes, agreeing with 26a4f179d68f. Earlier cache hits may skip some words. Clause-level checks cover m=5..10.
+
+https://github.com/goldaj/p-vs-np/blob/37d1e78474785e0ed3a3b3bb8b43b535f202a209/research/opengoat/03770d4042df/README.md

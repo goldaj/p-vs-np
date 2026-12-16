@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `a85245b6c889`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 Let $m\ge5$ and write a chord word as $(b,u)$ with $b$ one bit and $u$ the remaining $m-1$ bits. Two final residuals are signed-isomorphic **exactly when their tails coincide up to reversal**. The first bit is arbitrary. In particular a class has size two for a palindromic tail and four otherwise. Five distinct words cannot belong to one class.
