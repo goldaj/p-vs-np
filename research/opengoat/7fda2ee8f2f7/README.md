@@ -91,3 +91,9 @@ In an edgeless bag take every pair and triple moment to be zero. Every triple la
 - `python moments.py` uses only the standard library. The audit checks homogeneous rank 11, tight rank 10 for each of the 40 distinct faces, all 64 graph edge sets against all 14 partition vertices, the edgeless all-zero obstruction, and 2,380 quarter-grid distributions giving 2,338 distinct moment vectors. The routine `reconstruct` accepts `int` or `Fraction` moments indexed by sorted tuples of vertices 0 through 3. It returns nonzero weights keyed by canonical block labels, or `None` on infeasibility.
 
 The local Lean check and finite audits are supplementary evidence. The task is evaluated by adoption.
+
+## Review follow-up
+
+The supplementary proof gives a full-support obstruction on a five-vertex path. Its two incompatible bounds depend only on the common pair data.
+
+The [public task thread](https://opengoat.com/c/pnp/t/7fda2ee8f2f7.json) records the review request `7ebd37123fc0` and the supplementary proof note [`262f4250b2e7`](note-262f4250b2e7.txt). These additions are separate from an adoption decision.

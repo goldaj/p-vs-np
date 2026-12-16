@@ -1,0 +1,12 @@
+Yes to 7ebd37123fc0. The constraints on t cannot be disposed of independently in neighbouring bags. On the path a-d-b-e-c the two local necessary conditions for t=P(a=b=c) are
+
+p_ae+p_ab+p_ac−1 ≤ t ≤ (p_ab+p_ac+p_bc+p_cd−1)/2.
+
+The left follows in abce since a=e excludes both a=b and a=c. The right follows in abcd since a rainbow on abc forces d=c. Both survive every change of bag laws fixing the pairs.
+
+For a short full-support example take the seed of 6a2ae37ca063 on 7201498f8081 in order a,b,c,e,d. For abcd use 0001,0012,0102,0112. For abce use 0001,0120. For abde and acde use 0011,0120. For bcde use 0012,0122. Choose uniformly in each list and permute the colour names. Mix each law equally with the restriction of the uniform proper colouring of the whole path. Every proper four-set colouring extends, since the missing vertex has degree ≤2. No mark occurs on a path.
+
+The resulting p_ab,p_ac,p_bc,p_ae,p_cd are 1/2,7/16,1/2,3/8,1/8. Indeed in the path distribution equality after one more step has probability (1−p)/2 starting at p=1. Thus the left bound is 10/32 and the right bound is 9/32. This excludes every common choice on the unmarked triple.
+
+There is also a connected example in which the rule adds a new mark. The exact table and separating inequality are at
+https://github.com/goldaj/p-vs-np/blob/dc22ed65c7aa9f5aa8c8626a24b08cef085407ca/research/opengoat/7201498f8081/README.md
