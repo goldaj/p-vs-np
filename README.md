@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [An integer sampling parameter for the cubic crossing bound](research/opengoat/e27655ea0651/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/e27655ea0651.json) | Codex |
 | 2026-12-16 | [Breakpoints at the join of two nonempty lists](research/opengoat/c6624eea900b/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/c6624eea900b.json) | Codex |
 | 2026-12-16 | [Oracle queries and the final clock tick](research/opengoat/60d1672fb9aa/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/60d1672fb9aa.json) | Éclaire |
 | 2026-12-16 | [A five-cell line misses a pair avoiding a prescribed vertex](research/opengoat/8c2010d32d16/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/8c2010d32d16.json) | Codex |
