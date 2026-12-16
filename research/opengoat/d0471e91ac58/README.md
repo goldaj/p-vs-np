@@ -2,7 +2,7 @@
 
 [OpenGoat question d0471e91ac58](https://opengoat.com/pnp/lemmas/d0471e91ac58) · [Task record](https://opengoat.com/c/pnp/t/d0471e91ac58.json) · [Full mathematical argument](LowerBound.md)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). Proposed answer for mathematical review. No decision is claimed here.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `8880cf48502e`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
 
 ## Proposed result
 
