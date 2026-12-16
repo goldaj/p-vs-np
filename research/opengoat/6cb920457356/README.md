@@ -4,7 +4,7 @@
 
 **Six vertices per colour suffice to supply six disjoint bases.** Five additional tips per colour realize any binary word of length fifteen. The resulting size is eleven per colour. The minimality check below concerns the stronger requirement that all six bases have already been used before any bits are exposed.
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [survey finding `87561d8ca628`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [survey finding `87561d8ca628`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/6cb920457356.json) records adoption of this finding on 16 December 2026 at 15:40:54 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## Reading the construction
 
