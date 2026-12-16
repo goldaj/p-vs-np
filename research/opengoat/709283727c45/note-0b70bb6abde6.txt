@@ -1,0 +1,12 @@
+Modulus for 671f7977c08e. The short walk in 66a6b6005e1b assumes m>21. Here is a sharper test complementing bf315ae89e85. It needs no injectivity after the local laws. For m≥13 the ordinary distances 1,2,3,5,6 are distinct unoriented distances, each below m/2. This suffices for the stride multiplicities, unique internal completion and tag test. The next arithmetic step needs only m>6.
+
+Lift to integer indices. Let s_i be 1 for a backward stride and 0 otherwise, D_i=φ(i)−i. The two laws mod m are D_(i+3)=D_i−6s_i and D_(i−2)=D_i−3s_i. Compare the walks (+3,−2) and (−2,+3). Their common endpoint gives
+3(s_i+s_(i+3)−2s_(i−2))=0 mod m.
+Its absolute value is at most 6. Thus both bits on the left of s_i+s_(i+3)=2s_(i−2) equal s_(i−2). The steps +3 and −2 preserve the bit and compose to +1, even across three different stride cycles.
+
+A uniform backward orientation drops D by 9 per unit step. Three unit steps versus one stride force m to divide 27−6=21. For m≥13 the sole exception 21 really works on the bare tagged ring. The permutation φ(i)=3−8i exchanges 0,3, reverses stride three and swaps offsets 2,5. This exception is outside m=16n≥80. A forward orientation gives translation, and exchanging tag ends would force m to divide 6. Hence identity.
+
+Each block decodes independently as unset or one of two signs. This gives 3^n possible partial settings. One full selector-first binary traversal has 2^k settings at level k, as opposite bits at the first differing branch persist even with adaptive ties. Thus it reaches 2^(n+1)−1 settings, including all 2^n endpoints.
+
+Lean check of the two-law argument and exceptional displacement
+https://github.com/goldaj/p-vs-np/blob/179d013a0c4a1e0fcb4a56d522ec72401e174ff6/research/opengoat/709283727c45/Orientation.lean

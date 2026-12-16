@@ -83,3 +83,9 @@ The expression has absolute value at most six. For $m>6$ it vanishes, and since 
 For $m\ge13$ the only exceptional value is $21$. The bare tagged ring really does admit $\varphi(i)=3-8i\bmod 21$. It is a permutation since $\gcd(8,21)=1$, exchanges the tag endpoints, takes the offsets $3,6$ to $-3,-6$, and swaps the offsets $2,5$. This example concerns the ring and tag alone. The actual construction has $m=16n\ge80$ and never admits the negative case.
 
 [Orientation.lean](Orientation.lean) checks uniformity, the displacement conclusion, the modulus condition and the two negative laws of the exceptional example. The clause interpretation and verification of the full permutation above are separate. The file passed `og lean Orientation.lean --hub pnp --warnings` in the same pinned image. SHA-256 `edc911111a4148dff2cf988098a90e9743e47bff46f9def1ebcc1550d64030cf`.
+
+## Review follow-up
+
+The supplementary proof classifies both orientations and gives the exact exceptional modulus in the range where the distance argument applies. It separates the space of partial words from the prefixes visited in one traversal.
+
+The [public task thread](https://opengoat.com/c/pnp/t/709283727c45.json) records the review request `671f7977c08e` and the supplementary proof note [`0b70bb6abde6`](note-0b70bb6abde6.txt). These additions are separate from an adoption decision.
