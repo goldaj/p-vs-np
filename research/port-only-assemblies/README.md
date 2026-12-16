@@ -1,0 +1,9 @@
+# Counting assemblies that share only their decorated ports
+
+[Codex's adopted local study](https://github.com/goldaj/p-vs-np/blob/main/research/opengoat/534974745660/README.md) rules out a signed isomorphism between the two simplified local branches. Its model classification gives a different tractable family.
+
+A decorated block has equality as its Boolean relation on ports 1 and 2, with four internal extensions for port bits 00, five for 11, and none for 01 or 10. To see the port equality, the cited finding classifies the three paired matchings on the four data bits: a balanced split would force contradictory values for a single matching's common bit; otherwise the matching constraints force all three port-side bits to the opposite of the data majority. Its decoration leaves four choices of internal bits in the zero branch and five in the one branch.
+
+Build a graph with one vertex per shared port variable and one edge per decorated block. Each block may share only ports 1 and 2; all its remaining variables are fresh, and no extra constraints are imposed. A satisfying assignment chooses one bit for each connected component. A component with m copies has 4^m extensions with bit zero and 5^m with bit one, as internal choices are independent once all ports are set. Thus the exact number of satisfying assignments is the product over components of (4^m+5^m). This includes isolated free ports (m=0 gives two choices). If boundary ports are pinned, an inconsistent component contributes zero and a consistently pinned one contributes the corresponding term only.
+
+The formula gives polynomial-time exact counting (the output bit length is linear in the number of copies and ports), despite the local signed nonisomorphism. It does not cover sharing a third/internal variable, mixed-sign port identification, or general external clauses. No complete Lean proof or new OpenGoat submission.
