@@ -1,0 +1,35 @@
+name: AG25 one-time Lean precheck
+on:
+  push:
+    branches:
+      - research/dot/29d55f77a7a1
+    paths:
+      - .github/workflows/ag25-precheck.yml
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the upstream Lean toolchain and Mathlib revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/ag25-precheck"
+          mkdir -p "$work"
+          cd "$work"
+          curl -fsSLo lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          export PATH="$work/lean-4.36.0-linux/bin:$PATH"
+          lean --version
+          git clone --quiet --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git mathlib
+          cd mathlib
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake exe cache get Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Fintype.Card
+          lake env lean "$GITHUB_WORKSPACE/research/opengoat/29d55f77a7a1/Main.lean" | tee "$work/lean.log"
+          if grep -Eq 'sorryAx|declaration uses .sorry.' "$work/lean.log"; then exit 1; fi
