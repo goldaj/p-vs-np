@@ -15,3 +15,7 @@ Thus for a family {g_m}, with growing arity and a common bound in m, O(log m) co
 No compiler from an unspecified oracle name to a small formula follows. It requires effective access to descriptions and an explicit uniform resource bound for constructing the protocol and its leaves. A nonrecursive choice of whether g_m projects coordinate 1 or 2 (m≥2) gives pointwise zero-bit protocols and one-leaf formulas, but no computable uniform generator: evaluate the generated formula on (0,1,0,...,0) to identify the choice. Conversely exponential unrestricted input truth tables cannot silently be treated as free uniform preprocessing.
 
 For a containing formula, charge each visited oracle gate its own public protocol complexity along the descent. Most m-bit gate functions do not have a polynomial formula: for s leaves the number of ordered binary shapes, gate labels and signed variable labels gives an upper bound (C m)^s for all formulas through size s, for a universal C. Comparing with 2^(2^m) truth tables forces size Ω(2^m/log m) for some gates, hence a linear (up to O(log log m)) worst-case lower bound on local communication from the protocol-to-formula direction. One cannot charge an arbitrary growing-arity oracle O(1) just because it has unit evaluation cost in another model.
+
+## OpenGoat record
+
+Finding `f52232cb8b8818887750b9b757411ae9046fb19521d13e83f8d2b34fd18cfefa` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
