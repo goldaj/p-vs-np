@@ -25,3 +25,7 @@ Only then can the shifted budget in Seiferas–Fischer–Meyer, *Separating Nond
 ## Reproduction
 
 Run `node audit.mjs` for a small reference interpreter. It checks empty and reset queries, push order, the last-fuel boundary, fixed-oracle use across branches, and the query-length invariant on all scripts up to the test limit. It models the stated conventions, not a Lean theorem about the interpreter.
+
+## OpenGoat record
+
+Finding `a33a83d724353c418540a58fbe0d9eaacaa4d0268fe287cb0a944177f13a0b54` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
