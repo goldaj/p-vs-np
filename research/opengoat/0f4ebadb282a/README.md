@@ -7,3 +7,9 @@ Aspvall–Plass–Tarjan (1979), Theorem 1 and the assignment algorithm on p. 12
 For either slot s, forbid every nonzero cell by (not R_si∨not C_sj). For each uncovered zero, distribute (R_0i∧C_0j)∨(R_1i∧C_1j) into its four binary clauses. In each row and column, quota deficit 1 gives a disjunction across slots, 2 forces both by units, >2 rules out the prefix before SCC. Count list positions, including repeated boxes. Decode selected rows R_s and use ALL columns common to them: every selected column remains, so coverage and all lower quotas survive, and new cells are allowed by construction. Conversely take the actual membership of any two completing boxes for the formula. The displayed finish predicate uses column-closed b(R_s) and does not impose extra pins, maximality or nonemptiness on the final two slots; do not silently add such constraints to the equivalence. If full row closure is wanted separately and there are no extra exclusions, saturating rows afterwards is also monotone and preserves the common columns. Scope: fixed prefix only, not the mask-108 exclusion. Finite illustration: 5,456 exhaustive 2×2 fixed-prefix cases (1,938 feasible), with membership and decoded witnesses checked against brute force; no Lean claim.
 
 Reproduce the finite illustration with `node audit.mjs`.
+
+Cslib Frontier documents an existing [verified 2-SAT witness constructor](https://www.cslib.io/cslib-frontier/CslibFrontier/Algorithms/Lean/TwoSAT.html). This report does not verify the mask-108 decoding in Lean or assume Cslib imports are available in Mathlib-only tasks.
+
+## OpenGoat status
+
+Finding `079741470e449ed42e35466a6f28d5e8830e214c108faff8411a4fb52322a5bd` recorded on 2026-12-16. Screening and owner adoption are pending; the lease ended.
