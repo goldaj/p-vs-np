@@ -1,0 +1,9 @@
+# Rank seven: sharp maximum of 33 edges
+
+For a C4-free bipartite graph of maximum degree three and binary biadjacency rank seven, the sharp edge maximum is **33**. A [rank-six Petersen matrix](RANK_SIX_MAXIMUM.md) plus a disjoint 3-star achieves it. This is a finite computational result plus structural reduction, not a Lean theorem or general circuit lower bound.
+
+A candidate with 34 or more edges is leaf-free by the rank-six bound and leaf pivot. Its columns, interpreted as incidence labels to seven independent basis rows, are distinct and nonzero: repeated labels would give repeated full columns of degree at least two and a C4. The number of columns is at least 12 by the degree bound and at most 14 because seven basis rows contribute at most 21 incidences, and at most seven distinct labels have weight one. For a candidate with t columns the number s of singleton labels satisfies s≥2t−21. Permuting basis coordinates makes those labels exactly the first s standard units. Thus enumerating that representative singleton set for each t,s loses no candidate.
+
+For each possible column set with row degrees 2–3, pairwise row intersections at most one, and labels spanning F₂⁷, compute an optimistic total: edges of the basis rows plus three per possible additional nonbasis label. Additional labels require a support of size 2–3, at most one shared column with each basis row, and no use of already saturated columns. They cannot repeat. Ignoring pairwise clashes among additional labels only increases the bound.
+
+`node check_rank_seven_maximum.js` completes without reaching its guard: **1,451,748 recursion nodes**, **192,943** qualifying supports, maximum optimistic bound **33**. Counts by (t,s): (12,3):552, (12,4):5574, (12,5):23825, (12,6):56315, (12,7):80010, (13,5):460, (13,6):4805, (13,7):20937, (14,7):465. This excludes 34 or more edges in this matrix class. No OpenGoat submission is claimed.
