@@ -1,6 +1,6 @@
 # Rank nine: a dimension reduction, not an exact maximum
 
-A leaf-free C4-free subcubic binary crossing matrix of rank nine with at least 46 ones must be 16 by 16 after zero rows/columns are ignored. The exact maximum remains in [45,47].
+A leaf-free C4-free subcubic binary crossing matrix of rank nine with at least 46 ones must be 16 by 16 after zero rows/columns are ignored. The exact maximum is 45, as shown by the finite closure below.
 
 Work on one side at a time. At least 16 columns are needed by degree three. Their restrictions to any row basis are distinct, since equal full columns of degree at least two yield a 4-cycle, and restrictions determine full columns. Total label weight is at most 27, and at most nine labels are singletons. Consequently at most 18 columns can occur, and with 17 there must be at least seven singleton labels.
 
@@ -24,4 +24,17 @@ For five singletons the weight-two graph has four cubic and five degree-two vert
 
 For six singletons, the [exact support enumerator](rank9_sixteen_p6.js) uses the entire row-basis weight budget. There are two types for a single missing basis incidence and four types for the unique triple, determined by its number of private coordinates. It enumerates all simple weight-two graphs with the required residual degrees and rejects pairs inside the triple (which would supply two shared incidences). Counts by profile are 43,197 / 24,555 / 10,650 / 9,555 / 7,206 / 4,689. The upper bound sums the weights of all individually legal extra rows, even if they cannot coexist; including that superset is safe. Every profile completed below 46.
 
-Every row basis in a hypothetical 16-by-16 counterexample therefore exposes exactly seven singleton columns, and the same holds after transposition. The seven-singleton case remains unresolved. Code and finite results are not Lean or platform verdicts.
+Every row basis in a hypothetical 16-by-16 counterexample therefore exposes exactly seven singleton columns, and the same holds after transposition. The remaining seven-singleton case is resolved in the final section below. Code and finite results are not Lean or platform verdicts.
+
+## Closure: seven singletons
+
+The other nine labels spend at least 18 incidences, for 25 overall. Relative to the full budget of 27, excess label weights and basis-row degree deficiencies add to two. Since rows are leaf-free, every deficiency is at most one. Thus the four cases below exhaust the possibilities. The heavy-column and deficiency placements are canonicalized under permutations within the two nonprivate and seven private coordinates; the two triples can be interchanged. For each placement, enumerate the residual simple weight-two graph, forbidding each pair already used by a heavy column. For each support, test all nonzero coefficient subsets other than the basis, retaining only row weight two or three with pairwise intersection at most one with each basis row.
+
+| Case | Canonical profiles | Supports | Upper bound including all individually legal extra rows | Max extra types |
+|---|---:|---:|---:|---:|
+| Two deficiencies, no heavy label | 3 | 57,038 | 37 | 4 |
+| One deficiency and one triple | 10 | 32,760 | 41 | 5 |
+| One quadruple | 3 | 6,156 | 42 | 5 |
+| Two triples | 10 | 7,362 | 42 | 5 |
+
+[The enumerator](rank9_sixteen_p7.js) completed all 103,316 supports without a node cutoff. The upper bound ignores whether extra types can coexist, so it remains valid. No profile can furnish 46 edges. Two disjoint Fano blocks and a disjoint 3-star attain 42+3=45 at rank 4+4+1=9. Thus **45 is exact** for rank nine in the C4-free subcubic fixed-matrix class. This is a finite combinatorial certificate, not a Lean theorem, an OpenGoat verdict, or a general circuit lower bound.
