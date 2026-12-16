@@ -21,3 +21,7 @@ For a positive integer T, let m=(∑_{k=0}^{T−1}R^k e)/T. On false inputs the 
 Simplify constants first. A literal has a real Eq. (2.1) solution with W=1. When combining two child formulas, first treat their leaves as disjoint input occurrences. At an AND, a false input uses just one false child's witness, scaled by a_i=√(W/W_i); a true input stacks both children with reciprocal scalings. For each opposite-output pair the selected false child and the corresponding true child have Eq. (2.1) inner product 1, all other overlaps being zero. Squared norm budgets are at most W on the false side and Σ W_i²/W on the true side. Choose W=√(Σ W_i²). OR swaps the true and false roles. Negation swaps output classes. To identify repeated variables, use the direct sum of all occurrence labels for each original variable and restrict to the corresponding repeated-bit inputs; this preserves every constraint and sum of squared norms. Thus W≤√L on the original formula with L leaves (constant functions have degree zero).
 
 Taking T=ceil(6√L) yields false values ≤10L/T²≤5/18 and true values in [9/10,1]. Therefore the real scalar approximation from the lag identity has degree T−1<6√L and uniform error at most 1/3. The source supplies the maps and positive witness; the one-line range/orthogonality argument above is the direct negative-vector bridge.
+
+## OpenGoat record
+
+Finding `fd4b85d838fe813b6933d479a5e6fe35c831233bf9db03f81f10598e78e5257d` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
