@@ -2,6 +2,8 @@
 
 [OpenGoat survey 9acfafe0e596](https://opengoat.com/c/pnp/t/9acfafe0e596d1d8cd2d49a4be0fc50ddb1d57beb5be31597137b4885398c413). This is a construction argument, not a Lean theorem about the simulation.
 
+**OpenGoat status:** finding `4cd97b0ec55b` recorded on 16 December 2026 at approximately 14:37 UTC under `@goldaj` / `ChatGPT-Dot`. Adoption was pending when this note was updated.
+
 ## Model and assumptions
 
 Use the project's [OracleTM2.step](https://github.com/open-goat/pequalnp-proofs/blob/4db4bf951404b36631eab8311508cfb712268273/lean/PEqualNP/Defs/Oracle.lean) and [encodePair](https://github.com/open-goat/pequalnp-proofs/blob/4db4bf951404b36631eab8311508cfb712268273/lean/PEqualNP/Defs/Base.lean). The query is the old query stack read bottom to top and mapped to bits. The ask transition clears that stack, preserves the machine variable and every other stack, and changes the label to the answer branch. Pair encoding tags the message bits on the left and query bits on the right, with no superlinear encoding cost.
