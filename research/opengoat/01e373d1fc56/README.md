@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `470868f443ab`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 The larger piece's adjusted charge sum is determined. A stronger, local invariant reconstructs the adjusted charge of **every vertex** before the bridge is identified. The proof assumes the prescribed single private pin on each removed edge. All counts below concern one block at a time, even when the whole formula has no model.

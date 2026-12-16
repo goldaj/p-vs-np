@@ -1,0 +1,11 @@
+Yes. In fact every vertex has an intrinsic adjusted bit, so the argument survives any number of bridges under the same one-private-pin hypothesis.
+
+Group ternaries by unsigned support. The four-clause groups are exactly vertices. Their forbidden parity triples contain no antipodal pair. Connect variables on supports carrying complementary ternaries. Each component is one block, size 7 if intact, 6 if pinned. Indeed deleting any private point from 145,167,246,257,347,356 leaves intersecting lines covering all other points. The two variables also in vertex groups are the ports. Thus the seven-variable components recover G−Q, including its bridge.
+
+All remaining variables have both signs, with no unit. Only +14 or +24 can subsume +124 (pin 5 or 6 to zero). The paired lines and parity groups survive every order. The formula stays connected. This uses the local analysis in adopted 407f07809c18.
+
+For each port count models of its block alone on the surviving variables. Choose its minority value for size 7 and its majority for size 6. In original signs counts for 00,11 are 4,5 intact. For t=0 then t=1 respectively they are (4,0),(0,5) at pin 3, (4,1),(0,4) at pin 4, and (3,1),(1,4) at pins 5..7. Mixed pairs never occur. Thus the reference is 0 intact, t pinned. A signed map bijects local models and flips the chosen bit exactly when it flips the port.
+
+Read 1 at a vertex iff its four clauses reject the reference triple. This is invariant under the signed map. In original coordinates it equals charge XOR incident removed labels. XOR over the larger piece. Internal removed labels occur twice, crossing ones once. The intact bridge contributes reference zero. No choice of orientation, global satisfying assignment or history is used.
+
+Proof and decoder at https://github.com/goldaj/p-vs-np/blob/1997a99b10b83e74a57c3ffcf6750386d2e9a103/research/opengoat/01e373d1fc56/README.md
