@@ -1,0 +1,11 @@
+Yes, exactly 2^n classes for odd n≥5. Write m=16n and use the fresh selector per block of e2df6322227c.
+
+Setting a selector to 0 leaves eight positive binary clauses on the disjoint consecutive pairs of its block. Setting it to 1 leaves the negative ones. No ternary support contains consecutive ring positions. Thus no subsumption occurs. All clauses are distinct and non-tautological, no units arise and every surviving variable has both signs from paired triples. The step-2 and step-5 links connect the ring. The tag joins it to the core. In each block point 4 still meets every other point, and joins link the blocks.
+
+A paired clause has its literalwise complement present. This property survives arbitrary signed isomorphisms. The only unpaired ternaries are the positive {j,j+3,j+6} on the ring. They identify precisely the ring variables and force every ring flip to be zero. Among them each {i,i+3} occurs twice and {i,i+6} once, exhausting the pairs. Hence the step-three edges are intrinsic. Each {i,i+3} lies in a unique paired ternary support entirely in the ring, with third point i−2, by the offsets {0,2,5}. The unique paired support meeting the ring in exactly two points marks {0,3}.
+
+Let φ be the ring permutation, D(i)=φ(i)−i modulo m. Each step-three edge maps forward or backward. In the first case φ(i+3)=φ(i)+3 and φ(i−2)=φ(i)−2. In the second the images are φ(i)−3 and φ(i)−5, by the paired completion. So D drops by 0 or 6 along +3 and by 0 or 3 along −2.
+
+From each i walk +3,−2,+3,−2,−2. This closes, so the sum of the five nonnegative drops is divisible by m. It is at most 21<m. Hence every drop is zero. The first two steps reach i+1, giving D constant even if 3 divides n. A translation preserving {0,3} is trivial since m does not divide 6. Now all binary signs are fixed, recovering the entire selector word.
+
+This only treats selector-first residuals with ordinary simplification. A reconstruction test decoded all 672 words at n=5,7,9 after signed relabeling.
