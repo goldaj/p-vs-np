@@ -4,7 +4,7 @@
 
 **The same construction works for every $L\ge4$.** It uses $L+2$ vertices per shore before the tail and has $B_i+C_i=-1$ at every crossing. It exchanges the A seed values in the opening of finding `70e81b5e8372` and reuses two history vertices as parents. This requires checking two additional types of edge at the join.
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `2336ba4bfa84`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `2336ba4bfa84`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/7fe578ef6d40.json) records adoption of this finding on 16 December 2026 at 23:04:33 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## Two-stage prefix
 
