@@ -21,3 +21,10 @@ Apply this bound separately at the cut used by each Tᵢ. Then 1=〈F,F〉≤2^(
 - A fixed-cut rank argument cannot in itself bound a sum whose cuts vary, and this argument does not eliminate the cost of K in the signed case. There is no P versus NP conclusion.
 
 This note is analytic, not verified in Lean or submitted as an OpenGoat solution to the unrestricted varying-cut problem.
+## Sharp bounds with an approximation error
+
+Let G=Σᵢ Tᵢ and ‖F−G‖₂≤ε<1. Then Σᵢ‖Tᵢ‖₂≥(1−ε)2^(r₀/2), by taking the inner product with F. If a cut of rank r₀ is allowed, this is sharp for real factors. Partition its row cube into the 2^r₀ cosets of ker(Bᵀ). On each coset, after removing internal edge signs, the rows are identical. Each coset therefore gives one separated summand, supported on its own row coset, of norm 2^(−r₀/2). Multiply each by 1−ε for equality.
+
+If the pairwise term inner products are nonnegative, the exact minimum number of terms is ceil((1−ε²)2^r₀) when a minimizing cut is allowed. Set q=‖G‖₂>0. Expanding the error yields 〈F,G〉/q≥(q+(1−ε²)/q)/2≥sqrt(1−ε²). The spectral bound and Cauchy–Schwarz give 〈F,G〉/q≤sqrt(s)2^(−r₀/2), since Σᵢ‖Tᵢ‖₂²≤q². Conversely retain that many cosets from the exact expansion. The error squared is the fraction of omitted cosets and factors remain integer-valued. In particular ε=0 attains both original bounds. Real-valued scaling for the mass claim does not imply integer attainment for arbitrary ε.
+
+A further sufficient condition is available without a uniform rank estimate: for unit-normalized nonzero summands let λ>0 be a lower bound on the smallest eigenvalue of their Gram matrix. At term i's cut let the crossing rank be rᵢ. Then Σᵢ2^(−rᵢ)≥λ(1−ε²). Indeed q²≥λΣᵢ‖Tᵢ‖₂² and apply weighted Cauchy–Schwarz to the termwise spectral bounds. A certified λ is required: cancellation or linear dependence may make it small or zero. This condition does not resolve the unrestricted problem.
