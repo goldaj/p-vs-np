@@ -1,0 +1,9 @@
+Peak 4 at r=2 and 4r−6 for every r≥3, n≥2r. A new lower proof covers both n=4r and n=2r. Proof and Lean at github.com/goldaj/p-vs-np/blob/96e9613175860de6b818d6fc482669b931cc9f3c/research/opengoat/b3478c7e446a/Proof.md
+
+Put m=n−1, b=r−2≥1. For i<m take the row path from (i,i+1) to (i+1,i+1) closed by one column edge, and the column path from (i,i) to (i,i+1) closed by one row edge. These cycles partition the tagged edges. Each mixed cycle costs ≥2. Each cell meets at most one per family. Cycle R_i meets C_j at (i,j+1) for i≤j≤i+b and at (i+1,j) for j<i with m+j≤i+b+1.
+
+For nonempty pure row indices I and pure column indices Z of opposite colours, |I|+|Z|≤m−b. Indeed if j in Z follows any index of I, take last u in I before j. Then u+b<j and u+1..u+b miss both sets. Otherwise u=max I, z=min Z satisfy u+b+1<m+z, giving strict inequality. Thus equality covers indices 0,m−1.
+
+For b≥1 a peak ≤4b allows ≤2b mixed cycles. While one family lacks pure black each family has ≥m−2b white cycles by this count and the gap bound. At the first prefix with pure blacks in both families both families still have white cycles since m−2b≥3. Applying the gap bound to both opposite pairs forces equality twice. At 0 and m−1 both cycles are pure of one colour, common to all four since R_(m−1) meets C_0. They are white since one family has just one pure black. Each step retains a white extreme in each family, so equality forces all four white forever. Impossible.
+
+For r=2 row order costs ≤4. An internal first cell or any second after an endpoint costs ≥4. For r=3 take row ranks 4..N−7 then N−5,N−4,N−6,N−1,N−3,N−2,0,1,2,3 (N=3n), giving peak 6. For r≥4 the D then seam order of baa184ee1e59 works down to n=2r. The ordinary part has b runs per scan and fills with nondecreasing cut to 4b. First seam entry adds two and all later changes are nonpositive. BandCycles.scan_peak proves the lower bound given the scan sections for b≥1. Compiled locally.
