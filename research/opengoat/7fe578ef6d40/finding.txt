@@ -1,0 +1,15 @@
+Yes for 5 and 7, in fact for L≥4 with L+2 vertices per shore. This modifies the opening in 70e81b5e8372 by exchanging the A seed values and using two history vertices as parents.
+
+Stage 1. Seeds Q,P in A and R in B have labels 1,0,0. C tips U,V on PR have 0, B tip S on QU has −1, A tip W on SV has 1. Stage 2 uses these batches in increasing index order within each.
+B_{1−L..0} on QU gives −1.
+C_{1−L..0} on W B₀ gives 0.
+A_{2−L..0} on R C₀ gives 0.
+Each fresh base has no common neighbour (on SV the A neighbours are Q vs P, on W B₀ the C neighbours V vs U, on R C₀ the A neighbours P vs W). All repetitions use bases.
+
+For k≥1, C_k,B_k,A_k have parents (A_{k−1},B_{k−L}), (A_{k−2},C_{k−L}), (B_k,C_k) in this order. The only new bases with both endpoints old are A₀ B_{1−L}, A₋₁ C_{1−L}, A₀ C_{2−L}. They are absent. In order their opposite neighbour sets are {C₀} vs {U}, {R} vs {B₀}, {R,B_{1−L}} vs {B₀}. No older triangle closes.
+
+Among old vertices used by the tail, old edges are B₀ C_h and A_i C₀ only. B₀ sees just A_{L−1} among new A, which sees no old C. C₀ sees just B_L among new B, which sees no old A. For tail edges on A_i B_j C_h the offsets j−i,h−i,h−j belong respectively to (1−L,2,0),(1,2−L,0),(L,−L,0). Distinct offsets exclude shared edges. Only matching positions satisfy the difference identity, giving exactly the prescribed triangles.
+
+Every crossing B+C=−1. For a_k=−A_k with a₋₁=a₀=0, a_k−a_{k−1}−a_{k−2} equals 1 through L and −a_{k−L} later. Hence Σ_{k≥1} a_k z^k=(z+…+z^L)/[(1−z)(1−Σ_{j=2}^{L−1}z^j)]. The second factor decreases from 1 to 3−L with strictly negative derivative in (0,1). Its positive root is uniquely smallest in modulus by triangle equality at powers 2,3. The numerator is positive there, so the dominant mode is present. For k>L, B_k=B_{k−L}+A_{k−L}−A_{k−2} and C_k=−A_k−B_k add no faster mode.
+
+For L=5,7 respectively the initial a values are (1,2,4,7,12) and (1,2,4,7,12,20,33).
