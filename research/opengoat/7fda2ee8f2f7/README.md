@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `98373fd0231d`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 The edgeless four-set has a full-dimensional moment polytope in ten coordinates, with **40 facets in six orbits**. A graph restriction adds only the equations that its edge moments vanish. All the inequalities are linear with integer coefficients. The reconstruction preserves a common denominator of the ten moments.

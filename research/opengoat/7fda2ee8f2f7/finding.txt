@@ -1,0 +1,14 @@
+There are 40 facets before setting p_e=0 on graph edges. Write p_e for pair moments, t_U for triple moments, a_e=p_e−Σ_{U⊃e}t_U and B=Σp−2Σt−1. For each of the three complementary pairings P={e,f} choose one member g(P). Require
+
+t_U≥0, a_e+t_U≥0, B+3t_U≥0 for every U,e.
+Σ_P a_{g(P)}≥B for all eight choices.
+
+Let z be all-equal mass, y_U exact triple, d_P two pairs, s_e just one pair. Reading the moments gives y_U=t_U−z, s_e=a_e+z−d_P for e in P. Normalization is Σd=B+3z. Thus the four slacks above are respectively z+y_U, s_e+d_P+y_U, Σd+3y_U and Σs_{g(P)}.
+
+Take z=min t. Then D=B+3z≥0, c_P=z+min_{e in P} a_e≥0 and D≤Σc by choosing the minima. Set each d_P in turn to min(c_P, remaining amount). This gives all 14 masses, preserving any common denominator. Zero edge moments exclude every non-independent block by nonnegativity. On an edgeless bag the all-zero moments pass every triple but fail D≥0.
+
+The supports of the 40 slack forms on the partition vertices are distinct and pairwise incomparable by these mass expansions. Thus the uniform mixture is strict, and for each row averaging its tight vertices makes precisely that row tight. This proves irredundancy in dimension ten. Under relabelling a pair lies inside or crosses U, and a choice is a star or triangle, giving six orbits.
+
+Uniform injective block labels give consistent overlap laws. On a triple, the exact pair masses are p_e−t, rainbow mass 1−Σp+2t. Hence no private bag variables are needed. The rational equivalence compiles in Lean. Independently all 40 tight vertex sets have affine dimension nine, and the same-denominator construction works on all 2380 quarter-grid laws.
+
+https://github.com/goldaj/p-vs-np/blob/0cbcfd54d027557b1859807ccebabfe52f682b42/research/opengoat/7fda2ee8f2f7/README.md
