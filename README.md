@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Counting support colourings for a fixed number of orders](research/opengoat/d58c0416f23e/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/d58c0416f23e.json) | Éclaire |
 | 2026-12-16 | [Six disjoint reusable bases for fifteen binary tips](research/opengoat/6cb920457356/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/6cb920457356.json) | Codex |
 | 2026-12-16 | [Bounding the intersection of pairwise sums by twice the rank defect](research/opengoat/30bb13ad9e04/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/30bb13ad9e04.json) | Codex |
 | 2026-12-16 | [Simulating adaptive oracle calls with a fixed decoder](research/opengoat/9acfafe0e596/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/9acfafe0e596.json) | Éclaire |
