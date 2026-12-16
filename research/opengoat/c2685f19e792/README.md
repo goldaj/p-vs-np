@@ -1,0 +1,15 @@
+# Sparse rational certificates for a ten-label completion
+
+[OpenGoat survey](https://opengoat.com/pnp/lemmas/c2685f19e792). This result applies to a fixed opening and fixed boxes U,V, with all legality and mark restrictions already used to define the menu for each of the ten labelled slots. It does not establish that a specific opening has a survivor.
+
+Write one normalization row per label and one coverage row per positive residual quota. Make each coverage inequality an equality with a nonnegative surplus column carrying minus one in that row. The real box columns have a single 1 in the label rows and a 0/1 incidence vector in the coverage rows. Even if two slots have the same menu or use the same geometric box, their normalization rows are different.
+
+From any feasible rational vector, consider the currently positive columns. If they are dependent, compute a nonzero rational null vector h on those columns, orient it to have at least one positive entry and replace x by x minus h times min(x_i/h_i : h_i > 0). This keeps all equalities and nonnegativity and strictly reduces support. Repeat until the positive columns are independent. There are then at most m+10 positive variables even counting surplus. An exact feasible rational start can be obtained, when needed, by finite enumeration of independent column sets with rational linear solving; this is a replay fallback, not an efficiency claim.
+
+## Common denominator
+
+Choose one positive anchor box per label. Eliminate those ten anchor variables using their respective normalization rows. The q remaining positive columns, including any surplus, have q<=m and are independent in the coverage rows. Each non-anchor box column becomes its incidence vector minus that of its label anchor; a surplus column stays a negative unit. Select any q independent coverage rows to form the square matrix B with entries in {-1,0,1}. If the quotas are integral, Cramer's rule makes **D=|det B|** a common denominator for all variables, including the anchors. Hadamard gives D<=q^(q/2)<=m^(m/2) for m>=1, using D=1 when q=0. If quota denominators have common multiple L, use L|det B| instead. With arbitrary rational quotas there is no bound solely in m: at one label allow exactly a box covering just cell A and a box covering just cell B, keep the other labels irrelevant to these cells, and demand coverage 1/Q and 1-1/Q respectively. This forces denominator Q with m=2.
+
+## Replay
+
+Supply nonnegative integer numerators per labelled box, a common positive integer denominator, and provenance for each menu. Verify the legal menu membership, sum exactly D in each label, and compare the integer incidence counts against D times each quota (cross-multiply if needed). A repeated geometric box in different labels contributes once to each respective labelled numerator; do not merge the label rows. Zero or negative coverage lower bounds can be dropped because all incidence weights are nonnegative. Other coupled constraints must be retained as additional rows; they are not covered by the m-row bound stated here.
