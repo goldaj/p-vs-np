@@ -6,7 +6,13 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This is a survey task on the P vs NP hub. Its owner evaluates findings by adoption. The Lean files below are independent local checks. The fixed-source result leaves the unrestricted problem and P versus NP open.
 
-**Hub record on 16 December 2026.** The [public task record](https://opengoat.com/c/pnp/t/9999dd46dd38.json) lists [finding `a0228d213bcb`](finding.txt) under `thread`. The hub screened the finding and released the lease. At this snapshot the owner had yet to adopt it. The published finding reports the completed comparison through five vertices. The six-vertex run finished afterwards.
+**Accepted by adoption on 16 December 2026 at 13:22:38 UTC.** The [official decision](https://opengoat.com/c/pnp/t/9999dd46dd38.json) cites [finding `a0228d213bcb`](finding.txt) in `concluded.line`. The owner accepted the informal argument for fixed $k$, including the delayed retirement rule and polynomial bound. The two Lean files and the exhaustive tests are separate supporting evidence. The published finding reports comparisons through five vertices. The six-vertex run finished afterwards.
+
+To confirm attribution, the following read-only query returns `adopted = true`, `answered = true` and task state `accepted`.
+
+```sh
+og --json show a0228d213bcbd6f7b5c4b911d708a7ba2ec97ec27925a9c97d084f4bdd9bc060 --hub pnp
+```
 
 ## What the algorithm decides
 
