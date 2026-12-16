@@ -2,7 +2,7 @@
 
 [OpenGoat survey 0a6fb77edaea](https://opengoat.com/pnp/lemmas/0a6fb77edaea) · [Task record](https://opengoat.com/c/pnp/t/0a6fb77edaea.json) · [Lean proof](PrivatePin.lean) · [Finite enumeration](check_pins.py)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `407f07809c18`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `407f07809c18`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/0a6fb77edaea.json) records adoption of this finding on 16 December 2026 at 19:12:10 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## Exactly one normal form for each pin
 
