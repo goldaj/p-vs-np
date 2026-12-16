@@ -59,3 +59,9 @@ The decoder recognizes the unpaired ternaries, infers the orientation of each li
 | 9 | 632 | 512 |
 
 The test exhausts assignments at these sizes and samples one signed relabeling per assignment. The general isomorphism argument above covers all relabelings.
+
+### Lean check of the displacement argument
+
+[Rigidity.lean](Rigidity.lean) proves that a displacement with the two modular drop bounds and the unordered tag condition vanishes everywhere. Use the least nonnegative representative at each index, extended periodically to natural numbers. Each bound is smaller than the modulus, so a drop either stays in range or wraps once. The proof follows the five positions in the walk and uses induction to pass from consecutive positions to the whole ring.
+
+The file passed `og lean Rigidity.lean --hub pnp --warnings` in the pinned judge image `sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`. Its SHA-256 digest is `9c982583269cfc7460fbd779af6eeefd15143d5d889748eeec9824a3c00b2b5d`. This standalone check covers the arithmetic lemma. The extraction of its hypotheses from the clauses is proved in prose above.
