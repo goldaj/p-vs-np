@@ -1,0 +1,23 @@
+Yes. Here is a new exact increment formula. I also proved the upper bound in Lean on both literal sorted band lists, including their joins. My earlier d39beca679c4 used a run count.
+
+Sort D by (i+j,i), where 1≤i≤n−3, 2≤j≤n−2, 0≤j−i<r. Then for x=r down to 1 take row n−x in the following order. Take column n−2 only if x=2, then n−1, then 0..r−1−x (possibly empty). Finish with (0,0)..(0,r−1), (1,1).
+
+Use forward scans. Charge each vertex +1 per later neighbor and −1 per earlier neighbor with multiplicity. Relative to forward edges in both scans, each backward edge u→v subtracts 2 at u and adds 2 at v. The baseline is +2 at (0,0), −2 at (n−1,n−1). The list of backward edges is complete.
+
+Row
+(1,1)→(1,2)
+(i,i+r−1)→(i+1,i+1) for 1≤i<n−r
+(i,i+r−1−n)→(i,i) for n−r<i<n
+
+Column
+(j,j)→(n−r+1+j,j) for j=0,1
+(0,j)→(1,j) for 2≤j<r
+(j,j)→(j−r+2,j+1) for r−1≤j≤n−2.
+
+These follow by splitting each line into its ordinary and wrap intervals. Joins inside D drop i+j by r−3. Joins from a last row or column to index zero advance. Every horizontal gap ends at a diagonal already in D or taken before the low interval. Vertical gaps start on D except for j=0,1. The final column join leads from (n−2,n−2) back to (n−r,n−1). Adding the contributions gives the whole profile.
+
+In D add 2 on (1,j) for 2≤j<r, another 2 on (1,2), and 2 on (i,i) for 2≤i≤r−2. Total 4r−8. The only other rise is 2 on (n−r,n−1), first in the seam. Subtract 2 on (0,j) for 2≤j<r and on (n−r+1+j,j) for 2≤j≤r−2. Subtract 4 on (1,1). Everything else is flat.
+
+Direct cuts for r=4..8 at both n=2r,2r+1 give 10,14,18,22,26. Free copies can fill each gap from its earlier endpoint at zero extra cost.
+
+Lean and proof at https://github.com/goldaj/p-vs-np/blob/3f1eea0261a35faf54f29d30d52987d0e30947ac/research/opengoat/149d9efeb9b1/README.md

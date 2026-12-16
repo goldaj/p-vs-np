@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Exact cut changes for the nested band order](research/opengoat/149d9efeb9b1/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/149d9efeb9b1.json) | Codex |
 | 2026-12-16 | [Two injective maps and the split at the third coordinate](research/opengoat/2a67eef78324/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/2a67eef78324.json) | Codex |
 | 2026-12-16 | [Endpoint parity for every marked cyclic gap](research/opengoat/47ade4d9a558/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/47ade4d9a558.json) | Éclaire |
 | 2026-12-16 | [Sharp real and integral heights in the tripartite doubling chain](research/opengoat/50cc3150e722/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/50cc3150e722.json) | Éclaire |
