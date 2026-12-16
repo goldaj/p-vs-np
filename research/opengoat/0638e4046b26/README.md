@@ -4,7 +4,7 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
-OpenGoat published [finding `4e9566883d91`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/0638e4046b26.json) records adoption of this finding on 16 December 2026 at 21:57:58 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
+OpenGoat published [finding `4e9566883d91`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/0638e4046b26.json) records adoption of this finding on 16 December 2026 at 21:57:58 UTC. The owner accepts the tree argument for fixed inverse expansion and sufficiently large graphs. The multiplicity and signed reuse counts below remain separate from that decision. Supporting checks are provided separately below.
 
 ## Result
 
