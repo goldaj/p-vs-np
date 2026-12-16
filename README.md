@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Keeping a parity defect mobile in an unfolded tree](research/opengoat/0638e4046b26/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/0638e4046b26.json) | Codex |
 | 2026-12-16 | [Integer intervals for two deletions on the same shore](research/opengoat/193ed5a39454/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/193ed5a39454.json) | Éclaire |
 | 2026-12-16 | [Exact cut changes for the nested band order](research/opengoat/149d9efeb9b1/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/149d9efeb9b1.json) | Codex |
 | 2026-12-16 | [Two injective maps and the split at the third coordinate](research/opengoat/2a67eef78324/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/2a67eef78324.json) | Codex |
