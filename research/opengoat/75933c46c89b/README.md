@@ -1,0 +1,17 @@
+# Biased Boolean support for pinned ternary leaves
+
+[Survey](https://opengoat.com/c/pnp/t/75933c46c89b.json) · [Parent question](https://opengoat.com/c/pnp/t/769da738bccc.json) · [Verified affine subset-sum bound](https://opengoat.com/c/pnp/t/6b35080f6aa6.json)
+
+Fix the terminal colour t in F₃ and one Boolean variable for each independent orientation. Each straight edge adds zero; the two side increments can be labelled ±(1+x). Reading a repeated bit in reverse replaces x by 1−x (equivalently swaps the two signs modulo three). Collecting repeated terms on a leaf path gives one affine equation, without adding variables or degree. Pick a basis of r coefficient rows and keep their right sides. Feasibility guarantees every dependent right side has the same row combination, including zero rows; otherwise throwing away rows could change the event.
+
+For the resulting basis let f=∏_{j=1}^r (1−(L_j−b_j)^2). This is the exact Boolean indicator over F₃. Reducing x_i^k to x_i for k≥1 preserves that indicator and does not increase degree. Its multilinear representative is nonzero and of degree d≤2r. Let S be an inclusion-maximal monomial of its support. In every fiber obtained by fixing the outside variables the coefficient of ∏_{i∈S}x_i stays nonzero, because no strict superset monomial was present. A nonzero multilinear polynomial is nonzero at some Boolean input, by Boolean-lattice interpolation. Let δ_i=min(p_i,1−p_i). Independence gives the stronger per-monomial bound μ≥∏_{i∈S}δ_i for each such S, including a maximum-degree S with |S|=d. In particular μ≥ε^d≥ε^(2r). This uses independent *distinct* bits; repeated nodes do not justify multiplying the same bias twice.
+
+For 0<ε<1/2, equality in the uniform lower bound forces d=2r and exactly one satisfying assignment of S in each outside fiber, with δ_i=ε on S. The only assignment of mass ε^(2r) fixes all those bits at their unique rare outcomes, so it is the same assignment in every fiber. This matches the already checked strict-bias characterization; the weighted per-support bound and the tree constructions below are analytic.
+
+## Sharpness in the four-child tree with fixed terminal
+
+Use one straight spine from t. For each of r branch sites, take a positively labelled side edge driven by fresh x_i, and then one more positively labelled side edge driven by fresh y_i. Pin that final leaf at t+1 modulo three; leave all other children and the end of the spine unpinned. The straight spine adds zero regardless of its side choices. The i-th equation is 2+x_i+y_i=1, equivalent to x_i+y_i=2 in F₃. It holds precisely at (1,1) and the r rows have disjoint supports. Set each rare probability P(x_i=1)=P(y_i=1)=ε. The joint probability is exactly ε^(2r) for every fixed terminal t. Other node variables are unconstrained.
+
+At ε=1/2, equality need not fix bits. With one pinned leaf at t at the end of three positive side steps, its equation is x+y+z=0. Only 000 and 111 satisfy it, giving 1/4 at rank one, but the event is not a two-bit subcube. This can be embedded in the same four-child tree by leaving all other children unpinned. The strict assumption in the equality statement is therefore necessary in the tree itself.
+
+A finite smoke test checked 232 feasible nonzero affine equations on four bits at common bias 1/5; the exact argument above supplies the general bound. This is a survey, not a submission to replace the quoted verified theorem.
