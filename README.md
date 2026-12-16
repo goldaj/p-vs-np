@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Ten terminal forms after one private bit is fixed](research/opengoat/0a6fb77edaea/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/0a6fb77edaea.json) | Codex |
 | 2026-12-16 | [A cut obstruction for fixed blocks of sixteen rows](research/opengoat/0208c572a9b3/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/0208c572a9b3.json) | Codex |
 | 2026-12-16 | [Exact nested peak for two scans of a cyclic band](research/opengoat/002c090e982e/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/002c090e982e.json) | Codex |
 | 2026-12-16 | [An integer sampling parameter for the cubic crossing bound](research/opengoat/e27655ea0651/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/e27655ea0651.json) | Codex |
