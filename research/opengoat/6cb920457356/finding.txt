@@ -1,0 +1,27 @@
+Six vertices per colour suffice, hence eleven per colour after exposing any fifteen bits. The six bases already occur in the core.
+
+Seeds A0=1, A1=B0=0. In chronological order, each tip has label minus its parent sum. Grouped tips share parents.
+C0,C1,C2 ← A0 B0 (−1)
+B1,B2,B3 ← A1 C0 (1)
+A2,A3 ← B1 C1 (0)
+C3 ← A2 B2 (−1)
+B4 ← A0 C3 (0)
+C4 ← A3 B4 (0)
+A4 ← B2 C4 (−1)
+C5 ← A4 B0 (1)
+B5 ← A1 C5 (−1)
+A5 ← B5 C4 (1)
+
+Reusable bases for bits 0 / 1 respectively
+A ← B1 C1 / B5 C4
+B ← A0 C3 / A1 C0
+C ← A3 B4 / A4 B0
+All twelve endpoints are distinct.
+
+Triangle audit. At the ten first uses of a base, the two third-colour neighbour sets in the displayed order are
+∅ | ∅, ∅ | {B0}, {A1} | {A0}, {C1} | {C0}, {B0} | {B2}, {C1} | {C3}, {A1,A2} | {A3}, {C4} | {C0,C1,C2}, {B1,B2,B3} | {B0}, {A1} | {A3,A4}.
+They are disjoint, and the bases are absent before first use. Thus no new base closes an older triangle. Every fresh tip has just its two parents below it. Repetitions add tips on existing bases only. The final core has 40 edges and exactly the 15 prescribed triangles. Appending five tips per colour gives 30 triangles. No two exposed vertices are adjacent and each earlier vertex sees at most one exposed colour.
+
+Minimality for already-used bases. At m≤4 there are ≤12 vertices and the last cannot be a parent. At m=5 move the seeds first and retain only prescribed edges. Each step takes an unordered old pair of different colours, reusing a base or opening an absent edge with no common neighbour. The missing colour determines the tip. Prefixes needing more missing bit types than tips left in that colour are pruned. Of 334343 calls, 418 full sequences have all six types. None admits a disjoint selection in the product of its six lists.
+
+A standalone Lean check verifies the core, including every triangle and the six outputs. Direct enumeration checks every binary extension.
