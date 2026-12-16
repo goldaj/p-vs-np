@@ -4,7 +4,7 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This extends the [earlier accepted large-side result](../002c090e982e/README.md).
 
-OpenGoat published [finding `d39beca679c4`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+OpenGoat published [finding `d39beca679c4`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/b3478c7e446a.json) records adoption of this finding on 16 December 2026 at 19:58:36 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## Exact minimum over nested schedules
 
