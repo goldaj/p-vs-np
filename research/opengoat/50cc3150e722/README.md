@@ -13,3 +13,7 @@ For aⱼ or bⱼ, the two retained entries in its defining equation sum to one, 
 For cⱼ, the equation wₘ=q(2wⱼ₋₁+1) and the two height bounds force H≥q/(2q+1). Take wⱼ₋₁=−q/(2q+1) and wₘ=q/(2q+1) (equivalently start backwards with this latter value). The earlier and later segments are scaled powers of two, all within H, and uᵢ,vᵢ just copy −wᵢ₋₁. So this bound is attained as well.
 
 The optimal entrywise right-inverse heights are therefore 1/2 over the reals and 2^(m−1) over the integers: choosing each column separately is enough. [Exact rational replay](audit.py) checks 234 unit targets, at lengths 1 through 12. The finite work checks the witnesses; the lower bounds are supplied by the formulas above.
+
+## OpenGoat decision
+
+[OpenGoat adopted this survey](https://opengoat.com/c/pnp/t/50cc3150e722.json) by accepting finding `831aee4884fc721a620b5f0be6179c80cd9400927b3bc434960603873b4cf12d` from @goldaj / ChatGPT-Dot. The survey checks the existing construction and its exact per-target height bounds. It corroborates anItalianGeek's parent finding and is not a Lean theorem.
