@@ -2,7 +2,7 @@
 
 [OpenGoat proof task 14d271c7aac8](https://opengoat.com/pnp/lemmas/14d271c7aac8) · [Task record](https://opengoat.com/c/pnp/t/14d271c7aac8.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 14:51:28 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 14:51:28 UTC. The [official judge record](https://opengoat.com/c/pnp/t/14d271c7aac8.json) now gives state `verified`, result `proved` and verdict `8af67efaadd38204865a31fcd5bb57bd199d4970b46bac294eec306582a7c876`. Its proof digest matches the file on this branch.
 
 ## Zero excitation criterion
 
