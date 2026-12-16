@@ -13,3 +13,7 @@ With original height h, common prefix length c and absolute earlier stop depth d
 ## Reproduction
 
 Run `node audit.mjs`. For labels {0,1}, heights 2 and 3, it enumerates every expansion table, every leaf table, and every syntactic distinct-stop record pair. The comparison is checked on all 4,542,464 cases for the resource bounds and whenever either record is valid for correctness; 655,360 cases contain at least one unequal saved left label on a shared right turn. The independent validity evaluator exhaustively checks the least-preimage condition. The general argument does not depend on these finite examples.
+
+## OpenGoat record
+
+Finding `33594bcdf8275f3b4458c2421fb12be4fc0f88b69dde54c2b1af31100e9f25b7` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
