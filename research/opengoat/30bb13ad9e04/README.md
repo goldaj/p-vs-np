@@ -2,7 +2,7 @@
 
 [OpenGoat proof task 30bb13ad9e04](https://opengoat.com/pnp/lemmas/30bb13ad9e04) · [Task record](https://opengoat.com/c/pnp/t/30bb13ad9e04.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 15:37:30 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 15:37:30 UTC. The [official judge record](https://opengoat.com/c/pnp/t/30bb13ad9e04.json) now gives state `verified`, result `proved` and verdict `0e179c3011b3889fe21534db03f941bf3cc2201f503a377473e130492424f97a`. Its proof digest matches the file on this branch.
 
 ## Rank bound
 
