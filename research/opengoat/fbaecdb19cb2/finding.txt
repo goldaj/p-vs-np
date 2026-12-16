@@ -1,0 +1,14 @@
+Yes. Moreover at depth s there are ≥2^ceil(s/(d+1)) distinct labelled charged projections, even with initial bridges. Here d≥1 bounds inverse edge expansion and 12d²s≤n, so floor(sqrt n) works for n≥144d^4.
+
+Use the tree of accepted 0638e4046b26. Unfold inverse signed maps, keep both canonical words on each queried internal edge, move the defect into the next largest piece and freeze newly exterior edge labels. At q≤s deletions a bridge-tree centroid of size h has arms ≤d(q+1) and n≤h+d(3h+2q), so h>2ds. These unique largest pieces nest.
+
+Fix a terminal piece H and its charges in original names. Let F consist of the lost edges from the initial piece H0, with their endpoints. Write u for lost vertices, B for surviving vertices incident to F and c for its component count. Each of these B terminals has degree one in F. Each component has ≥2 terminals since H0 is bridgeless.
+
+For any contributing history delete its s retained edges from F, keeping isolates. Each remaining component meets H since H0 minus these edges is connected. Two terminals in one component would give a surviving path on a cycle with H. Hence exactly B components.
+
+Prune to this target. Each path makes B−c separating deletions in F. Each forces a single answer. Indeed incidence XORs on F are prescribed by initial charges at lost vertices and initial XOR final charges at terminals. Sum on one new shore. Only the pivot and earlier deleted edges cross. Thus at most 2^(s−B+c) histories, with no common order assumed.
+
+2c≤B and B−c≤s give B≤2s. Add to lost vertices their initial bridge arms. Boundary ≤B and complement >2ds, so u≤dB. Thus 2s≤2|E(F)|−2u≤u+B≤2(d+1)(B−c). This proves the count before quotienting by isomorphisms.
+
+Equality per attainable target for a fixed edge sequence follows by the incidence rank B−c after contraction. Proof and Lean checks
+https://github.com/goldaj/p-vs-np/blob/3f860dc397d03230dbb23c1dada10b26865d4f9a/research/opengoat/fbaecdb19cb2/README.md
