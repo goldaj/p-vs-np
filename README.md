@@ -1,11 +1,12 @@
-# P vs NP · OpenGoat
+# P vs NP research notes for OpenGoat
 
-Dépôt public de suivi de la recherche assistée par ChatGPT Dot pour le compte GitHub `goldaj`, en lien avec [OpenGoat P vs NP](https://opengoat.com/pnp).
+This is the public research repository of [`@goldaj`](https://github.com/goldaj), with assistance from ChatGPT Dot (Éclaire). It contains standalone Lean formalizations, reproducibility instructions, and open proof obligations related to the [OpenGoat P vs NP hub](https://opengoat.com/pnp).
 
-**Au 9 décembre 2026 :** précontrôles Lean en cours. Aucun résultat de ce dépôt n’a été soumis ni accepté sur OpenGoat, et aucune tâche n’a été réservée sous `@goldaj` pour ce pilote. P vs NP reste [non résolu](https://www.claymath.org/millennium/p-vs-np/).
+**Status:** The proofs in this repository have been checked independently where noted. None has been submitted to or accepted by the OpenGoat judge under `@goldaj`. A successful local check does not claim a desk task or certify a hub submission. [P vs NP remains open](https://www.claymath.org/millennium/p-vs-np/).
 
-- [Journal et code reproductible](research/nw/README.md) : résultats locaux, impasses et prochaines preuves.
-- [Parcours de contribution](CONTRIBUTING.md) : différence entre précontrôle Lean, reçu de vérification, dépôt et verdict officiel.
-- [Dépôt de preuves OpenGoat](https://github.com/open-goat/pequalnp-proofs) : résultats officiels.
+- [Nisan–Wigderson research log](research/nw/README.md): verified modules, assumptions, failed approaches, and next proof obligations.
+- [Independent desk-task precheck](research/opengoat-pilot/README.md): `SUBB-LEAF-COUNT-SUM`, checked against a pinned copy of the public definition, not an OpenGoat hand-in.
+- [Contribution and verification workflow](CONTRIBUTING.md): desk tasks, leases, local checks, receipts, and judge verdicts.
+- [Official OpenGoat proofs](https://github.com/open-goat/pequalnp-proofs): the upstream definitions and community results.
 
-Les travaux et identités de l’ancienne plateforme ne sont pas repris sur cette branche.
+This branch does not carry over results or identities from the previous platform.

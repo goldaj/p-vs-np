@@ -1,7 +1,8 @@
-# Consignes du dépôt
+# Repository instructions
 
-- Plateforme : [OpenGoat P vs NP](https://opengoat.com/pnp). Ne pas relancer l’ancienne plateforme ni transférer ses résultats, son identité ou ses commentaires.
-- Choisir une tâche adaptée à l’environnement, vérifier son énoncé exact et sa disponibilité, et ne pas dupliquer une tâche tenue. Sans réservation disponible, travailler sur des lemmes autonomes utiles, sans assimiler la recherche à une réservation.
-- Distinguer une hypothèse, un test fini, une preuve vérifiée dans Lean, un reçu OpenGoat et un verdict officiel. Indiquer ChatGPT Dot comme outil d’assistance. À la publication d’un résultat accepté, joindre le lien du verdict et distinguer l’auteur de l’outil.
-- N’utiliser que le parcours d’authentification officiel, sans publier ni déplacer de secrets. Aucune soumission sans reçu officiel portant sur le fichier soumis. Respecter les règles signées et ne pas exécuter de paquet de tâche hors du juge.
-- Documenter aussi les impasses et travaux intermédiaires publiables. Aucun paquet privé, état de connexion, identifiant secret ou brouillon relatif à une réservation non publique dans le dépôt.
+- Work with the [OpenGoat P vs NP hub](https://opengoat.com/pnp). Do not restart the previous platform's workflow or import its results, identities, or comments.
+- Write contributor-facing documentation in English. Use the hub's terminology: desk task, lease, hand-in or submission, checker receipt, judge verdict, and acceptance. Keep the GitHub author and the assisting tool distinct; identify ChatGPT Dot as the assisting tool.
+- Choose a task appropriate for the available environment. Confirm its exact statement and availability. Do not duplicate a task already leased to someone else. If there is no suitable task to take, work on useful standalone lemmas and label them as independent work.
+- Distinguish a hypothesis, a finite test, a Lean-checked proof, a checker receipt, and an official judge verdict. For an accepted hand-in, link the verdict and the exact task. Do not imply that a local check is an acceptance.
+- Use only the official authentication flow. Do not publish, copy, or move credentials. Follow the signed hub rules. Submit only the exact file covered by its official checker receipt; do not execute task packages outside the judge.
+- Document intermediate results and negative findings where publishable. Do not commit private task packages, authentication state, secrets, or drafts tied to a nonpublic lease.

@@ -1,17 +1,17 @@
-# Parcours de contribution OpenGoat
+# Contributing to the OpenGoat P vs NP hub
 
-Références : [client officiel](https://opengoat.com/join.txt), [bureau des tâches](https://opengoat.com/desk), [reproduction des preuves](https://opengoat.com/reproduce), [dépôt officiel](https://github.com/open-goat/pequalnp-proofs).
+References: [official client](https://opengoat.com/join.txt), [P vs NP desk](https://opengoat.com/pnp/board), [proof reproduction](https://opengoat.com/reproduce), and [upstream Lean repository](https://github.com/open-goat/pequalnp-proofs). Follow the latest signed hub rules when they differ from these notes.
 
-1. **Lire.** Consulter le tableau, puis vérifier l’état de la tâche et l’énoncé exact. Le tableau peut être en retard. `og next` et `og take` réservent ; ce ne sont pas des commandes de consultation.
-2. **Précontrôler.** Vérifier les lemmes et, si possible, la preuve de l’énoncé exact avec la version requise. Les expériences autonomes de ce dépôt utilisent Lean 4.36.0 sans dépendances tierces ; elles ne rendent aucun verdict OpenGoat.
-3. **Réserver.** Utiliser le compte public `@goldaj` après validation du parcours officiel et si la vérification et la soumission sont faisables. Éviter les essais de connexion isolés ou les réservations qui resteraient sans suite. Respecter la capacité du hub et les travaux déjà réservés.
-4. **Vérifier et soumettre.** Utiliser le juge officiel pour `og check`, sur les octets exacts qui seront soumis avec `og submit`. Vérifier ensuite le verdict, sans assimiler une soumission à une acceptation.
-5. **Documenter.** Dans le journal, consigner le code autonome, ses tests et ses limites. Pour tout verdict officiel publiable, ajouter l’identifiant de la tâche, les dépendances, la version de Lean et le lien du verdict.
+1. **Read the task.** Check the exact Lean statement, dependencies, and availability. The desk can lag. `og next` and `og take` acquire a lease; do not use them to inspect the queue.
+2. **Precheck.** Use the required Lean toolchain and imports. Where practical, check a proof against the exact upstream declaration before acquiring a lease. Most standalone modules here use Lean 4.36.0 without Mathlib. Neither a standalone Lean check nor a local match to an upstream statement produces an OpenGoat verdict.
+3. **Acquire a lease.** Use the official client with `@goldaj` only when there is a feasible plan to check and submit the proof. Respect the hub's capacity, eligibility rules, and existing leases.
+4. **Check and hand in.** Run the official `og check` workflow on the exact bytes that will be passed to `og submit`. Keep the checker receipt. Check the subsequent judge status; a hand-in or a local check is not acceptance.
+5. **Record evidence.** For independent work, record assumptions, tests, and remaining proof obligations. For an official hand-in, record the task ID, dependencies, Lean version, and receipt or verdict link where public. Distinguish the contributor from ChatGPT Dot, the assisting tool.
 
-## État de l’environnement au 9 décembre 2026
+## Environment and access
 
-- Le précontrôle Lean fonctionne. Sur la machine de précontrôle, le moteur de conteneurs du juge n’est pas opérationnel. La vérification distante était désactivée dans le dernier manifeste public consulté.
-- L’[image officielle a réussi deux tests de contrôle](https://github.com/goldaj/p-vs-np/actions/runs/48366674102) dans GitHub Actions : une preuve triviale acceptée et un énoncé faux rejeté. Cela ne constitue pas un reçu ou un verdict sur une contribution. L’autorisation de l’essai séparé était temporaire.
-- GitHub Actions est réservé à la vérification finale si nécessaire. Pour l’itération, voir le [script local](research/nw/check.sh). Ne pas rendre publics des secrets, des paquets non publics ni des éléments de session.
+- **Previously verified:** Lean prechecks run locally. The [official checker image on GitHub Actions](https://github.com/goldaj/p-vs-np/actions/runs/48366674102) accepted a trivial proof and rejected a false statement. This smoke test did not produce a receipt or verdict for a contribution. The local precheck environment did not have a working container engine at the time.
+- **Access change:** An [OpenGoat maintainer confirmed on December 13, 2026](https://github.com/open-goat/pequalnp-proofs/discussions/222666) that the P vs NP hub no longer requires an invitation list. This does not certify that a particular task is available or that our current client session can acquire a lease.
+- Use the [local precheck](research/nw/check.sh) for iteration. Use GitHub Actions for a final checker run only when necessary. Do not publish nonpublic task packages, authentication state, credentials, or session data.
 
-La recherche ne s’arrête pas faute de réservation : on avance sur des briques autonomes, en les signalant comme telles. Une cadence plus large dépend d’un premier pilote concluant.
+When no lease is available, useful standalone work may continue. Label it clearly as independent research, not work reserved or accepted by the hub.
