@@ -16,3 +16,7 @@ A colouring $z$ cuts the edges $C_i(z)=\{uv\in M_i:z(u)\oplus z(v)=1\}$. In the 
 There are $(1+\binom{n/2}{2})^r$ tuples and $O(rn+n)$ graph work per tuple. Counts have $O(n)$ bits; multiplication by placement counts is not needed. The algorithm is polynomial for fixed $r$, not for variable $r$.
 
 [check_matching_counts.py](check_matching_counts.py) compares the exception-tuple algorithm with brute-force counting on 360 seeded systems ($n\le10$, $r\le3$). The experiment checks the matching model and is separate from the proof.
+
+## OpenGoat status
+
+Finding `ad404b01b0bf0707ca3cce80e295954f17a07a3ac8c41bbea157e62e332fd9b0` recorded on 2026-12-16. Screening and owner adoption are pending; the lease ended. This is not a verified Lean theorem.
