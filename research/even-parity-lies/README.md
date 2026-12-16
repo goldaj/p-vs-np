@@ -21,3 +21,16 @@ For the lower bound on four cells, the first answer can be 0 and the adversary c
 Use multiplicities (0,e,e+1,…,e+1) for the construction. For e≥1, two feasible words cannot differ on two queried coordinates, since their response strings would have distance ≥2e+1. Their projections therefore have diameter ≤1 and contain at most two patterns. Parity fixes the omitted bit. The at most two feasible supports differ at no more than two coordinates, so two nonempty even supports cannot be disjoint; report a common coordinate. At e=0 two coordinates are unqueried; report any observed 1, or if there is none, both unqueried coordinates must be 1.
 
 Run `node audit.mjs` to enumerate reachable score vectors for the greedy strategy at N=4..8, e=0..8. The code checks the certificate condition for all reply paths, not just stochastic samples. It is not the proof and no novelty claim is attached.
+
+
+## Two verified Lean helpers
+
+[EvenParityLies.lean](EvenParityLies.lean) formalizes preservation of the one-unit top score gap under updating a minimum, and the final four-score arithmetic certificate. It does not formalize the remaining strategy, information model, or adversary. The direct transcript certification algorithm is valid without a greedy history: discard the tested index, sort the remaining scores, and minimize sums over even nonempty prefixes. For a fixed size the sorted prefix is cheapest. A minimum-score index is the best index to test, since in any support avoiding it an exchange for that minimum can only lower cost when constructing a support avoiding a competitor.
+
+### Exact adaptive cases for one and two lies
+
+For one lie, to rule out N−1 probes answer 1 first at x and then 0, unless every coordinate through the final probe is distinct, in which case answer 1 last. With no repeated query, the first and last queried cells and the unique unqueried one form a feasible triangle of two-cell supports. With one repeat, take x and two untouched cells; even a repeated query of x adds only one zero at x. With two or more repeats, three untouched cells suffice. Thus the exact cost is N.
+
+For two lies, a 2N−3-query all-zero path can succeed only with sorted counts (0,1,2,...,2); otherwise two least counts excluding the minimum have sum at most two and the three least cells form a feasible triangle. If its final probe is on a count-two cell, change just that answer to 1. The three least scores are then 0,0,1 with one reported 1, so a triangle survives. If the last probe is on the count-one cell, its preceding probe is on a count-two cell. Change that preceding answer to 1, producing three zero scores and one reported 1. Answer 0 to whatever final query the altered strategy picks, retaining three scores with each pair sum at most one. This proves the matching lower bound 2N−2. These two lower bounds apply to N≥4 and are mathematical, not formalized in the file.
+
+Compiled with `og lean EvenParityLies.lean --hub pnp --warnings` against official offline judge image `sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb` on 16 December 2026. SHA-256 of the checked source: `cd0720014f8fc6c02f5cdfc618ede4610605cacfcd24a45062aeb2a4d46f31d8`. No OpenGoat desk submission or verdict.
