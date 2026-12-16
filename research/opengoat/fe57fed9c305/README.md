@@ -82,3 +82,9 @@ og lean OneComponent.lean --hub pnp --warnings
 ```
 
 The local checker compiled this lemma without warnings. The disconnected test in `check_trees.py` gives the two children refutations of different components and a pivot in a third one. It verifies the extracted proof against the chosen component.
+
+## Review follow-up
+
+The supplementary proof treats the case in which two branches refute different components. A single bottom-up traversal returns one proof with no increase in size.
+
+The [public task thread](https://opengoat.com/c/pnp/t/fe57fed9c305.json) records the review request `5e05dc27e511` and the supplementary proof note [`0337970cf6db`](note-0337970cf6db.txt). These additions are separate from an adoption decision.

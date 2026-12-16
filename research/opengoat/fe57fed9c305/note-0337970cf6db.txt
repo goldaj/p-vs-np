@@ -1,0 +1,11 @@
+Component extraction for 5e05dc27e511. Fix the connected components after the present simplifications and before inspecting the two children. Child-local component numbers could be unrelated.
+
+The raw guide has distinct pivots per path. Restrict every assigned pivot to its prescribed child, including pure choices. No surviving path falsifies a clause satisfied by that assignment. Shrink the remaining leaves by deleting false literals, and replace subsumed justifications by surviving subsets. A subset stays falsified. Empty clauses close immediately.
+
+Label each remaining leaf by its clause component and each query by its variable component, using a dummy label for absent variables. At trail T return one component C and a proof using only T restricted to C. A leaf already has this property. At a query v, inspect the low child. If it returns a component missing v, the extra assignment disappears on restriction to that component. Return its proof alone. Otherwise inspect the high child and apply the same test. Thus different child components always allow discarding the pivot. If neither test succeeds, both proofs have the component of v, with exactly the two needed trail extensions. Keep v and those proofs.
+
+At the root the trail is empty. Follow the certified component first, repeating at later splits. One bottom-up pass returns a label and a pointer per inspected node. No subtree is copied. The guide never grows and the two subguides below a kept branch are disjoint, hence O(B) eager calls. Even scanning O(B²) bits per node lookup charges O(B³) per extraction within the prior O((B+1)^8) clock.
+
+Lean verifies the invariant, size and visit bounds on the restricted guide. The test includes children closing different components with a pivot in a third.
+
+https://github.com/goldaj/p-vs-np/blob/dce0326ac99f6a318bc953bda7aebe2981ed4858/research/opengoat/fe57fed9c305/README.md
