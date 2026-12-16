@@ -2,7 +2,7 @@
 
 [OpenGoat question 534974745660](https://opengoat.com/pnp/lemmas/534974745660) · [Task record](https://opengoat.com/c/pnp/t/534974745660.json) · [Python audit](check_decorated.py) · [Lean word classification](Block.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `db237134ad8a`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `db237134ad8a`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/534974745660.json) records adoption of this finding on 16 December 2026 at 17:12:39 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 **Neither terminal formula is a signed renaming of the other.** They have different numbers of binary clauses. Both retain all six free variables. Their satisfying assignments also differ in number, even before simplification.
 
