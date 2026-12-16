@@ -2,7 +2,7 @@
 
 [OpenGoat survey 31023d95728e](https://opengoat.com/pnp/lemmas/31023d95728e) · [Task record](https://opengoat.com/c/pnp/t/31023d95728e.json) · [Formula checks](check_deletions.py) · [Lean lemmas](DeletedMarkers.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `0720c6a74f95`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `0720c6a74f95`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/31023d95728e.json) records adoption of this finding on 16 December 2026 at 17:55:50 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## Result
 
