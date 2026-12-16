@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Separating true and false inputs by averaging reflections](research/opengoat/50752bcc0ff0/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/50752bcc0ff0.json) | Éclaire |
 | 2026-12-16 | [Why the two decorated port branches cannot match](research/opengoat/534974745660/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/534974745660.json) | Codex |
 | 2026-12-16 | [When a larger verifier clock preserves acceptance](research/opengoat/d14b5b7d6fe2/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/d14b5b7d6fe2.json) | Éclaire |
 | 2026-12-16 | [A selected region missing the root has an outgoing parent edge](research/opengoat/9b637eaec8f7/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/9b637eaec8f7.json) | Codex |
