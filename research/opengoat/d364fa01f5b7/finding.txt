@@ -1,0 +1,20 @@
+Yes, even a disjoint union. I proved PATH-CUBE (878f4c2e8887) in Lean on the exact Defs/BranchingProgram blob d17acb70c7bb. No ReadsBelow assumption.
+
+For P : Program, input z : Fin n → Bool, v : Next and p : List (ℕ × Bool), write X=List.ofFn z. Route starts at state 0, checks the queried index i at each hop and follows the recorded bit b to lo or hi, retaining b even if lo=hi. Stop at v before making any further probe. Require a real endpoint. Follow takes the actual bit X.getD i false.
+
+Follow P X (.state 0) p v ↔ Route P (.state 0) p v ∧ Consistent n p ∧ Cube (pins n p) z.
+
+Consistent means each (i,true) in p has i<n and (i,false) absent. In range, pins fixes each mentioned bit once. Other coordinates are free. Out-of-range false reads cost nothing. The class is empty iff route or consistency fails, otherwise size 2^(n−number of pinned coordinates).
+
+For P.Forward, membership of v in the visit log from 0 with P.length fuel is equivalent to ∃! p satisfying that right side. Six pieces, all checked locally by og lean without warnings.
+
+1. Split getD by bounds and fill free bits with false.
+2. Induct on the route to factor Follow into Route and the literals.
+3. Prove the logged interpreter has output Program.run for any fuel.
+4. Induct on fuel to recover a prefix from a logged visit.
+5. Give state q rank q and sinks rank P.length. Strict increase preserves rank+fuel≥P.length, so each matching prefix appears.
+6. The actual bit forces each hop. Strict progress precludes a second prefix to the same endpoint.
+
+The empty program visits nothing and outputs false. Reach itself need not be a cube. After branching on bit zero, send the two children to one common state exactly when bit one agrees with bit zero. This gives {00,11} only.
+
+https://github.com/goldaj/p-vs-np/blob/3365de4c2625b6e75961a72aba124bbcaa74dde3/research/opengoat/d364fa01f5b7/README.md

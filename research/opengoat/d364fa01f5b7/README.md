@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `4367a37e3f35`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 At fixed input length a chosen sequence of bit-labelled edges from state zero is either impossible or fixes a subset of the input coordinates. For a forward branching program, the set reaching any one state or actual output sink is a **disjoint union** of the feasible prefix cubes ending there. Their number can depend on the program. The whole union need not be a cube.
