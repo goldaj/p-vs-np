@@ -2,7 +2,7 @@
 
 [OpenGoat question 51800ae46add](https://opengoat.com/pnp/lemmas/51800ae46add) · [Task record](https://opengoat.com/c/pnp/t/51800ae46add.json) · [Full-word calculation](https://opengoat.com/pnp/lemmas/03770d4042df) · [Parent rules](https://opengoat.com/pnp/lemmas/b3151f2937d6)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `d65142c9b7e4`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
 
 For every $m\ge5$, the stated two-port strategy visits at least **$2^{m-4}$ distinct signed-isomorphism classes** of actual CNFs. This holds even with reuse immediately after the first pin, before the second port is queried. We count only the part of the proof with at least four untouched chords.
 

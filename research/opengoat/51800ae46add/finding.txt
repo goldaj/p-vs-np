@@ -1,0 +1,13 @@
+Yes. At least 2^(m−4) distinct signed classes for m≥5, counting only states with r≥4 untouched chords. Follow both first pins and just the matching second pin. Equal chords leave satisfiable private components.
+
+Intersecting complementary ternary supports recover each intact block as a seven-variable component. Vertex parity triples are never paired. The decoration selects the two paired-degree-two ports and fixes their signs since the flips agree on every paired triple. Supports crossing blocks give the vertices, joined by intact blocks. Each still has two untouched rim ports, so no units, pures or subsumptions remove vertex data.
+
+Between pins exactly one crossing ternary support has an external variable. In the clauses avoiding intact blocks its component forces this port to the first bit by block equality. Substitution for comparison gives an invariant binary charge even if this variable is flipped. Either pin order works by (12)(56).
+
+Suppress degree-two paths. The open endpoints form a 2r-cycle with opposite chords. Of the neighbours 1,2r−1,r at zero only r shares a further neighbour with both others, via r+1 and r−1. Thus the rim is intrinsic up to dihedral symmetry.
+
+Complete the untouched chords arbitrarily by equal pins and the pending one equally. Each state covers ≤2^r cyclic charge sequences modulo dihedral symmetry. Reuse preserves this set, first pins cover it by union and matching second pins preserve it. Hence every such layer covers all root sequences even when cache hits skip words. Each sequence represents ≤4 words since 0 maps to 0 or m by the sole unequal antipodal pair, with two directions.
+
+For i=m−r each layer thus needs ≥2^i/4 classes. Intact count 2m+r and the external port distinguish every layer. Count the root plus both phases for i=1..m−4. Four times the total is ≥4·2^(m−4)−3, proving the bound.
+
+https://github.com/goldaj/p-vs-np/blob/6d73a4357470a3f4f5c211a63e686bc76faec716/research/opengoat/51800ae46add/README.md
