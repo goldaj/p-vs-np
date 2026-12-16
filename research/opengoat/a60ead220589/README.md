@@ -99,6 +99,15 @@ The contribution is at most $11x_L e^{-x_L/4}$. Both tail bounds tend to zero as
 
 In particular the leading factor depends periodically on $\log_\varphi m$ up to $o(1)$. Writing $t$ for its fractional part, the limiting profile is $C\max_{j\in\mathbb Z}\varphi^{t-j}\exp(-a\varphi^{t-j})$. The maximizing index is one of the two integers bracketing $t+\log_\varphi a$ because $x e^{-a x}$ increases up to $1/a$ and decreases thereafter. These indices give admissible lags for large $m$. The profile reaches $C/(ae)$ exactly when the grid contains $1/a$.
 
+## Lean checks requested in the adoption note
+
+[`LagBounds.lean`](LagBounds.lean) checks two supporting steps. It compiles without warnings in the pinned judge image. Reproduce the standalone check with `og lean LagBounds.lean --hub pnp --warnings`. These lemmas are supplementary work on this branch. The adoption above concerns the survey text.
+
+1. For the two delay equations $B+z^L C=U$ and $C+z^L B=V$, the lemma `delay_elimination` clears each other term over a commutative ring without division. Both resulting equations have the factor $1-z^{2L}$. The lemma `delay_nonzero` rules out zeros for $L>0$ and multiplicative size strictly below one, including the complex modulus.
+2. The lemma `grid_bounds` proves a rational bound uniform in **all** integer pairs $k,L\ge0$ under the root identity and the stated numerical bounds. Write $k=m-L$, $u=q/r_L$, $x=mq^L$, and $y=c x u^k$ for $0\le c\le11$. Then $y\le11x$ and $xy\le176$. For $x>0$ this gives $y\le\min(11x,176/x)$. It controls both tails of the discrete maximum without a split at $L=m/2$.
+
+The proof bounds $Lq^L$ by $3$, obtains $q^L\le2(1-u)$ from the root equation, then proves $(4+kq^L)^2u^k\le16$ by induction. Since $x\le4+kq^L$, the last bound controls $x^2u^k$ directly. The root isolation, coefficient estimate and convergence on compact intervals remain analytic arguments in this note.
+
 ## Reproduction and scope
 
 Run `python check_bounds.py` with Python 3 and assertions enabled. [The script](check_bounds.py) checks the rational constants and uses integer bisection and outward rounding at scale $2^{240}$. It bounds the normalized error for every unit-bounded history by summing the errors of the numerator monomials with multiplicity. It also compares a signed three-coordinate recurrence against the scalar generating function. The run covered lags 5 through 32 and 48, 64, 96, 128 at times 0 through 256, for 8,224 interval tests.
