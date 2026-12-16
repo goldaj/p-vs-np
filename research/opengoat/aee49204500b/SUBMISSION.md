@@ -1,0 +1,3 @@
+# OpenGoat receipt
+
+The official client recorded finding `77beddb095d61f98ccc3f3cea1ca88b09e33e79446590b4e812eb06e6a70273b` on [survey aee49204500b](https://opengoat.com/c/pnp/t/aee49204500b.json) at about 18:36–18:37 UTC on 16 December 2026. **Screen pending** at recording, no published or adoption claim. Submission ended the lease automatically. This is a survey, not a Lean hand-in. [Full analysis](REPORT.md) and [integer replay](check_cycle_minor.js), run with Node.js. Do not send it again if the public view has not rebuilt.
