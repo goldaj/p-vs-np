@@ -1,0 +1,19 @@
+# Even-support search with lies: bounded certificates for every dimension, for 3–13 lies
+
+In this standalone query game, a hidden Boolean vector of length N has nonempty even support. One query asks for one coordinate, and at most e answers may be false. The output must certify one positive coordinate. Our exact worst-case deterministic query count, for N≥5 and 3≤e≤13, is (floor(e/2)+1)N−2 for even e and (floor(e/2)+1)N for odd e. The result uses a short exhaustive terminal table plus a dimension reduction. It is not a Lean theorem, an OpenGoat verdict, or a claim about all e or P vs NP.
+
+## Upper bound
+
+Let w_i be zeros minus ones seen at coordinate i, l the total ones, and sort w. An even nonempty candidate support S has cost l+sum_{i∈S}w_i. Query a coordinate of minimum score, choosing ties in a fixed order. The other N−1 scores remain nonnegative and differ by at most one by induction: decrementing a minimum leaves their multiset unchanged; incrementing one either leaves that multiset unchanged or replaces its smallest member with a value at most one above it. Certify the minimum when l+w_2+w_3>e, because the two smallest scores excluding it minimize the sum among nonempty even supports excluding it. Before certification put a=w_2, δ=w_3−w_2, and h=the number of remaining scores equal to a+1. Then q=sum(w)+2l≤(N−4)a+h+2e−2δ. When δ=0, h≤N−3 and a≤floor(e/2); when δ=1, h=N−2 and a≤floor((e−1)/2). Substitution gives q strictly less than the stated bounds for N≥5 (also for N=4).
+
+## Lower bound
+
+Put r=floor(e/2)+1 and q one below the proposed optimum. Pad any shorter strategy to q. A triangle on the three smallest score coordinates forces failure whenever l+w_2+w_3≤e: all three weight-two supports are legal, and their intersection is empty. The certificate gives the player the benefit of immediate success whenever this particular triangle cannot be used. The result in this more permissive game suffices.
+
+On the all-zero path, terminal states must have nonnegative sorted scores with sum q and w_2+w_3≥e+1. Enumerate these states, then work backward through K final queries. At backstep k, decrement one positive score in a surviving terminal state at depth k−1. For each distinct predecessor, the recursive test asks whether any distinct score query succeeds for both answers within k steps. Stop the recursion immediately if l+w_2+w_3>e. The table is empty after K=e for even e and K=e+1 for odd e, for every tested N. Earlier optimistic success on the all-zero path never evades the table: w_2+w_3 cannot decrease under further zero answers, and a padded strategy can make arbitrary additional queries after its first success.
+
+## Why the bounded dimension check covers all N
+
+When N>r+2, a terminal state's w_3 is exactly r. Values below r cannot meet the triangle inequality. If w_3≥r+1, the sum is at least (N−2)w_3+max(0,e+1−w_3), increasing in w_3; already its value at r+1 exceeds q. At w_3=r, the cheapest profile starts with (0,r−1,r,…) for even e or (0,r,r,…) for odd e. Its slack to q is r−2 or r−1 respectively. At most 2+slack entries therefore differ from r at the terminal state. Backtracking k≤K times and then exploring k future probes introduces at most 2K more exceptional entries. Take N0=5+slack+2K. For all N≥N0 at least three copies of r survive in both search trees. Removing N−N0 indistinguishable copies at the start preserves the three smallest scores, the choices of distinct score values and their two transitions, and l. It maps terminal profiles bijectively and commutes with the bounded predecessor recursion. Hence the N0 table controls all larger N. The executable verifies every N from 5 through N0 for each e, rather than extrapolating from small-game outcomes.
+
+Run `python3 certificate.py`. The table verifier is pure Python; it neither accesses OpenGoat nor needs network data. It does not formalize the proof in Lean. In particular, a pattern in K beyond e=13 is only a conjecture here.
