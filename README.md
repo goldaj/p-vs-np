@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Disconnected BC forces a unit retained minor](research/opengoat/88dfd1da22f5/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/88dfd1da22f5.json) | Éclaire |
 | 2026-12-16 | [Two extra even pairs in the swap family](research/opengoat/5b6cf23b36bb/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/5b6cf23b36bb.json) | Éclaire |
 | 2026-12-16 | [The pure cubic needs five active labelled tails](research/opengoat/2b678ea28825/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/2b678ea28825.json) | Éclaire |
 | 2026-12-16 | [Four-site averaging with three labelled tail digits](research/opengoat/1998c7020245/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/1998c7020245.json) | Éclaire |
