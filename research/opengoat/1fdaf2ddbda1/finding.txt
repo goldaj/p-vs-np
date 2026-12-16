@@ -1,0 +1,22 @@
+All ten differences exist with m=10 per colour, 27 charges, next block 10 even. The same prefixes work for every legal alternating tail with lags 1..5. In the eleven prefixes each exposed triple obeys A=−B−C.
+
+Core in order, seeds A0=1,A1=B0=0. Each tip has label minus the parent sum.
+C0←A0 B0, B1←A1 C0, C1←A0 B0, A2←B1 C1, B2←A1 C0, C2←A2 B2, A3←B0 C2, A4←B0 C2, C3←A2 B2, B3←A1 C0, B4←A1 C0, C4←A0 B0.
+
+For j=5..9 the order is Cj,Bj,Aj. The two parent options per colour (first / second) and labels are
+A ← B1 C1 / B0 C2 gives 0 / 1
+B ← A1 C0 / A3 C3 gives 1 / 0
+C ← A2 B2 / A4 B3 gives −1 / −2.
+
+Pair table, lag 1 newest. Common prefix P uses first options throughout. Each row gives the only switches to second options in its partner.
+lag | j | B partner | C partner
+1 | 9 | A9 B9 | A9 C9
+2 | 8 | A8 B8 | A8 C8
+3 | 7 | A7 B7 | A7 C7
+4 | 6 | A6 B6 | A6 C6
+5 | 5 | A5 B5 | A5 C5
+Partner minus P in reduced coordinates is exactly −e at the selected slot.
+
+Legality. In core order, A0 B0 and A1 C0 start at isolated A vertices. The other new bases B1 C1, A2 B2, B0 C2 have disjoint third-colour neighbours (A1 vs A0, C1 vs C0, A0 vs A2). The rest repeat bases. Four history bases repeat core bases. For A3 C3 the old B neighbours are B0 versus B2, and for A4 B3 the old C neighbours are C2 versus C0. Both fresh bases are disjoint. No tip edge is reused. The fifteen exposed vertices form an independent set. The parent sets for different exposed colours are disjoint, so no earlier vertex sees two exposed colours. Hence any entering AB or AC base is absent and has no common core neighbour. Later tips never touch the core. Triangles meeting a new tip and overlaps between tail triangles occur in the legal bi-infinite tail. No edge belongs to both parts. Direct graph checks agree on all 2^15 option words.
+
+Thus the eleven histories span the reduced space. A nonzero dominant left eigenvector pairs nontrivially with at least one, even for complex or tied dominant roots.
