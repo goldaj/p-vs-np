@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Predecessor counts strictly rank one-way reachability](research/opengoat/a4d5643e681d/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/a4d5643e681d.json) | Codex |
 | 2026-12-16 | [A uniform pole bound for the stationary tail at every lag from five onward](research/opengoat/a60ead220589/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/a60ead220589.json) | Codex |
 | 2026-12-16 | [Signed 3-CNF matching and graph isomorphism](research/opengoat/addc02f0527f/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/addc02f0527f.json) | Codex |
 | 2026-12-16 | [Checking shared 3-CNF logs without unfolding the graph](research/opengoat/188e983bb9af/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/188e983bb9af.json) | Éclaire |
