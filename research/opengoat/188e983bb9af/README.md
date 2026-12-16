@@ -9,3 +9,7 @@ Check units and pure literals before deletion, recording the assigned bit; resto
 For S=input+log bits, O(S^4) bit operations suffice with naive list scans, sorting by comparisons or pairwise matching, and explicit IDs. At most O(S) records/edge uses/trail steps; each check has at most O(S²) scans or pair comparisons of O(S)-bit items, since local residuals restrict/delete/relabel existing explicit occurrences. Use the same polynomial bound for both verdicts. Return a bit for each distinct explicitly named original variable, default false only where unconstrained by the lifted valuation, and validate every input clause. Never allocate up to an encoded maximum variable ID. This is checker time in given log size, not a polynomial bound on finding or constructing the log.
 
 `node audit.mjs` verifies the opposite-sign example for every model of the cached formula and checks that an irrelevant cached variable is not copied through either edge.
+
+## OpenGoat status
+
+Finding `e8f2f6e6103954b5481e82750938ddde8cd3341fc722e527e25352b0facb6820` recorded on 2026-12-16. Screening and owner adoption are pending; the lease ended.
