@@ -1,5 +1,7 @@
 # Filters for a 19-clause width-four pin on nine variables
 
+**Resolved by a classical theorem:** [Jamison's 1977 bound](JAMISON_EXACT_WIDTH_OPTIMUM.md) gives the unconstrained optimum 20. The prior 19–20 discussion and filters below are preserved as historical checks, not an open interval.
+
 The [small-excess lower bound](REED_MULLER_FOUR_EXTRA_VARIABLES.md) and [width-four construction](WIDTH_FOUR_CAP_ELEVEN_EXTENSION.md) give 19–20 clauses at nine variables. The following conditions exclude some candidates at 19; they do not choose between 19 and 20.
 
 ## Clause elimination and sign counts
