@@ -1,0 +1,13 @@
+Impossible for every m. The two integral slices give a direct binary decomposition.
+
+If a seed lies in no triangle, forgetting it identifies its equal-pair slice with the remaining polytope (its twin supplies the omitted weight). The full polytope is that slice times [0,1], hence integral. Otherwise every vertex is incident.
+
+Write D(X)=(A₂−A₁,B₂−B₁) for seed weight differences. Each of the 3m−4 nonseeds has exactly one defining triangle, parents earlier. Hence all seed values propagate affinely at fixed triangle sum. Any assignment with D=0 and constant triangle sum h is constant on each shore. For seed values a,a,b,b the C value is h−a−b and the A,B values stay a,b by induction.
+
+Both signs of each coordinate alone occur near the all-1/3 cover by small seed perturbations and continuity. Maximizing each signed difference on the corresponding integral slice therefore gives value 1 at a binary vertex. For any cover X choose binary covers E,F in the two slices with D(E)=(±1,0), D(F)=(0,±1) matching its signs. Put (p,q)=|D(X)| coordinatewise. Then s=X−pE−qF has D=0, so is constant per shore with p+q+Σs=1. Each of E,F vanishes somewhere on every shore, since one shore has both seed values and its weight-1 seed belongs to a triangle.
+
+If s≥0, X is a convex combination of E,F and shore indicators. If s_i=−t<0, nonnegativity forces E+F≥1 everywhere on shore i. Evaluating where E or F vanishes gives t≤min(p,q). Two negative shores would force E+F to equal the sum of their indicators on every triangle, hence everywhere, contradicting the nonzero seed gaps of E+F. So G=E+F−1_i is nonnegative integral with triangle sums 1, hence binary.
+
+Now X=(p−t)E+(q−t)F+tG+Σ_{j≠i}s_j 1_j. All coefficients are nonnegative and sum to 1. Thus every extreme point is binary.
+
+With all vertices incident this also splits any integral level-k cover into k binary summands. A local Lean check verifies integer propagation and the offset step given the two binary covers.
