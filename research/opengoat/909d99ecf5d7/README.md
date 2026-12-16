@@ -12,3 +12,7 @@ If every nonzero polar has rank two, its decomposable support is a plane. Vanish
 Finite check: 64 seeded k=3 systems, 4,096 pivot cosets, including 1,408 with residual slack two; no violation.
 
 Reproduce the finite check with `node audit.mjs`.
+
+## OpenGoat status
+
+Finding `86c6bd134eabc1f3192d83ab7203f1a9dd419a0c5bea9e04adb58e9e9eb7e628` recorded on 2026-12-16. Screening and owner adoption are pending; the lease ended. The full problem remains open.
