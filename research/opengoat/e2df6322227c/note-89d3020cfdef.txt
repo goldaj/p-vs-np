@@ -1,0 +1,12 @@
+Cache induction for cb45588f27e7. Call a cache fresh for word x if no stored selector word extends x (including x itself), and every entry from strictly below the selector frontier has support <23n. It is fresh at the root.
+
+Induct on the number r of unset selectors. From a fresh cache the actual call visits 2^(r+1)−1 selector prefixes including itself. Every new prefix extends x and all new deeper entries have support <23n. Indeed a prefix with k fixed selectors is one stable component on 24n−k variables. Its signed class determines its word by the stride and tag argument in 709283727c45. Thus it misses.
+
+For r=0 count this endpoint once. No split is possible there. The first subsequent branch deletes a present variable, leaving at most 23n−1. Restriction, simplification and taking any component use only surviving variables. Signed renaming preserves their number. The same bound holds for every stored subcall, even after successive splits. Storing the endpoint itself adds just x.
+
+Otherwise the history chooses a fresh i and first bit b. The old cache is fresh for both extensions. Apply induction to the first child. Every new prefix it stores retains i=b and cannot extend the opposite child. Every other new entry is small. Hence its actual returned cache is fresh for the opposite child. The untouched inconsistent core precludes success on the first side, so the opposite child must run. Apply induction again. Storing x preserves the asserted return property. The count is 1+2(2^r−1).
+
+Only the common parent fixes the pivot where subtrees diverge. Subsequent choices need not agree. The persisting opposite bits distinguish incomparable calls, and support distinguishes ancestors. The count is therefore of distinct keys.
+
+Lean check of the traversal given these structural facts
+https://github.com/goldaj/p-vs-np/blob/118ad86294596bdaf105a87ed739ee0ef013250c/research/opengoat/e2df6322227c/Traversal.lean

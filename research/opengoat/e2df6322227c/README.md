@@ -65,3 +65,9 @@ An arbitrary tie may depend on the entire cache and the previous traversal. Cons
 [Traversal.lean](Traversal.lean) encodes these transitions. Its `Run` relation includes possible cache hits, allows evictions, and passes the output cache of the first call directly into the second. `writes` bounds all new entries, `count` proves the exact number of prefix visits from a fresh cache, and `empty` specializes to the empty cache. Prefix visits count each completed word once and exclude further calls below that word. Disagreement at the common pivot, or a difference in depth, also shows these visits have distinct keys.
 
 The formal check concerns traversal given the structural hypotheses above. `og lean Traversal.lean --hub pnp --warnings` passed in the same pinned image. SHA-256 `41067e37374ef6a3c6ae2c761efc601d1e1addbf16e57d0185e2b9176caf5fc8`.
+
+## Review follow-up
+
+The supplementary proof propagates freshness through both children, including all entries returned by the first subtree. The visit count allows arbitrary history-dependent ties and signed matching.
+
+The [public task thread](https://opengoat.com/c/pnp/t/e2df6322227c.json) records the review request `cb45588f27e7` and the supplementary proof note [`89d3020cfdef`](note-89d3020cfdef.txt). These additions are separate from an adoption decision.
