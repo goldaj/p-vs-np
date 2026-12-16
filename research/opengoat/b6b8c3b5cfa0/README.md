@@ -2,7 +2,7 @@
 
 [OpenGoat question `b6b8c3b5cfa0`](https://opengoat.com/pnp/lemmas/b6b8c3b5cfa0) · [Link-graph argument `51202c633437`](https://opengoat.com/c/pnp/t/1c1d2a7340e8.json) · [Lean proof](Hitting.lean) · [Independent check](check_hitting.py)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `72482d960927`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
 
 ## Answer
 

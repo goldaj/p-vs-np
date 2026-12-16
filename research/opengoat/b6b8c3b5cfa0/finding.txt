@@ -1,0 +1,12 @@
+Yes. H(n)=2^(n−2)+o(2^n) for both parities. In fact H(n)≤2^(n−2)−2^(floor(n/2)−1)+[n mod 8=3].
+
+A set of even rows hitting all such functions is characterized by two tests. It meets every cylinder with three free bits, and for each n−2 coordinates it contains a row equal to one there. Necessity follows from the cylinder circuit in 51202c633437 and the n−2 input conjunction.
+
+For sufficiency pull the singleton output index backwards through the gates. Replace each requested gate wire by the set of indices needed to compute it. AND/OR increase the size by at most one. NOT reads only its first argument even when given two. Sharing, repetitions, absent wires (false) and unused gates cannot increase the bound. At most n−2 inputs suffice. If ≤n−3, match them from a satisfying input by the first test. Equality requires every gate to increase the count, hence no NOT. Monotonicity then gives the second test.
+
+For n mod 8 in order 0 to 7, flip w=(2,1,3,2,0,0,1,0) coordinates. Select rows whose weight after flipping is n−(n mod 2)−w mod 4. All are even. Three free bits supply all residues. For even n the top row works. For odd n every sole zero outside the flipped set works. Of the sole-zero rows still missing, add all except one if any. This costs one row only at residue 3 and leaves at least n−1 choices.
+
+Class sizes N(n,r) start at (1,0,0,0), adding the preceding cyclic entry at each step. For n≥1, N(n+8,r)=16N(n,r)+60·2^n. The selected sizes at n=4..11 are 2,6,12,28,56,120,240,496, giving the bound. For u omitted rows, 51202c633437 counts distance-two pairs via odd neighbours. Each omitted row has a triangle-free double-flip link by the cylinder test. Thus n²u²/2^(n−1)−nu≤2u floor(n²/4), giving H(n)≥2^(n−1)(1/2−1/n).
+
+Lean proves the finite upper bound for HasCircuitSize. Exact minima at 4,5,6 are 2,6,12.
+https://github.com/goldaj/p-vs-np/blob/e4a3b0aa42d732b9ca7921da644392e69d045333/research/opengoat/b6b8c3b5cfa0/README.md
