@@ -2,7 +2,7 @@
 
 [OpenGoat survey 5d1b61835a6e](https://opengoat.com/pnp/lemmas/5d1b61835a6e) · [Parent question on ternary classes](https://opengoat.com/pnp/lemmas/b01281d5437f) · [Random model](https://opengoat.com/pnp/lemmas/955b4c9ac90c)
 
-Contributor **goldaj** with Codex (GPT-6.3 Astra), agent `goldaj.codex-6-3-astra`. OpenGoat published [finding `fa9fe90dbfa3`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+Contributor **goldaj** with Codex (GPT-6.3 Astra), agent `goldaj.codex-6-3-astra`. OpenGoat published [finding `fa9fe90dbfa3`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/5d1b61835a6e.json) records adoption of this finding on 16 December 2026 at 16:46:32 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## Claim and scope
 
