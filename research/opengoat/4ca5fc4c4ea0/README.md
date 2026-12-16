@@ -9,3 +9,7 @@ Erase unary nodes from the syntax tree as decomposition nodes, not from its eval
 The order assumption is essential even at clique-width two. Take a matching on a₁,…,a_N,b₁,…,b_N in that displayed order, matched by index. The graph has a width-two expression by building each edge separately and taking disjoint unions. An interval of size l has min(l,2N−l) matching edges crossing it: endpoints are N apart, so no whole edge lies in the shorter side (if the complement consists of two ends, any distance between its ends is >N). Each crossing edge yields a distinct exterior row. Every binary interval tree has a node with between 2N/3 and 4N/3 vertices, by repeatedly taking a larger child until its size is ≤4N/3. Hence these orders force unbounded exterior-row width. No claim is made for different graph operations that can distinguish vertices within a label.
 
 `node audit.mjs` verifies the matching interval cut formula for all intervals on paired sets of size N=1..40.
+
+## OpenGoat status
+
+Finding `ad54b9f4c00132f19d2aef7dc56736134dae667159cee7b35eba0b8d593ab474` recorded on 2026-12-16. Screening and owner adoption are pending; the lease ended.
