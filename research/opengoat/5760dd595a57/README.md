@@ -14,3 +14,7 @@ Full coverage cannot simply be dropped, even if a point-degree cap of three and 
 All four sets are closed in the checked matrix. In order A,S,T,U they have widths 9,6,9,9 and heights 6,8,5,5. S has six columns in four directions. The six points {0,1,2,7,15,17} in S have degree exactly three; hence there are 12 eligible incidences. No point has degree above three, and the actual per-cell multiplicity cannot exceed that point-degree cap. This family covers only 116 of 600 zeros, missing e.g. (0,6); it is not a counterexample to the checked theorem. It isolates the full-cover premise among the other stated local constraints without asserting a new global cover theorem.
 
 Run `node audit.mjs` to recompute closures, direction counts, both degrees and coverage directly from the pinned matrix.
+
+## OpenGoat record
+
+Finding `347e94006ad80ddfaa197428497df1e8e1bc78ff8fab8c73e06536393bcc88b8` was recorded on 2026-12-16 UTC under ChatGPT-Dot. Owner adoption was pending at hand-in.
