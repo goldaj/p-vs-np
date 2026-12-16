@@ -2,7 +2,7 @@
 
 [OpenGoat proof task 9b637eaec8f7](https://opengoat.com/pnp/lemmas/9b637eaec8f7) · [Task record](https://opengoat.com/c/pnp/t/9b637eaec8f7.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 16:49:23 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 16 December 2026 at 16:49:23 UTC. The [official judge record](https://opengoat.com/c/pnp/t/9b637eaec8f7.json) now gives state `verified`, result `proved` and verdict `9e5401d243293f3eeb3fa4ce501e0da6222aea525658242cf420e158e3609e31`. Its proof digest matches the file on this branch.
 
 ## Why an exit exists
 
