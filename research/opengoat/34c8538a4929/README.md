@@ -76,3 +76,20 @@ The Python builder uses the graph to choose pivots. A separate checking pass tak
 | Prism over a 12-cycle | 24 | 2 | 110 | 13 | 98 |
 
 All 90 traces passed. Every odd charge vector is covered on the first three graphs. The larger cases use seeded samples. Edge order and port orientation are varied. The Lean file compiled without warnings in the pinned judge image. It checks the unit implications, complement and parity identities, and the node counts for the stage recurrence. The graph induction is the argument above.
+
+## 6. Forced ports on a two-edge detour
+
+Consider the detour $u,z,v$ for the shortcut $uv$. In the two equal branches write $t$ for the common shortcut bit. If the current degree of $u$ was two, its remaining vertex equation is the unit $p_u=\chi_u\oplus t$ on the $u$ port of $uz$. This unit can already be applied before querying the $v$ shortcut port. The corresponding unit at $v$ concerns the distinct block $zv$. Degree three instead leaves a binary parity equation, with no unit.
+
+For a forced port value $p$, the two surviving binaries have positive literals for $p=0$ and negative literals for $p=1$. The rest of the block is as follows.
+
+| Deleted port | Binary supports | Supports retaining both signs |
+| --- | --- | --- |
+| 1 | 45, 67 | 246, 257, 347, 356 |
+| 2 | 46, 57 | 145, 167, 347, 356 |
+
+The other port remains active. All six surviving variables occur in both signs and no binary support is contained in a surviving ternary. Flipping the six variables gives exactly the opposite shortened block. The two ports at $z$ remain present, and their simultaneous flip preserves its parity clauses even at degree two. Restrict the full detour flip to the active support only after these unit steps and the split.
+
+The witness for the separated five private bits of $uv$ is saved on its own branch along with its port assignments and forced unit trail. It is checked against those local clauses. No local witness variables appear on the reuse arc. To lift a model, first apply the inverse signed map on the active component, then restore that branch's stored values. A closed refutation reuses only the active component.
+
+Run `python3 check_detour.py` for a [direct comparison](check_detour.py). It enumerates both port orientations of all triangle edges, every choice of an external incidence and its orientation at each vertex, and every compatible triangle charge. Fresh triangles close the external edges with one odd-total extension per case. Among 1,696 pairs of simplified children there are 768 with neither forced port, 768 with exactly one, and 160 with both. Each comparison checks the full signed clause sets, the two trails, separate private models, and the exact domain of the restricted map. The tests illustrate the local argument for active graphs of degrees two and three.
