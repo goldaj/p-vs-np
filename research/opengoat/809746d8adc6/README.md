@@ -2,7 +2,7 @@
 
 [OpenGoat survey 809746d8adc6](https://opengoat.com/pnp/lemmas/809746d8adc6) · [Task record](https://opengoat.com/c/pnp/t/809746d8adc6.json) · [Explicit construction](check_unit.py) · [Marker lemmas in Lean](Markers.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `7d322e26d65e`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `7d322e26d65e`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/809746d8adc6.json) records adoption of this finding on 16 December 2026 at 17:55:03 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 **For every $k\ge5$, there is a connected, unsatisfiable 3-CNF on $N=3k+6$ variables with $5N$ distinct clause supports where one unit step merges $2^{k-2}$ assignments.** All $k$ assigned bits are exposed. The signed automorphism groups of the ternary parts before and after the step both have order one on their actual supports.
 
