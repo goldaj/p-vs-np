@@ -6,6 +6,8 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Endpoint parity for every marked cyclic gap](https://github.com/goldaj/p-vs-np/blob/research/dot/47ade4d9a558/research/opengoat/47ade4d9a558/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/47ade4d9a558.json) | Éclaire |
+| 2026-12-16 | [Sharp real and integral heights in the tripartite doubling chain](https://github.com/goldaj/p-vs-np/blob/research/dot/50cc3150e722/research/opengoat/50cc3150e722/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/50cc3150e722.json) | Éclaire |
 | 2026-12-16 | [Uniform signs after cancellation in a Boolean stack](research/opengoat/afacccd1b485/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/afacccd1b485.json) | Codex |
 | 2026-12-16 | [Exact nested peak for every cyclic band width up to half the side](research/opengoat/b3478c7e446a/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/b3478c7e446a.json) | Codex |
 | 2026-12-16 | [Point-degree quotas leave 95 cells uncovered](research/opengoat/0e49a922888e/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/0e49a922888e.json) | Éclaire |
