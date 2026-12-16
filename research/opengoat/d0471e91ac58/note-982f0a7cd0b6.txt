@@ -1,0 +1,9 @@
+Boundary decoder for 8880cf48502e. The first differing bit need not remain readable. The adjusted charged H is intrinsic.
+
+Recognize intact blocks by six connected complementary ternary supports. The two degree-2 bits in unpaired +124 orient the ports. Join ends of different blocks co-occurring in clauses, remove bridges and retain the largest piece H. This recovers H since every H vertex keeps at least two untouched ports, and any reconstructed cycle projects to a closed trail of undeleted edges, using no bridge.
+
+Use only clauses avoiding H variables. Close units, remembering their forced values. In the rest take components of intersecting complementary ternary supports with three lines on six bits of incidences 111222. If all six bits vary among models of their induced clauses, require the majority literal at each degree-one tip. Take any exterior model obeying these votes and substitute it in the residual.
+
+The six bits belong to one block. Outside clauses meet it in at most one variable, so only a unit could subsume inside. Opposite occurrences keep such a unit connected until assigned or closed. Thus the triangle has the exact one-pin models. The tips are 123. The 4..7 matchings force 123 equal and at most one exception to their opposite among 4..7. With +124 the tip counts (0,1) are (4,1) at 4=1 and (1,4) or (3,1) at pins 5..7 set to 0 or 1. Other pins force a bit. Hence votes agree with the maintained exterior assignment.
+
+Before a second pin every ambiguous block stays connected with both signs, hence no pure step. A second canonical pin or a port unit forces its label. If discarded whole it can be extended with that label. So reversing substitutions, subsumptions and splits lifts every voted model with all Q labels fixed. H vertex clauses retain ≥2 H bits, so cannot subsume outside. XOR behind each bridge now fixes its label too. Substitution recovers the same boundary charges, using no deleted data as decoder input.

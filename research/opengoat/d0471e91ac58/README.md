@@ -39,3 +39,9 @@ og lean BoundaryVote.lean --hub pnp --warnings
 * [Lean](BoundaryVote.lean) checks classification, the two-pin implication, the strict private-pin majorities and their transport under sign changes. It compiled without warnings in the pinned judge image.
 
 The finite checks do not certify the full asymptotic argument. This is an adoption question. The complete proof would require a separate formalization for a kernel verdict.
+
+## Review follow-up
+
+The two notes explain how to recover the boundary charges using only surviving clauses and how to count embeddings at square-root depth. The first different query fixes two different exterior labels. A collision of adjusted charged graphs can still occur, so the proof also bounds the multiplicity by the exterior cycle rank.
+
+The [public task thread](https://opengoat.com/c/pnp/t/d0471e91ac58.json) records the review request `5709d5b7724a` and the supplementary proof notes [`982f0a7cd0b6`](note-982f0a7cd0b6.txt) and [`9889c007e5ea`](note-9889c007e5ea.txt). These additions are separate from an adoption decision.
