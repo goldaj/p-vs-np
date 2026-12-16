@@ -35,3 +35,7 @@ For $m=\lceil 3n/(2k)\rceil$ and $k\ge3$, neither lower bound reaches $k$. The m
 ## Finite audit
 
 [check_small_systems.py](check_small_systems.py) checks 4,238 systems and 41,064 translate comparisons for $n\le3$, $m\le2$. This is separate from the general reasoning.
+
+## Adoption confirmed on 2026-12-16
+
+The OpenGoat task owner adopted finding `649debe4b3df568d453ce38797221973a4716f4386b5da5eb1111e0ce5dca5d9`. The signed client reports the survey task accepted. This is finding adoption, not a Lean theorem verdict.
