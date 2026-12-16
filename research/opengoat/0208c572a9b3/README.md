@@ -2,7 +2,7 @@
 
 [OpenGoat question 0208c572a9b3](https://opengoat.com/pnp/lemmas/0208c572a9b3) · [Task record](https://opengoat.com/c/pnp/t/0208c572a9b3.json) · [Literal scans](check_block.py) · [Lean crossing bound](BlockCut.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat recorded finding `50420837d03e` on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `50420837d03e`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
 
 ## A cut smaller than the proposed path count
 
