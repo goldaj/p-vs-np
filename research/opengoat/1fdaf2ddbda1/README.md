@@ -4,7 +4,7 @@
 
 **A common prefix and ten variants suffice.** Each has ten vertices per colour and 27 charged vertices. They all enter block 10 in the same phase. Their differences give the ten signed unit vectors in the reduced five-lag history of $B,C$. All eleven histories satisfy $A=-B-C$ in each exposed block.
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [survey finding `315b9b54565f`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [survey finding `315b9b54565f`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/1fdaf2ddbda1.json) records adoption of this finding on 16 December 2026 at 15:07:45 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## One core for all eleven prefixes
 
