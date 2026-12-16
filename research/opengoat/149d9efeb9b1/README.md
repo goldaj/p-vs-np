@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `0246600b2a15`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 Let $r\ge4$ and $n\ge2r$. On the two retained scans, the order below has peak **$4r-6$**. Its cut rises to $4r-8$ during the first part, goes up by two on the first seam vertex and never goes up again. We give **all** increases and decreases, including the endpoints and row and column joins.
