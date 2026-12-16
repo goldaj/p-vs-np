@@ -2,9 +2,9 @@
 
 Fix d≥2. The task is to certify one positive coordinate from repeated binary coordinate queries with at most e lies. This section concerns a **single transcript**, not optimal adaptive strategies. Exact-d and nonempty divisible-by-d promises agree on some minimax bounds but need not certify the same transcript.
 
-## Sharp construction for 2 ≤ e ≤ d+1
+## Sharp construction for all e ≥ 2
 
-On N=2d+1 coordinates, ask c twice and d+e−1 different other coordinates once. All replies are positive. Of size-d supports, the least disagreement count is e if c is included (keep d−1 other queried coordinates) and e+1 if c is excluded (keep d). Thus exact size d certifies c. Under the divisible promise the 2d-support of all coordinates except c disagrees only at the two c replies. It remains feasible, so the transcript does not certify c there. Here N=2d+1 and q=d+e+1.
+On N=2d+1 coordinates, put x=max(2, e−d+1) and r=d+e+1−x. Ask c exactly x times and r different other coordinates once. All replies are positive. The parameter r lies between d+1 and 2d, and 2≤x≤e. Of size-d supports, the least disagreement count is r−(d−1)=e+2−x≤e if c is included (keep d−1 other queried coordinates) and r−d+x=e+1 if c is excluded (keep d). Thus exact size d certifies c. Under the divisible promise the 2d-support of all coordinates except c disagrees only at the x replies about c, so it remains feasible. Here N=2d+1 and q=d+e+1. For the small-budget case x=2; larger budgets change only the multiplicity at c once every other coordinate is observed.
 
 These size and query counts are sharp for separating such promises in this direction. A larger support B that omits c contains at least 2d positives, so N≥2d+1. If B had positive replies on at most d different coordinates, keeping all those coordinates in a d-subset of B would not increase the lie count. Thus B has at least d+1 distinct positively answered coordinates. A d-subset of B can match at least d positive replies, so its count of disagreements is ≤q−d. Since it omits c, the exact-d certificate requires q−d>e.
 
