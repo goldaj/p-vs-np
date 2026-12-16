@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `7c947763fcec`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 **No integer affine fit exists.** Test the three colours `R`, `G`, `B` and the four mixed words `RG`, `RB`, `GR`, `BR`. These seven tests already contradict the specification, even with no blank and no empty test. The first two parts of the proof below give this short obstruction directly.

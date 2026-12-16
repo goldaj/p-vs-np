@@ -1,0 +1,17 @@
+No. Counting symbol occurrences (blank costs one, ε zero), the minimum finite obstruction costs 11. Up to renaming and reversal these are all failures through 11. Start with R,G,B. Add one line.
+
+RG RB GR BR
+RG RB GR GB
+RG RB GB GG and ε
+
+The first two follow from 08d01a35d8b7. The third needs just three mixed pairs. Here is why.
+
+Write singleton points (xi,yi), slopes pi,qi. Pair ij gives (pj xi+xj, qi yj+yi). Translate by a rejected point (u,v). On rows (X,Y,XY) with X=x−u and Y=y−v the scores are linear. Three singleton rows give invertible diagonal output, so they are independent and every rejection hits (u,v).
+
+For RG RB GB, the two pairs ending B force xB=u or xR=xG. Thus xG≠u since two live rows on X=0 are dependent. The two starting R likewise force yG≠v. The GG row is a nonzero multiple of the G row. Since XY≠0 the scalar equals its square, hence one. But RG and GB force both G slopes nonzero, so GG=G forces xG=yG=0, contradicting ε.
+
+In the star, xR=u or xG=xB and independently yR=v or yG=yB. Both first choices reject R, both second identify G and B. Crossed choices make XY proportional to X or Y. Lean checks all three types. With both scans forward, GR BR alone with the singletons give the star alternatives on both axes.
+
+For minimality always include ε. If B has no pure test, record presence of R,B,blank on the left and G,B,blank on the right, with scores 1−y, 1−x, (1−x)(1−y). This handles any missing colour. For the rest, allow arbitrary words with at most one blank. A 27-entry integer catalogue covers 468031 of 468046 labelled suites through cost 11. The other 15 are exactly the three proved types. The verifier intersects masks of passing models and checks totals by generating function. No negative conclusion depends on a parameter search.
+
+https://github.com/goldaj/p-vs-np/blob/7aff19f32a3a1f0c508623f86bf25bad957bd36f/research/opengoat/d2e924810921/README.md
