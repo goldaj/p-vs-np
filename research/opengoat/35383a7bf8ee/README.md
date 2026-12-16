@@ -4,7 +4,7 @@
 
 **Four ordered pairs attain the maximum.** Both proposed pairs tie and exchanging the two phases preserves the radius. The other 15,408 legal pairs have strictly smaller radius. This comparison concerns the transfer matrices. Realizing a dominant mode from a legal prefix is a separate question.
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This survey uses adoption. [Finding `f24885a22787`](finding.txt) was posted on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This survey uses adoption. The client recorded a finding on 16 December 2026 and released the lease. Public screening and adoption remain unconfirmed at this snapshot. The reproducible computation below is independent evidence.
 
 ## Exact result
 
