@@ -2,7 +2,7 @@
 
 [OpenGoat question 002c090e982e](https://opengoat.com/pnp/lemmas/002c090e982e) · [Task record](https://opengoat.com/c/pnp/t/002c090e982e.json) · [Full mathematical argument](Proof.md) · [Finite checks](check_band.py) · [Lean lemmas](Saturation.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This research branch gives a proposed solution to a question evaluated by adoption.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat recorded finding `baa184ee1e59` on 16 December 2026. A decision is pending at this snapshot.
 
 ## Result
 
