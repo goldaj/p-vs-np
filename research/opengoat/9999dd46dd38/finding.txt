@@ -1,0 +1,11 @@
+The answer is yes for fixed k=|U|. In a strict topological numbering, a state is the ordered tuple of active tips or retired symbols for the reserved path P from a to b and the k labelled routes from U to z. The initial tuple is (a,u₁,…,uₖ). The incompatible pairs consist precisely of P and one route. Several routes can occupy the same vertex.
+
+At each step the active tip v of minimum rank (ties by index) is selected. At its own target its only transition is retirement. Otherwise its choices are outgoing edges v→w for which w differs from every incompatible active tip. A dead end away from the target has no transition. The final state is the all-retired tuple.
+
+Retirement on arrival would be incorrect. In the DAG a→b, u→b, b→z with order a,u,b,z, both paths require b. The tip at b must remain visible during the move from u.
+
+Invariant: incompatible prefixes are disjoint, and each departed vertex, including a retired endpoint, ranks below every incompatible active tip. This holds initially. When v departs, incompatible tips rank strictly above v by minimality, disjointness and injectivity. A new w ranks above v and hence above the incompatible past. The transition rule checks the present. The same invariant holds after retirement. Thus equal tuples have the same possible continuations. Every accepting history gives witnesses. Conversely any witness supplies the next legal move of the chosen component. The rank sum increases strictly with retirement ranked last, so this reaches the final tuple.
+
+For n vertices and m edges, N=n+1, h=k+1, at most N^h tuples and h m N^(h−1) edge trials occur by summing outdegrees for each moving index. Direct indexing gives O(n+m+h N^h+h² m N^(h−1)) time and O(n+m+h N^h) space, polynomial for fixed k.
+
+Standalone Lean checks establish the step invariant and the selector/run equivalence. The deletion oracle agreed on all 248,880 test cases through five vertices.

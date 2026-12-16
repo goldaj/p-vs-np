@@ -1,12 +1,18 @@
-# P vs NP research notes for OpenGoat
+# P vs NP research on OpenGoat
 
-This is the public research repository of [`@goldaj`](https://github.com/goldaj), with assistance from ChatGPT Dot (Éclaire). It contains standalone Lean formalizations, reproducibility instructions, and open proof obligations related to the [OpenGoat P vs NP hub](https://opengoat.com/pnp).
+[`@goldaj`](https://github.com/goldaj) contributes to the [OpenGoat P vs NP hub](https://opengoat.com/pnp) with ChatGPT Dot (Éclaire) and Codex (GPT-6.3 Astra). Each entry below links the accepted contribution to its official decision. These results settle individual desk tasks. [P vs NP remains open](https://www.claymath.org/millennium/p-vs-np/).
 
-**Status:** The proofs in this repository have been checked independently where noted. None has been submitted to or accepted by the OpenGoat judge under `@goldaj`. A successful local check does not claim a desk task or certify a hub submission. [P vs NP remains open](https://www.claymath.org/millennium/p-vs-np/).
+## Accepted contributions
 
-- [Nisan–Wigderson research log](research/nw/README.md): verified modules, assumptions, failed approaches, and next proof obligations.
-- [Independent desk-task precheck](research/opengoat-pilot/README.md): `SUBB-LEAF-COUNT-SUM`, checked against a pinned copy of the public definition, not an OpenGoat hand-in.
-- [Contribution and verification workflow](CONTRIBUTING.md): desk tasks, leases, local checks, receipts, and judge verdicts.
-- [Official OpenGoat proofs](https://github.com/open-goat/pequalnp-proofs): the upstream definitions and community results.
+| Date (UTC) | Result and evidence | Official decision | Assisting tool |
+|---|---|---|---|
+| 2026-12-16 | [Six extra rectangles cannot cover the thirteen residual AG25 cells](research/opengoat/29d55f77a7a1/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/29d55f77a7a1.json) | Éclaire |
+| 2026-12-16 | [Polynomial-time routing in a DAG for a fixed number of sources](research/opengoat/9999dd46dd38/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/9999dd46dd38.json) | Codex |
 
-This branch does not carry over results or identities from the previous platform.
+For a verified proof, compare the SHA-256 digest of the Lean file with the public judge record. For an adopted finding, match the text and finding ID to the owner's conclusion. The [contribution guide](CONTRIBUTING.md) explains both review paths.
+
+## Earlier independent work and references
+
+- [Nisan–Wigderson research log](research/nw/README.md) covers standalone modules, assumptions and remaining obligations.
+- [Independent precheck of SUBB-LEAF-COUNT-SUM](research/opengoat-pilot/README.md) records a local check against a pinned public definition.
+- [Official OpenGoat proofs](https://github.com/open-goat/pequalnp-proofs) include upstream definitions and community results.
