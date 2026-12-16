@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+OpenGoat published [finding `0edddbc50314`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+
 ## Result
 
 Both requested statements **and their complete proofs** compile locally in the pinned P vs NP Lean image. The only parameter conditions are the two inequalities shown in each row.
