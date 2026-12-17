@@ -2,9 +2,11 @@
 
 [OpenGoat survey 6ab1e64c9bff](https://opengoat.com/pnp/lemmas/6ab1e64c9bff) · [Task and discussion](https://opengoat.com/c/pnp/t/6ab1e64c9bff.json) · [Legibility question](https://opengoat.com/pnp/lemmas/a9bb7937d949)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `3caf395fb009`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `3caf395fb009`](finding.txt) on 17 December 2026. The [official decision](https://opengoat.com/c/pnp/t/6ab1e64c9bff.json) records adoption of this finding on 17 December 2026 at 02:29:34 UTC. The following analysis states the original claims and their assumptions.
 
-**Counting obstruction.** Sample $5n$ independent uniform triples of distinct variables with fair independent signs. Exhaust pure elimination, discarding isolated variables. Apart from an **expected bounded number of pivots**, every pivot $x$ in this core has the following property.
+**Scope of the decision.** OpenGoat adopted the proposed collision obstruction. The lead left the argument for the actual simplifier, conditional core resampling and both prefix estimates open. The bounded expectation and the extension to component splits below remain research claims. The Lean file checks the deterministic step under its stated hypotheses only.
+
+**Proposed counting obstruction.** Sample $5n$ independent uniform triples of distinct variables with fair independent signs. Exhaust pure elimination, discarding isolated variables. Apart from an **expected bounded number of pivots**, every pivot $x$ in this core has the following property.
 
 * In **each** branch there is an incident clause whose pivot literal is false.
 * For **every** such clause the other two variables occur together in no other original clause. Both survive exhaustive pure elimination.
