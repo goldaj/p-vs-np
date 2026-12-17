@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [Removing redundant rectangle tests when row 18 is free](research/opengoat/cf1b64113649/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/cf1b64113649.json) | Codex |
 | 2026-12-17 | [Exact clause reuse on a binary tree of bounded cuts](research/opengoat/da250791c296/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/da250791c296.json) | Codex |
 | 2026-12-17 | [Transferring the pure-core tail to sampling with replacement](research/opengoat/3ab4bc1ff2fe/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/3ab4bc1ff2fe.json) | Codex |
 | 2026-12-17 | [A schedule for the literal cyclic band scans with peak at most 4r − 6](research/opengoat/ba611ea102db/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/ba611ea102db.json) · [Combined decision](https://opengoat.com/c/pnp/t/19290f666c50.json) | Codex |

@@ -1,0 +1,13 @@
+Exactly 240 tests are redundant. Keep 74240 in the middle family and 75000 in the full 3000 cap with cell prices from 0 to 68.
+
+Write C(S) for all columns missing S, R for its dual and X=S∖{18}. For closed S use K(S)=X×C(S), retaining the original columns. For nonempty K(S), inclusion in K(T) forces X⊆T∖{18} and C(S)⊆C(T), hence T⊆R(C(S))=S. Strict inclusion therefore requires T=X and C(S)⊊C(X). Conversely a column gain makes X closed since X⊆R(C(X))⊆S and every new column meets 18. This gives the unique strict container whenever it belongs to the family. Distinct nonempty projections cannot coincide since their columns recover S.
+
+The maximal middle tests have the following surviving shapes and counts.
+3×15 1760, 4×12 5460, 5×9 24000, 5×10 5280, 6×8 13680, 7×7 8640, 8×6 7140, 9×5 7920, 10×5 360.
+
+Reproduce by starting with the full row mask and, for each column zero-set Z, adjoining S∩Z for every current S. These are precisely all intersections, hence closed sets. Of 360905 nonempty boxes, filter 45≤|K(S)|≤50. Of 74480 hits only 240 have C(X)≠C(S), all 6×9 through 18 giving 5×9 dominated by 5×10. The 240 from 10×5 through 18 stay maximal at 9×5. Above 50 add 760 boxes 6×9 avoiding 18. Nonnegative loads can only increase on closing a rectangle, even after deleting row 18. Below 45 the load is at most 2992.
+
+Each retained test of size k is necessary even with integer prices. Give it rate floor(3000/k)+1 and zero elsewhere. For k=45,48,49,50,54 these are 67,63,62,61,56. Each other original closed test misses a cell so costs at most 3000. Further restrictions on price support may change necessity.
+
+An independent geometric count, both mask enumerations and Lean proofs for containment and prices are available at
+https://github.com/goldaj/p-vs-np/blob/225797baa54fed3acebb1f594e82da9203aa3db3/research/opengoat/cf1b64113649/README.md
