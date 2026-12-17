@@ -22,3 +22,12 @@ for(const n of [5,6,9,13]){
  const rank=eliminate(W,n)[0];if(rank!==n-3)throw Error([n,rank]);console.log(JSON.stringify({n,rank}));
 }
 console.log("100 order-three minors vanish; one order-two minor is nonzero.");
+
+const num=[0,4,3,8],den=[1,3,2,5],un=[1,3,2,5],ud=[1,1,1,3],vn=[1,-1,-1,-1],vd=[1,2,3,4];
+let hits=0;
+for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+ const difference=num[i]-(j+1)*den[i];if(difference===0)throw Error("pole collision");
+ if(den[i]*ud[i]*vd[j]===un[i]*vn[j]*difference)hits++;
+}
+if(hits!==9)throw Error("wrong order-four count");
+console.log(JSON.stringify({n:4,rank:1,agreements:hits,edits:16-hits}));
