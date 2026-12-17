@@ -1,0 +1,11 @@
+# Partial small-deficit rigidity for the fixed crossing matrix
+
+Use the hypotheses and notation of [the sharp bound](SHARP_SUBCUBIC_CROSSING_BOUND.md) and [the equality classification](SHARP_SUBCUBIC_EQUALITY.md). Put δ = 21r − 4E. As in the equality proof,
+`δ = 3t + s2 + 4s4 + s5 + s*`, a sum of nonnegative terms.
+
+Two further cases are impossible:
+
+1. **δ = 3 with t = 1.** All four remaining slacks vanish. The proof of the equality classification through z₀ = 0 and the q–q matching uses only s5 = s* = 0. Likewise each protected vertex has a distinct dirty unprotected mate of type U₁. In its third row the two selected private neighbors are A (good) and B (not good); the two singletons exhaust the budget. The other q endpoint V of A must be selected. If B has no high incident to V, its second private high survives or needs an extra singleton. If B also reaches V, then A and B have q endpoints exactly the same two vertices U,V. Selecting V forces its q–q mate R to be selected. That mate is neither U nor V, because U is matched to the protected endpoint, so neither of R's two private highs can meet A or B. This is again impossible within the row budget. The rest of the clean-matching elimination is unchanged, so q₀ = 0. Now g = 0 and all q are saturated. The unique bad double-high row B would meet distinct saturated U,V. In the third row of the high joining U to an ordinary one-high private neighbor, the expression selects U, then B and U's other ordinary neighbor, consuming two singletons, then V to cancel the second high of B. Either of V's two ordinary neighbors forces a further entry. Thus B cannot exist.
+2. **δ = 1 spent entirely on s2.** Here t = s5 = s* = 0 and s2 = 1. The equality proof up to saturation and Fano isolation does not use tightness of s2. Remove all resulting Fano components. By x = 3q, g = 0 and s2 = 1 the remaining rank is one. A nonzero rank-one C4-free matrix has a single nonzero row or a single nonzero column, hence at most three ones under the degree bound. It contributes at least nine units of deficit, contradiction.
+
+In particular δ ≤ 3 always forces t = 0, and a hypothetical δ = 1 must spend its sole unit on s5 or s*. These cases do **not** close the nonzero residue classes. This is a written graph argument only, with no Lean formalization or platform submission.
