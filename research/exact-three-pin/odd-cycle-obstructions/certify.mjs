@@ -46,4 +46,4 @@ function checkLength(n) {
   assert.equal(excluded,reps);
   return {n,reps,short,excluded,witnessCycles,maxWalks};
 }
-for(const n of [9,15,21,25,27,33,35,37,39,41,43,45,47,49,51,53,55])console.log(JSON.stringify(checkLength(n)));
+for(const n of [9,15,21,25,27,33,35,37,39,41,43,45,47,49,51,53,55,57,59])console.log(JSON.stringify(checkLength(n)));
