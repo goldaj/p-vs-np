@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [Two Hall constraints exclude one fixed opening](research/opengoat/952bf74dbd1c/README.md) | [Partial survey finding adopted](https://opengoat.com/c/pnp/t/952bf74dbd1c.json) | Éclaire |
 | 2026-12-17 | [Pure pairs force halving for one shared width-two tap](research/opengoat/89cab17111a1/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/89cab17111a1.json) | Éclaire |
 | 2026-12-17 | [Monotonicity and a factor-two bridge for exact-size restrictions](research/opengoat/aa98cdf702ac/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/aa98cdf702ac.json) | Éclaire |
 | 2026-12-17 | [Sharp row-budgeted agreement in a private-prime Cauchy table](research/opengoat/409dbcd98685/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/409dbcd98685.json) | Éclaire |
