@@ -1,0 +1,15 @@
+# Exact classification of the cyclic y_i OR h_i construction
+
+This extends the known affirmative construction in [OpenGoat a86ea73bddd3](https://opengoat.com/c/pnp/t/a86ea73bddd3). It classifies that ring family, not arbitrary 3e−1-gate circuits and not priority over its original existence result.
+
+On e labelled x bits and e labelled y bits, set F=AND_i(y_i OR h_i(x_i,x_(i+1))) with cyclic indices. Each h_i may initially be any of the 16 binary truth tables. The ring costs at most 3e−1 gates. Its parity requirements are an even number of accepting rows and an odd number with any input bit fixed at one.
+
+**Transfer.** Work over F₂. For local table h_i let A_i be the entrywise complement 1+h_i. Summing over y_i contributes 1 when h_i=0 and 0 when h_i=1. Let s=(1,1) and J=ssᵀ. With B_i=A_(i+1)…A_(i−1) in cyclic order, the unrestricted count is tr(P_i), P_i=A_i B_i. Fixing x_i=1 selects the state-one diagonal entry of P_i. Fixing y_i=1 instead replaces A_i by J and yields tr(JB_i)=sᵀB_i s. Thus both diagonal entries of every P_i must be one and each B_i must have odd entry sum.
+
+**Singular case.** If one A_i is singular, every cyclic product is singular. The only singular binary matrix with diagonal (1,1) is J, so A_i B_i=B_i A_i=J for all i. Then B_i commutes with J. This forces equal row sums and equal column sums, hence an even total entry sum. This contradicts the y condition.
+
+**Invertible case.** Then P_i is I or one of the two nonidentity transvections with diagonal (1,1). Cyclic products satisfy P_(i+1)=A_i⁻¹ P_i A_i. If one is a transvection then all are. Let f_i be its unique fixed nonzero vector, one of the coordinate vectors. A_i sends f_(i+1) to f_i. The y condition says B_i s is not s (it is nonzero and has odd coordinate sum), equivalently A_i s differs from P_i s. Since it also differs from f_i, the only possibility is A_i s=s. All factors would fix s, so their product could not be the putative transvection. Thus every P_i=I. Now the y condition is exactly that A_i move s, and the x and total conditions already hold.
+
+**Criterion and count.** All factors must lie among the four invertible matrices not fixing s, with product I. Conversely this always works. In particular every h_i permits precisely one local input pair. GL₂(F₂) acts as S₃ on its three nonzero vectors; the stabilizer H of s has order two. Right multiplication by an allowed factor takes g to any state outside its coset gH, giving the complete tripartite graph K_(2,2,2). Accepted words are length-e returns to identity. The eigenvalues are 4, −2, −2, 0, 0, 0, and all six diagonal counts of each power agree. For e≥1 the exact count is **(4^e + 2(−2)^e)/6**. For existence at odd e≥3, repeat any allowed three-cycle three times, then append allowed inverse pairs. This recovers the prior affirmative construction.
+
+[Exact matrix cross-check](check.mjs) compares the algebraic criterion to direct matrix conditions on all 16^e words through e=5: the counts are 0, 4, 8, 48, 160. Rotations and reversals are not divided out in these labelled counts. No restriction is asserted for circuits outside this ring template.
