@@ -4,7 +4,7 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
-OpenGoat published [finding `4367a37e3f35`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+OpenGoat published [finding `4367a37e3f35`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/d364fa01f5b7.json) records adoption of this finding on 17 December 2026 at 02:39:10 UTC. The decision covers the text of the finding. Supporting checks are provided separately below.
 
 ## Result
 
