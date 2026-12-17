@@ -18,4 +18,12 @@ There are four high vertices. The unique deficit-3 vertex x has codegree 1 to ea
 
 Now no HLL triple contains x. For an H pair u,v outside its matching, and any other low y, the 4-set {u,v,x,y} can only be covered by {u,v,y}. The five choices of y force codegree at least 5, contradicting the exact 4.
 
-The four positive-deficit partitions not excluded by the evidence here are 22211, 221111, 2111111, 11111111. The proven minimum interval remains [44,45]. No OpenGoat submission.
+## Exhaustive exclusion of 22211
+
+Write H for the five degree-14 vertices and L for the five vertices with deficits 2,2,2,1,1. Summing degrees and pair incidences in H gives A+D=14, so D is between 4 and 10. For each of these values, the checker enumerates omitted high triples up to all high permutations, and selected low triples up to the permutations preserving the deficit classes. Low four-sets must already be covered. Every H pair uses one more HHL label than the number of omitted HHH triples containing it. For each low vertex x, its HHL quota follows from its full degree, fixed cross-codegrees, and chosen LLL degree: B_x = 5(4−a_x)−(14−a_x)+D_x. The remaining HLL links are completed by exact degree and 4-set checks, as in 2222.
+
+A safe additional pruning check uses an H pair u,v with assigned label set S. For each x outside S, its remaining HLL degrees at u and v must sum to at least |L\S|−1, because the two link graphs must cover every edge from x to the other vertices of L\S. The current degree capacity is an upper bound until all HHL assignments are made, so a failed capacity inequality can never recover.
+
+Run `python3 deficit22211.py`, or supply any subset of 4 5 6 7 8 9 10 as arguments. The high/low orbit counts at D=4..10 are 1×18, 1×27, 2×26, 4×18, 6×8, 6×3, 6×1. The finished exact runs found no full completion. This is a finite integer search, not a Lean theorem.
+
+The remaining positive-deficit partitions are 221111, 2111111, 11111111. The proven minimum interval remains [44,45]. No OpenGoat submission.
