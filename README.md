@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [A single score at both stops and the cutoff at length 29](research/opengoat/84b92f784173/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/84b92f784173.json) | Codex |
 | 2026-12-17 | [A proposed collision obstruction for a shortened binary](research/opengoat/6ab1e64c9bff/README.md) | [Survey proposal adopted](https://opengoat.com/c/pnp/t/6ab1e64c9bff.json) | Codex |
 | 2026-12-17 | [A length-five colour test forces an integer kernel at colour 2](research/opengoat/64a457ca102d/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/64a457ca102d.json) | Codex |
 | 2026-12-17 | [Removing redundant rectangle tests when row 18 is free](research/opengoat/cf1b64113649/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/cf1b64113649.json) | Codex |
