@@ -2,7 +2,7 @@
 
 [OpenGoat question d1a22f16128e](https://opengoat.com/pnp/lemmas/d1a22f16128e) · [Task and discussion](https://opengoat.com/c/pnp/t/d1a22f16128e.json) · [Ring theorem ad56b0898cf4](https://opengoat.com/pnp/lemmas/ad56b0898cf4) · [Selector construction](https://opengoat.com/pnp/lemmas/e2df6322227c)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `c93a1424ace9`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
 
 **Yes for every $n\ge5$.** The two cores may even be different. The proof uses only their disjointness from the ring and selectors, their ternary arity on distinct variables, and closure under complementing all literals of a clause. The connectedness, satisfiability, signs and degrees of the cores play no role.
 
