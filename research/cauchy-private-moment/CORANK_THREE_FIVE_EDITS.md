@@ -1,6 +1,6 @@
 # Five edits are necessary and attainable for corank three
 
-**Scope:** over rational poles, for every n>=5 the minimum over legal n by n Cauchy matrices of the number of entries to change to reach rank <=n−3 is **five**. The lower bound is pointwise in the poles, and the upper bound is existential. This is not a generic-pole result or a Lean certificate, and no research-priority claim is made. It is an independent supplement, not an OpenGoat submission or a recharacterization of the earlier private-prime study.
+**Scope:** over rational poles, for every n>=5 the minimum over legal n by n Cauchy matrices of the number of entries to change to reach rank <=n−3 is **five**. The lower bound is pointwise in the poles, and the upper bound is existential. This is not a generic-pole result or a fully formalized Lean theorem, and no research-priority claim is made. It is an independent supplement, not an OpenGoat submission or a recharacterization of the earlier private-prime study.
 
 ## Lower bound and support restriction
 
@@ -21,3 +21,7 @@ Exact rational arithmetic gives rank(N)=2; the [reproducer](corank_three_audit.j
 To put A into standard Cauchy form, solve V a=e_i by interpolating R(z)=sum_j a_j/(z−y_j)=P(z)/Q(z), Q(z)=product_j(z−y_j), deg P<n. The prescribed values are P(x_h)=Q(x_h) if h=i and 0 otherwise. Therefore P(z)=Q(x_i) product_{h!=i}(z−x_h)/product_{h!=i}(x_i−x_h). Its residues show a_j is a nonzero row factor times a nonzero column factor times 1/(y_j−x_i). Row and column scaling preserves both ranks and the count and positions of changed entries. This yields an ordinary Cauchy matrix witness with no repeated or colliding poles.
 
 Context: [Shokrollahi–Spielman–Stemann](https://cs-www.cs.yale.edu/homes/spielman/Research/rigid.html) concerns rigidity lower bounds; [Gesmundo–Hauenstein–Ikenmeyer–Landsberg, Proposition 4.2.3](https://academicweb.nd.edu/~jhauenst/preprints/ghilRigidity.pdf#page=18) asserts generic maximal rigidity in specified other ranks. Neither is used to infer a pointwise upper bound here. The argument does not determine the maximum over poles, generic corank-three rigidity, or exact behavior at n=4.
+
+## Lean witness arithmetic
+
+[CorankThreeArithmetic.lean](CorankThreeArithmetic.lean) checks all 100 order-three determinant values, a nonzero order-two determinant, the rational-to-integer row-scaling identities, and all five nonzero diagonal changes. It compiles in Lean 4.36.0 using ordinary `decide` on integer arithmetic; `#print axioms` reports only `propext` for all four statements, no `sorryAx` or native evaluation axiom. The rank interpretation, inverse scaling argument and all-dimensions lower/upper proof above are written math, not proved in this Lean file or accepted by an external judge.
