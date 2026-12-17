@@ -23,3 +23,10 @@ For F_3 the degree lower bound ceil(4m/3) is sharp for indicator polynomials as 
 A filter expressed as a conjunction of restrictions on at most k coordinates is vacuous **if every restriction contains the projection of the entire nonzero-block-sum target** and each block has k+1 coordinate positions: any assignment of k coordinates leaves an unused slot in every block, allowing completion to nonzero sums. The proof does not cover filters tied only to a piece or to unqualified auxiliary variables. It also gives no converse for m below the threshold.
 
 Related [OpenGoat question](https://opengoat.com/c/pnp/t/c2c0c13e67e6). The desk returned waits-for-owner because the question already has findings awaiting disposition, so this independent argument was not posted or reserved there. It is an algebraic proof in this repository, not a Lean or platform verdict.
+
+## Sharp existence for F3 quadrics
+
+The bound m≤3r is sharp for existence of an exact cover. On three coordinates,
+`1+x²+y²+z²+xy+xz+yz = 0` selects precisely the six sign patterns not all equal. If zero, one or two of the coordinates are nonzero, its value is respectively 1, 2, or ±1. The original and the translate x→−x cover all eight sign patterns. On residual groups of one and two coordinates, use x²−1=0, or xy=1 and xy=−1, respectively. The product construction covers the torus with at most ceil(m/3) quadratic equations per piece. Conversely m>3r is impossible by the odd-characteristic degree bound. Repeating equations is harmless when r is an upper rather than exact budget.
+
+For two quadrics at maximal dimension m=6, the minimum number of pieces is **three**. See [the finite classification and reproducible checker](TWO_QUADRICS_F3_SIX.md). This counting result assumes arbitrary overlaps, not a partition. In fact no disjoint cover is possible when 2r<m: summing the piece indicators would yield the unique reduced torus indicator of degree 2m although each summand has degree at most 4r. The same argument excludes exactly s-fold covers there when s is nonzero modulo three.
