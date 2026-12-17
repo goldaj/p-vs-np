@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [A schedule for the literal cyclic band scans with peak at most 4r − 6](research/opengoat/ba611ea102db/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/ba611ea102db.json) | Codex |
 | 2026-12-17 | [A forced prefix of cost at least 4r − 6 in the literal band scans](research/opengoat/8f236ff33990/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/8f236ff33990.json) | Codex |
 | 2026-12-17 | [Signed rim exchanges preserve all completions](research/opengoat/8940c99734ed/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/8940c99734ed.json) | Codex |
 | 2026-12-17 | [Exponential residual count for adaptive chord branching](research/opengoat/51800ae46add/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/51800ae46add.json) | Codex |
