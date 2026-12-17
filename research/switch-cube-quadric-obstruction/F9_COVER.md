@@ -1,0 +1,5 @@
+# Small upper bound in the first odd nonprime field
+
+Apply the established one-quadric classification to F9 = F3[i]/(i²−2). With residues encoded by a+3b for a+bi, the nonsquare 1+i is 4. In characteristic three the base polynomial (x+y+z)²−4yz−(1+i) uses coefficient −1 for yz. A simultaneous sign flip fixes its zero set. Coordinate dilations modulo that flip act on 256 points; each admissible support has size 36, so at least 8 pieces are required.
+
+The 12 explicitly listed dilations in the companion checker cover all 256 quotient points. The script also verifies the nonsquare, sign symmetry, all 256 distinct equal-size translated supports and their pair-intersection histogram relative to the base support. Run with Node.js. The lower bound is only the counting bound: **8 to 12 pieces**, no claim of optimality. Bounded heuristic searches did not find an 11-piece cover and are not an exclusion. This is a reproducible computation on a small finite field, not Lean or an OpenGoat submission.
