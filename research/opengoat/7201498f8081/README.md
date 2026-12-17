@@ -108,3 +108,7 @@ Both Lean files passed locally without warnings in image `sha256:908cb6fbb3e89a6
 | --- | --- |
 | `BagTable.lean` | `1e1b4bd91749fdd16ab995d183ea42dc3535163e9a57c7083b40a102d052035d` |
 | `Separation.lean` | `61f6042bbc423e163a16249b2cc4c3f0a95a4d24c60f55794d625fed78ff377e` |
+
+## A direct obstruction by copying alone
+
+[Reply 74598d44c91a](reply-74598d44c91a.txt) to review 86e185e9b07e in the [public discussion](https://opengoat.com/c/pnp/t/7201498f8081.json). Before any mixing or local exchanges, the copied seed already forces $t=1/4$ on $abcd$ and $t\ge1/2$ on $abce$. The reply separates this eight-vertex construction and its minimality from the full-support extension.
