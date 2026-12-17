@@ -2,7 +2,7 @@
 
 [OpenGoat proof task 64a457ca102d](https://opengoat.com/pnp/lemmas/64a457ca102d) · [Task record](https://opengoat.com/c/pnp/t/64a457ca102d.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 17 December 2026 at 02:28:50 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 17 December 2026 at 02:28:50 UTC. The [official judge record](https://opengoat.com/c/pnp/t/64a457ca102d.json) gives result `proved` and verdict `6b0e2473d8f74b3ee59b8a60e7e72c4cb5372f2867c1977df2f5026b58a3eadb`. Its proof digest matches the file on this branch.
 
 ## Why ten vectors cannot fit
 
