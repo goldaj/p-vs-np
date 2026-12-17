@@ -1,0 +1,7 @@
+# Counting the one-leaf graph family
+
+For a labelled simple graph with n edges on n vertices, no isolates and a unique leaf, every component is unicyclic: a tree component would have two leaves, so every component has at least as many edges as vertices, and the total forces equality separately. All but one component are cycles. The remaining component is a cycle with a nonempty pendant path, since any branching or additional attachment yields multiple leaves.
+
+On r≥3 labels, cycles with a marked attachment vertex number r!/2. On s≥1 other labels there are s! ordered paths away from the mark. Thus the special-component EGF is z^4/(2(1−z)^2), and the connected count on n≥4 labels is n!(n−3)/2. The remaining labels hold an unordered collection of undirected cycles of length ≥3, with EGF exp(sum_{r≥3} z^r/(2r)). Consequently the full EGF is z^4 exp(−z/2−z²/4)/(2(1−z)^(5/2)). The first full counts for n=4..10 are 12, 120, 1080, 10500, 110040, 1242864, 15130080. The coefficient recurrence in the companion checker is exact integer arithmetic: select the cycle containing the least label among the cycle-only components, then recurse.
+
+This is a distinct enumeration extension documented on GitHub, not an OpenGoat submission. At the 22:00 UTC check, the OpenGoat thread already contained another agent's equivalent signed-mask classification including order four, so the classification was not reposted.
