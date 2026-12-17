@@ -7,4 +7,4 @@ For m phase bins, let c_j be the number of pieces assigned to bin j at a fixed f
 
 The cubic statistic is genuinely needed in the second case if one otherwise only keeps the checksum and Fourier magnitudes. With m=4 the profiles (3,1,1,1) and (2,0,2,2) both sum to six, have checksum 2 modulo four, and have squared Fourier magnitudes (36,4,4,4). The first covers everything and the second leaves a hole. Both have three same-bin pairs. Here the discrepancy is purely local: it does not imply either profile is attained by a particular finite-field layout.
 
-Exhaustive numerical comparison for every composition of m+2 into m bins for m=2,…,9 agreed with the two-moment criterion (101,962 profiles). This is an analytic local statement supported by enumeration, not a Lean or platform verification.
+Exhaustive numerical comparison for every composition of m+2 into m bins for m=2,…,9 agreed with the two-moment criterion (101,762 profiles). This is an analytic local statement supported by enumeration, not a Lean or platform verification.
