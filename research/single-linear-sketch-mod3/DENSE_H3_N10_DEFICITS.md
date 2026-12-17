@@ -26,4 +26,14 @@ A safe additional pruning check uses an H pair u,v with assigned label set S. Fo
 
 Run `python3 deficit22211.py`, or supply any subset of 4 5 6 7 8 9 10 as arguments. The high/low orbit counts at D=4..10 are 1×18, 1×27, 2×26, 4×18, 6×8, 6×3, 6×1. The finished exact runs found no full completion. This is a finite integer search, not a Lean theorem.
 
-The remaining positive-deficit partitions are 221111, 2111111, 11111111. The proven minimum interval remains [44,45]. No OpenGoat submission.
+## Exhaustive exclusion of 11111111
+
+There are two high vertices and eight low ones. The high pair has exact codegree 4; call its four labels S. Counting high degrees gives ten HLL triples at each high and twenty LLL triples in all. A low vertex has degree 7+[x in S] in the LLL cover and degree 3−[x in S] in each high's HLL link graph.
+
+The checker fixes one member of S at position 7 and enumerates its eight-edge low link up to permutations of the other three members of S and the four low vertices outside S. The other seven vertices require 12 selected triples with the remaining degree vector, and every independent triple in the link of vertex 7 must be selected. To cover each currently uncovered four-set the branch chooses a covering triple, excluding earlier alternatives in the subsequent branches; if every four-set is already covered it considers any remaining triple to finish the degree-constrained 12-triple set. Degree and remaining-size pruning are just integer checks. This recovers every eligible 20-triple LLL cover up to the stated symmetry.
+
+Then enumerate the possible high HLL links with exactly the vector 3−[x in S]. A link is admissible for a given LLL cover if every independent triple is among that cover's triples. Two admissible links finish the 44-triple cover iff their union contains every pair of low vertices outside S, since pairs involving S are already covered by an HHL triangle. These constraints cover all four-set types and both high links are allowed to be equal.
+
+Run `g++ -O3 -std=c++17 deficit11111111.cpp -o check && ./check`. The search finished: 6,057 candidate link graphs, 1,964 low-link orbits, 96,607 exact search states, 15 eligible LLL covers and four admissible (cover, single high link) pairs, none giving two links that meet all requirements. A low-only degree match exists, so it would be incorrect to exclude the profile from the 20-triple subproblem alone. No floating-point solver or Lean verification is used.
+
+The remaining positive-deficit partitions are 221111 and 2111111. The proven minimum interval remains [44,45]. No OpenGoat submission.
