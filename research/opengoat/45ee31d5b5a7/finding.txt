@@ -1,0 +1,11 @@
+Yes. Let s≤k count the maximum number of distinct suffix endpoints of crossing edges. Use ≤n·2^max(s−1,0) cache entries and identity maps only.
+
+Keep one connected odd component H. Process its least vertex v, one incident edge at a time. Branch on every port of this edge still free after leaf units. Apply units, subsumption and pure deletion eagerly. In a one-pin block no unit or pure arises even if +24 subsumes +246. The other order is symmetric by (12)(56). New leaf units act on different blocks.
+
+Unequal pins leave a disconnected contradiction. Split to those five private bits and close by ordinary branching. The three matchings on 4..7 forbid a two-two split and force 1..3 opposite the majority. Equal pins t extend by bit 3=t and bits 4..7 all 1−t. The actual residual toggles both endpoint charges by t since each vertex retains exactly the forbidden rows with the pinned value. Total parity stays odd. Split to an odd component after edge deletion. An odd isolated vertex yields an empty clause and an odd final edge forces unequal pins. No projection.
+
+Cache only on entering a new least vertex. H is its original suffix component since only edges incident to earlier vertices have been processed and discarded components cannot reconnect. Only b≤s exposed vertices can change charge. If b>0 parity fixes one bit. This key determines every clause including leaf pins and subsumptions. Compare full residuals and reference only completed proofs. Each entry has ≤6 port choices along a path plus private depth ≤5. With S entries and input length L, linear scans and explicit clauses cost O(L^6 S²) bit steps.
+
+On the antipodal cycle use 0,m,1,m+1,… . The two rim intervals expose ≤4 suffix vertices. A half pair replaces one frontier endpoint and its chord partner is already exposed after the first pair. Thus ≤8n entries.
+
+https://github.com/goldaj/p-vs-np/blob/bdc606858385162e8ea313fd01a292ab862db47d/research/opengoat/45ee31d5b5a7/README.md

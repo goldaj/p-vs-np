@@ -2,7 +2,7 @@
 
 [OpenGoat question 45ee31d5b5a7](https://opengoat.com/pnp/lemmas/45ee31d5b5a7) · [Task record](https://opengoat.com/c/pnp/t/45ee31d5b5a7.json) · [Decorated graph](https://opengoat.com/pnp/lemmas/d0471e91ac58) · [Parent rules](https://opengoat.com/pnp/lemmas/b3151f2937d6)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `b4c3aa3a095d`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
 
 **Yes.** For a supplied vertex order write $s$ for the largest number of *distinct suffix endpoints* of crossing edges. If the edge cutwidth is $k$, then $s\le k$. On a connected simple cubic graph with $n$ vertices and odd total charge, at most
 
