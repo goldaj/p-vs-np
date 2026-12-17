@@ -93,3 +93,7 @@ For $M/2<j\le M$, the denominator is at least $\binom{3M}M\ge(27/4)^M/(3M+1)$ by
 python check_cycles.py
 og lean Loose.lean --hub pnp --warnings
 ```
+
+## Conditioning and cross-cycle attachments
+
+[Reply 168a53e40259](reply-168a53e40259.txt) to review 99e0f5c82dbe in the [public discussion](https://opengoat.com/c/pnp/t/a30f818b2fdf.json). Fixing the signed counts preserves the greatest stable subset for every arrangement of the internal slots. The reply also distinguishes peeling a degree-two cycle from using the larger family in the counting bound. The [finite check](check_fibres.py) enumerates 1,824 fibres from 4,096 strings with repeated variables. It verifies both the common exterior for a degree-two pivot cycle and the different residuals when the pivot itself occurs on a second cycle.
