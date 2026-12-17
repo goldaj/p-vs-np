@@ -1,0 +1,21 @@
+# Short binary seeds for exact local-tuple collisions
+
+This quantitative refinement preserves the same tests as [the local tuple supplement](LOCAL_TUPLE_RECORDS.md): at most d translates within radius k, and up to ℓ conditioned physical coordinates. It uses h=k ceil(log₂(r+1)) tag bits for r data coordinates and only s=1+floor(d/2)h effective seed bits. Replacing per-bit repetition by a dual-distance argument adds only O(ℓ log(s+ℓ+2)) physical bits for fixed parameters. These are standard binary BCH-style independence ingredients (see [Rabani–Shpilka](https://www.cs.tau.ac.il/~shpilka/publications/RabaniShpilka09.pdf)), applied here to the exact local-record collision. No Lean certificate or additional OpenGoat submission is claimed.
+
+## Better tags and pads
+
+Choose r distinct nonzero α_i in GF(2^m) with m=ceil(log₂(r+1)). Use coordinate columns (α_i,α_i³,…,α_i^(2k−1)), expanded into h binary bits. If a nonempty sum of j≤2k columns vanished, the odd exponent equations would also give every positive exponent through j by repeatedly squaring in characteristic two. The j equations at exponents 1 to j form an invertible Vandermonde matrix multiplied on the right by a nonsingular α diagonal, impossible for the all-ones vector. Thus two distinct data translates in the same radius-k ball obtain distinct tags.
+
+Identify each h-bit tag z with a field element of GF(2^h). For t=floor(d/2) assign the binary column v(z) obtained from (1,z,z³,…,z^(2t−1)), where the leading 1 is one binary bit. Any ≤d distinct such columns are binary-independent. An odd-sized relation is excluded by the leading bit; for an even-sized relation of size j≤2t, the exponent-zero equation follows from that bit and the positive exponents through j−1 follow by squaring. The ordinary j-by-j Vandermonde matrix is invertible even if one tag is zero. Therefore a uniform seed A of s bits gives independent fair bits v(z)·A on any ≤d distinct tags.
+
+## Additive overhead for conditioning
+
+Choose N with N−floor(ℓ/2)ceil(log₂(N+1))−(ℓ mod 2)≥s. On N coordinates form the odd-power parity-check matrix above with k=floor(ℓ/2), and add an all-ones parity row if ℓ is odd. Its kernel has dimension at least s. No nonzero kernel word has weight at most ℓ: the even portion of the target distance follows from the power argument, and for odd ℓ the parity row excludes weight ℓ. For ℓ=0 use the whole space with N=s, and for ℓ=1 one parity check suffices.
+
+Put s independent words of this code into the rows of E. With physical seed y, the effective seed is Ey. After any at most ℓ coordinates of y are fixed, if the free columns of E were not spanning, a nonzero combination of its rows would be supported entirely in the fixed set. The minimum weight property excludes that. Hence Ey is still uniform. A fixed endpoint translation changes it by a deterministic offset.
+
+The construction uses F_g(x,y)=g(x) XOR v(Hx)·Ey. Now fix the common input's data x, any allowed conditions, and any allowed list of input offsets. Distinct shifted data addresses give distinct tags, hence independent fair pads; repeated addresses share a fair pad with deterministic offsets. Adding g at each address does not change their joint output law. The zero seed recovers g, so the exact common record has 2^(2^r) members and a polynomial-size g=0 representative. Direct counting gives Ω(2^r/r) gates for almost all members, namely 2^n divided by n^(kt+1) and a polylogarithmic factor for fixed d,k,ℓ.
+
+The leading h is tight for distinguishing every radius-k error (count the errors). The leading th is tight within the stronger requirement of d-wise independence across all 2^h tags: sign characters on subsets of at most t pad bits are pairwise orthogonal in the seed sample space, so its support must be at least Σ_(i≤t) C(2^h,i). Neither observation proves a lower bound for all possible record-collision constructions.
+
+Small check: r=4,d=3,k=1,ℓ=2, h=3, effective seed dimension four. The seven physical seed bits can use E with bitmask rows 7,25,42,75. Each of the 29 subsets of at most two physical coordinates leaves full row rank on the complement. This uses seven physical bits versus 27 under the earlier coefficient-plus-shares construction with the same tag width.
