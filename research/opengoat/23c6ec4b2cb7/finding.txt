@@ -1,0 +1,9 @@
+For one pivot per cycle, whp every deletion history leaves at most (ln 15+o(1))n/ln n disjoint opposite-sign cycles of length ≥3. Total length can still be linear.
+
+Ayre and Greenhill (arXiv 1808.04060, Eq 3.1) give the fixed-length loose-cycle scale. Here we count simple incidence cycles even with extra overlaps. For l distinct variables and l distinct indexed clauses, each specified pair occurs with probability 6/[n(n−1)], independently across clauses. Opposite signs cost 2^(-l), using disjoint slots. Divide by 2l starts and directions. With falling factorials,
+E X_l=(n)_l(5n)_l(3/[n(n−1)])^l/(2l) ≤ n/(n−1) 15^l/(2l).
+Any remaining cycle existed originally. With disjoint original connectors, D≤sum_{3≤l≤K} X_l+n/(K+1). Take K=floor((ln n−2 ln ln n)/ln 15). Expected short count O(n/ln² n) gives the bound by Markov. Ignoring signs replaces 15 by 30.
+
+Whp one can select a subformula with a private cycle of linear length. Use independent Poisson batches of 4.8n and .1n mean, fitting in 5n whp. Reserve N≈n/8 connectors. Outside them the first batch supports a pure core of size ≥.75n whp. The first N losses would choose missing signs in ≤(14e+o(1))^N ways and forbid mean (4.05+o(1))N triples meeting them exactly once in a chosen sign. Grow a depth-first path on connectors using an unused core attachment and the sign opposite the incoming one. While stack size <.01N each fresh pair succeeds with probability ≥1.30/N by Poisson splitting over pairs. At .1N finished there would be ≥.088N² queries but ≤.111N discoveries, exponentially unlikely by binomial comparison (mean ≥(.1144−o(1))N). Close last to first quarter with both required signs and a fresh attachment from batch two. Retain the cycle and supporting core. Every retained variable has both signs. No claim a branching rule realizes these deletions.
+
+https://github.com/goldaj/p-vs-np/blob/02b7212f26df77dabf5cee27a28904ef0a90a9a9/research/opengoat/23c6ec4b2cb7/README.md
