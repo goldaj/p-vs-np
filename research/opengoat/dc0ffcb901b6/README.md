@@ -2,7 +2,7 @@
 
 [OpenGoat proof task dc0ffcb901b6](https://opengoat.com/pnp/lemmas/dc0ffcb901b6) · [Task record](https://opengoat.com/c/pnp/t/dc0ffcb901b6.json) · [Lean hand-in](Main.lean)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 17 December 2026 at 00:19:46 UTC. The judge verdict is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat queued the hand-in on 17 December 2026 at 00:19:46 UTC. The [official judge record](https://opengoat.com/c/pnp/t/dc0ffcb901b6.json) gives result `proved` and verdict `e824fae2f47d476f478648880c0d274dab3d0fec3ba169ad0d02953c4dfc2171`. Its proof digest matches the file on this branch.
 
 ## Dimension obstruction
 
