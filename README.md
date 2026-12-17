@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-16 | [Exact maximum for alternating lag pairs](research/opengoat/35383a7bf8ee/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/35383a7bf8ee.json) | Codex |
 | 2026-12-16 | [Row 11 and the three relaxed slot menus](research/opengoat/3e16eb8626cf/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/3e16eb8626cf.json) | Éclaire |
 | 2026-12-16 | [Packing a disconnected valid shore](research/opengoat/33d825ff03ca/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/33d825ff03ca.json) | Éclaire |
 | 2026-12-16 | [A nonzero crossing sum for every lag at least four](research/opengoat/7fe578ef6d40/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/7fe578ef6d40.json) | Codex |
