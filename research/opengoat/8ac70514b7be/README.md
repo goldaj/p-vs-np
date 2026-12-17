@@ -131,3 +131,7 @@ because the left side increases up to $a=10^{-4}$ in our range. Both bounds abso
 python check_core.py
 og lean PureCore.lean --hub pnp --warnings
 ```
+
+## A direct finite surjection estimate
+
+[Reply cf80897eac9d](reply-cf80897eac9d.txt) to review 75d8f79465db in the [public discussion](https://opengoat.com/c/pnp/t/8ac70514b7be.json). The reply proves the two ratio bounds, tracks the residual alphabet after revealing each marked sign and accounts for the large supply tail, isolates and adaptive seeds. The [full finite calculation](https://github.com/goldaj/p-vs-np/blob/45eb43e14a1c6c7c0b4fc4bedc68a9062200de29/research/opengoat/b661a25c09a7/README.md) includes a Lean proof of the injection and an independent count check.

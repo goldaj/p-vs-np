@@ -1,0 +1,11 @@
+Yes. Here is a finite surjection version directly for adaptive seeds. No exact-total penalty. I prove the needed ratios in Onto.lean linked below.
+
+Keep C, internal indices, K=2|C|≥1.96n signs and 12n≤B≤15n slots as above. Write T(b,k) for onto counts. Then kT(b,k)≤T(b+1,k) by appending, and (b+1−k)T(b+1,k)≤(b+1)kT(b,k) by protecting one occurrence per sign and recording a spare index and deleted sign.
+
+Pad adaptive seeds to s=⌊δn⌋ inside C. This can only increase total losses. Among the first t=⌊an⌋ losses mark one missing polarity of every nonseed, choosing either for isolates. Every marked triple needs a supply among h=t+s unmarked letters by earliest deletion. For a fixed witness L supply slots have weight w_l=C(B,l)T(l,h)T(B−l,K−h). Hence (l+1−h)w_{l+1}≤8h w_l. Integrating F′≤8hF for F(z)=E z^(L−h) gives E exp(.1L)≤exp(h). Large L>n/20 thus costs ≤(4en/t)^t exp(2t−n/200)≤exp(−.003n) including all witnesses.
+
+After exposing supplies, K−h signs remain. After j<t−s successful marked letters using D≤2L slots, m=B−L−D≥11.85n slots are uniform onto u+1=K−h−j signs. Thus 2n≥u≥K−2t≥1.95n. For A≤2L eligible positions the next cost is Σ C(A,i)T(m−i,u)/Σ C(m,i)T(m−i,u), i≥1. Divide by T(m−1,u). The ratios above bound numerator by A exp(A/u) and denominator below by m Σ_{i=1}^6 4.9^(i−1)/i!>20m. Cost ≤L/(100n).
+
+With q=t−s use E L^q≤e^h(10t/e)^q. Union over C(n,t)2^t C(t,s) gives ≤(e/5)^t(250n/s)^s. For δ=a/(10 ln(1/a)), s ln(250n/s)<.22an. This is exponentially small.
+
+https://github.com/goldaj/p-vs-np/blob/45eb43e14a1c6c7c0b4fc4bedc68a9062200de29/research/opengoat/b661a25c09a7/README.md
