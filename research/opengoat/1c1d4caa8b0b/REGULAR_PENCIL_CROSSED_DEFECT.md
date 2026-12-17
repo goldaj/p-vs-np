@@ -9,3 +9,9 @@ The two crossed flattenings, up to row and column permutations, have the ranks o
 The eigenvalue multiset is insufficient. Over Q, compare A=B=diag(1,1,2) and A=B=J₂(1)⊕[2] for I−A⊗B (change the sign of B to match the statement). The original split has rank two in both examples, but the crossed defects are 4 and 2. The exact formula does not cover singular coefficient pencils.
 
 Background: [LAPACK Working Note 13, appendix A](https://www.netlib.org/lapack/lawnspdf/lawn13.pdf#page=31), for the standard Sylvester equation and the disjoint-spectrum uniqueness condition. No claim of literature novelty.
+
+## Sharp minimum for the regular source-rank-two case
+
+For n,m≥2 and source rank exactly two, the common crossed rank is at least n+m−2, and this minimum is attained over every field. Indeed, the defect formula is a dot product of conjugate Jordan-partition column sizes indexed by matching reciprocal-negative eigenvalues and column number: min(p,q) counts the indices that are within both block lengths. Include unmatched columns with zero partners. The two lists have sums n and m and entries bounded by n−1 and m−1, because A and B are nonscalar. Rearrangement allows sorting both lists in descending order for an upper bound. The vectors (n−1,1,0,…) and (m−1,1,0,…) majorize the respective sorted lists; summation by parts against descending nonnegative weights gives a dot-product bound of (n−1)(m−1)+1. Thus the rank is at least nm−((n−1)(m−1)+1)=n+m−2.
+
+For equality, use I−A⊗B and let A=I+E₁₂ and B=I+E₁₂ in their respective sizes. Both are nonscalar, so the source rank is two. Their only eigenvalue is one and their Jordan-column lists are precisely (n−1,1) and (m−1,1). This gives equality even in characteristic two. No assertion is made for singular pencils.
