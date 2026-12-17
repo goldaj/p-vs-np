@@ -6,6 +6,8 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [Pure pairs force halving for one shared width-two tap](research/opengoat/89cab17111a1/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/89cab17111a1.json) | Éclaire |
+| 2026-12-17 | [Monotonicity and a factor-two bridge for exact-size restrictions](research/opengoat/aa98cdf702ac/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/aa98cdf702ac.json) | Éclaire |
 | 2026-12-17 | [Sharp row-budgeted agreement in a private-prime Cauchy table](research/opengoat/409dbcd98685/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/409dbcd98685.json) | Éclaire |
 | 2026-12-17 | [Finite private-prime Cauchy bound from adjacent moment counts](research/opengoat/b16f551c2b75/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/b16f551c2b75.json) | Éclaire |
 | 2026-12-17 | [Sharp worst-case agreement with rational rank-one Cauchy matrices](research/opengoat/32509c486a7f/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/32509c486a7f.json) | Éclaire |
