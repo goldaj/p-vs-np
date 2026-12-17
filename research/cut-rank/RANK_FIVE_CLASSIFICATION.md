@@ -1,0 +1,9 @@
+# Rank five: exact maximum and equality
+
+A subcubic C4-free binary matrix of rank five has **at most 24 ones**, with equality only for a Fano incidence component and a disjoint 3-star, up to transpose, permutations and zero rows/columns. This is a written proof using a previously established dimension inequality; it is not a Lean theorem or a platform submission.
+
+Write A and B for the numbers of nonzero rows and columns. The [strong dimension bound](CLEAN_EDGE_SLACK_AND_ODD_RANKS.md) gives 198A+10B≤339r+5E and also its transposed version. If E is 25 or 26, both shores are at least nine and the left-hand side is at least 1872; the right-hand side is at most 1825. The [sharp general bound](SHARP_SUBCUBIC_CROSSING_BOUND.md) already excludes larger E. The Fano-plus-star construction attains 24.
+
+Suppose E=24. If there is a leaf, orient it as a column. Delete its pivot row and that column. This drops the rank by one and removes at most three ones. The rank-four bound and its [equality classification](SHARP_SUBCUBIC_EQUALITY.md) force the residual nonzero matrix to be a Fano block with 21 ones. All its columns are saturated. Restoring the deleted row therefore adds a disjoint 3-star.
+
+If there is no leaf, both sides contain at least eight vertices. A side of size nine or more would give 198·9+10·8=1862>1815 when oriented as rows, violating the same dimension bound. Thus the matrix is 8 by 8 and cubic. Every row intersects six others, one per each of two neighboring rows at each of its three columns; all six are distinct by absence of a C4. The unique disjoint mate gives a fixed-point-free involution with matrix P. If M is the incidence matrix and J is the 8 by 8 all-ones matrix, then MMᵀ=J+P over GF(2). This squares to I since P²=I, JP=PJ=J, and J²=0. Hence M has rank eight, contradicting rank five.
