@@ -4,6 +4,8 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
+The [official decision](https://opengoat.com/c/pnp/t/da250791c296.json) accepted finding `ee441a8691a2` on 17 December 2026 at 02:07:48 UTC. Its identifier matches the contributor's filing receipt. The public task thread did not expose the original post when the decision was recorded. The result is an informal construction evaluated by adoption.
+
 **Yes.** For a supplied rooted binary tree of cut width $k$ on the $n$ vertices, there is a refutation with
 
 $$
@@ -106,3 +108,13 @@ Use a fresh output filename with `--write`. The ordered edge endpoints specify p
 The example yields 1,687 instructions and 28 shared references. All 28 compare different exterior pin vectors with leaves present. [test_tree.py](test_tree.py) also checks 122 runs on $K_4$, $K_{3,3}$, a cubic graph with a bridge and antipodally chorded cycles. It varies tree shape, edge order and orientation, and odd charge sets. Four deliberately invalid proofs are rejected.
 
 [TreeBoundary.lean](TreeBoundary.lean) checks the within-child neighbour invariant, parity-row restriction, named clause equality, the exact leaf unit, preservation by a fixed reduction function, the odd key count and cut arithmetic. It passed the local Lean check without warnings. The local block analysis and the correspondence of eager reductions with the specified normal form are given in Section 3.
+
+## A separate bound for batched comparisons
+
+The decision mentions an audit with a polynomial times $4^k$ bound. The original generator analysis above charges a full linear scan per lookup and gives the looser $O(L^8 2^{3k})$ bit clock. Here is a separate way to see why comparisons do not require a quadratic number of pairwise tests. This is supplementary analysis of the schedule.
+
+Give each active entry the depth of its tree node. Start with a single request at the root and move requests at idle nodes directly to the next active node or terminal. Process depths in increasing order. Before processing depth $d$, every ancestor has already emitted all its outgoing requests, each carrying a complete sorted list of the actual residual clauses and the suggested key. Sort the requests for $d$ by key and clause list. Within each equal group compare the complete strings and expand one copy. Keep a record giving the expansion identifier to each requesting location. With deterministic simplification the equal-key argument above guarantees that this grouping has the same number of expansions as the original entry cache. The expansion of a group needs no lookups inside its local tree. It only emits further requests at strictly greater depths or closes locally.
+
+For $S$ instructions, there are $O(S)$ requests and local instruction records. Depth, clause lists, positions, identifiers and intermediate computations each have polynomial size in $L$, since $\log S=O(L)$. A scan of all records at each of at most $O(L)$ depths suffices to separate the next batch from the deferred requests. A standard merge sort on a constant number of tapes uses $O(\log(S+1))$ passes per batch. Sort the expansion identifiers back by request location to fill the references. Emit deeper entries first, using local postorder within an entry, and renumber references by the same sort and join procedure. This gives backward references. The checker can propagate clause lists in reverse topological order, grouping equal incoming addresses by the same depth schedule and comparing all actual lists before checking each expansion. No comparison depends on accepting a charge record as a proof.
+
+Consequently this variant uses $\operatorname{poly}(L)\,S$ bit steps, hence at most $\operatorname{poly}(L)\,4^k$. This observation does not change the stated clock for the original linear-scan implementation.
