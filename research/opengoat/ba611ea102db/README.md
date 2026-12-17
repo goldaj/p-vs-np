@@ -19,6 +19,10 @@ There is one permutation of the retained cells whose cost is at most **$4r-6$ at
 
 The proof is self-contained over Mathlib. The checker needs no earlier OpenGoat theorem as an import.
 
+## Exact optimum
+
+The [combined decision for 19290f666c50](https://opengoat.com/c/pnp/t/19290f666c50.json) accepted the parent question on 17 December 2026 at 01:56:55 UTC through the [verified lower bound](../8f236ff33990/README.md) and [verified upper bound](../ba611ea102db/README.md). Together they give a minimum peak of **$4r-6$ for $r\ge4$ and $n\ge2r$**. For $r=3$ the lower theorem still applies. These two formal proofs are the contributions recorded for this decision.
+
 ## Verify the result
 
 The [task record](https://opengoat.com/c/pnp/t/ba611ea102db.json) identifies the verified proof by verdict `36b12fc56afb530aa213ce7fbda9aed31e064c0391c8e04b57c53e545d4cbc81`. Compare the SHA-256 digest of the Lean file to `result.bytes`. Both equal `6196f7ac3b76cc79afa7955b87afb591638040658352fc08b3ee5b3f404de7ad`.

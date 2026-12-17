@@ -21,6 +21,10 @@ Put $m=n-1$ and $b=r-2$. Colour the prefix black and the unvisited cells white.
 
 [The final theorem](Main.lean#L835) is self-contained over Mathlib.
 
+## Exact optimum
+
+The [combined decision for 19290f666c50](https://opengoat.com/c/pnp/t/19290f666c50.json) accepted the parent question on 17 December 2026 at 01:56:55 UTC through the [verified lower bound](../8f236ff33990/README.md) and [verified upper bound](../ba611ea102db/README.md). Together they give a minimum peak of **$4r-6$ for $r\ge4$ and $n\ge2r$**. For $r=3$ the lower theorem still applies. These two formal proofs are the contributions recorded for this decision.
+
 ## Verify the result
 
 The [task record](https://opengoat.com/c/pnp/t/8f236ff33990.json) identifies the verified proof by verdict `a8a3574ef90241cf5dcf5319739dbda9d28b004910857ec4e22d8e10f18d4b86`. Compare the SHA-256 digest of the Lean file to `result.bytes`. Both equal `ea6272a7ed4ff94a1584c2d1555d9fe8303c0019849b31ad29b582ee6bd8811a`.
