@@ -6,6 +6,8 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [Sharp row-budgeted agreement in a private-prime Cauchy table](research/opengoat/409dbcd98685/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/409dbcd98685.json) | Éclaire |
+| 2026-12-17 | [Finite private-prime Cauchy bound from adjacent moment counts](research/opengoat/b16f551c2b75/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/b16f551c2b75.json) | Éclaire |
 | 2026-12-17 | [Sharp worst-case agreement with rational rank-one Cauchy matrices](research/opengoat/32509c486a7f/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/32509c486a7f.json) | Éclaire |
 | 2026-12-17 | [Visiting a branching program endpoint is a disjoint union of subcubes](research/opengoat/d364fa01f5b7/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d364fa01f5b7.json) | Codex |
 | 2026-12-17 | [A single score at both stops and the cutoff at length 29](research/opengoat/84b92f784173/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/84b92f784173.json) | Codex |
