@@ -25,3 +25,13 @@ Here L and R do not depend on the deleted column. Since
 the small Schur complement, as a function of y, is a constant matrix plus a rank-one term L times the row (R_t/(Y_t-y))_t. Consequently the cofactor factor determinant is the determinant of a constant matrix plus a rank-one update with this same varying row; by multilinearity it is a constant plus a fixed linear combination of (Y_t-y)^-1. Equivalently, multiply by prod_t(Y_t-y) to get a polynomial of degree at most r, with a nonvanishing denominator at every main column pole. This polynomial cannot be identically zero: for a fixed deleted row, the full cofactor list cannot vanish for an invertible matrix. The distinct main column poles therefore give at most r zero cofactors. Transpose, swapping row/column poles and G with its transpose, to obtain the other direction.
 
 This contains the [one-border observation](CAUCHY_ONE_BORDER_INVERSE.md) and can replace support casework **only when the low-rank correction lies in actual Cauchy row and column border spaces**. It is not a bound for an arbitrary rank-r update, and it gives no new claim on the OpenGoat intermediate-rank task.
+
+## Sharpness when m=r+1 over an infinite field
+
+One can force exactly r zeros in an inverse row, even with a rank-one G allowed to use the whole border space. Fix main row i and a main column j and set J to the other r main columns. The square Cauchy matrix V[:,J] is invertible, so choose the row vector g satisfying g V[:,J]=A[i,J]. The scalar tau=A[i,j]-g V[:,j] is nonzero: otherwise the r auxiliary rows and row i restricted to all m main columns would be linearly dependent, contradicting their square Cauchy determinant.
+
+Choose a column p with U[i,:] p=1 and (A^-1 U)[j,:] p nonzero. The latter row is nonzero because, by Cramer's rule, each entry is the ratio of two nonzero Cauchy determinants with a single column replacement. The affine hyperplane U[i,:] p=1 spans the vector space, so a nonzero row functional cannot vanish on it. Put G=p g. Row i of T is exactly tau times the coordinate row e_j^T, and the rank-one determinant lemma gives
+
+    det(T)/det(A) = 1-g V A^-1 U p = tau (A^-1 U)[j,:] p,
+
+which is nonzero. Row j of T inverse is therefore tau^-1 e_i^T, with m-1=r zero entries. Thus the dependence on the number of available border columns/rows cannot in general be replaced by the rank of the chosen correction G.
