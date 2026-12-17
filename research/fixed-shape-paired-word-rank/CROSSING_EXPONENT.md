@@ -12,4 +12,18 @@ If a=0 or b=0, both cuts coincide up to transpose after restriction and 2s >= q^
 
     s >= q^((2 ceil(2k/3)−k)/sqrt(2)−o(1)).
 
-One can round the exponent upward when the common pair count is odd by minimizing a^2+b^2 on integer splits, but a universal n^ceil(2k/3)/2 for arbitrary shape pairs is still not established. The exact sharp exponent pertains to the sliced two-wire tensor, not the original circuit. The previous elementary bound remains the unconditional finite-alphabet statement here; no unproved uniformity with growing k is used. Nor does any bound apply to unrestricted multiplication-shape counts. No Lean certificate in this note.
+One can round the exponent upward when the common pair count is odd by minimizing a^2+b^2 on integer splits, but a universal n^ceil(2k/3)/2 for arbitrary shape pairs is still not established. The exact sharp exponent pertains to the sliced two-wire tensor, not the original circuit. The elementary bound remains the explicit finite-parameter statement. A fixed alphabet can also be handled asymptotically by the finite-grid argument below. Nor does any bound apply to unrestricted multiplication-shape counts. No Lean certificate in this note.
+
+## Uniform transfer for a fixed alphabet
+
+Fix q≥2 and let k grow, allowing the interval pair and a,b to depend on k. For each fixed epsilon>0, if min(a,b)≤2epsilon*k then keep only the larger orientation group. Its rank bound gives log_q s≥max(a,b)−log_q 2 ≥sqrt(a²+b²)−2epsilon*k−log_q 2.
+
+Otherwise round a/k and b/k downward to positive multiples t,u of epsilon with one full epsilon of slack in each (e.g. subtract one grid unit after flooring). Use m=floor(k log_2 q) in Theorem 4.1 and Corollary 6.2. The dimensions 2^(mt+o(m)) and 2^(mu+o(m)) fit inside q^a and q^b for large k. Monotonicity transfers the common-rank lower bound. For fixed epsilon there are finitely many possible grid pairs, so one threshold suffices for all choices of intervals. Their Euclidean norms differ from sqrt(a²+b²)/k by at most 2sqrt(2)epsilon. Letting epsilon decrease in the limiting lower bound yields
+
+    log_q s >= (2 ceil(2k/3) − k)/sqrt(2) − o(k).
+
+This still applies only to two fixed shapes per circuit. No unproved uniform bound on the error term of the tensor theorem is needed.
+
+## What the interval geometry alone can force
+
+Let M=2r−k. The common-pair method minimizes sqrt(a²+b²) when common crossings are as few and as evenly split as possible. These conditions can occur together: take I=[0,r), J=[floor(k/2),floor(k/2)+r). The two orientation classes then have sizes r−floor(k/2) and r+floor(k/2)−k. Their sum is M and their difference is at most one. This is sharp for the coarse choice of arbitrary central intervals, not a proof that a circuit can evade stronger arguments by varying its shapes or by exploiting the wires discarded in the projection.
