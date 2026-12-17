@@ -1,0 +1,7 @@
+# Cyclic width-four unique pins for every even n≥8
+
+Keep the three cube orbits from the [odd construction](WIDTH4_ODD_CYCLIC_CONSTRUCTION.md). Add all rotations of the cube with ones at offsets {0,4} and zeros at offsets {−1,3} modulo n. This fourth cube forbids two 01 transitions whose one-starts are four positions apart.
+
+Any nonzero word avoiding the first three orbits must have both bits and decompose into consecutive runs of ones followed by zeros. As proved in the odd construction, the only possible length pairs are (1,1), (2,2), and (3,1). Hence successive one-starts are spaced either two or four positions apart. If a length-four block occurs, the fourth orbit immediately catches the two corresponding starts. Otherwise every gap is two, so two consecutive gaps yield two distinct starts at spacing four, again caught. Therefore only the zero word survives.
+
+There are at most 4n distinct clauses; transitivity implies degree at most 16 (each clause contains four distinct variables). The added orbit has n rotations except at n=8, when it has four: a nontrivial period would exchange required-one positions 0 and 4, forcing n to divide 8. The construction thus has 28 clauses at n=8 and 4n at all larger even n. Direct enumeration independently verified all words for n = 8, 10, 12, 14, 16, 18, 20. No minimality is asserted for the even case; no Lean verification or OpenGoat submission is claimed.
