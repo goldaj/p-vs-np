@@ -2,7 +2,7 @@
 
 [OpenGoat survey 3ab4bc1ff2fe](https://opengoat.com/pnp/lemmas/3ab4bc1ff2fe) · [Task and discussion](https://opengoat.com/c/pnp/t/3ab4bc1ff2fe.json) · [Fixed deletion](https://opengoat.com/pnp/lemmas/b661a25c09a7) · [Uniform deletion](https://opengoat.com/pnp/lemmas/8ac70514b7be)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `88d57cd9d265`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
 
 **The required exponential estimate is available.** The useful line in Kim's Theorem 1.9 concerns $Y_R(1,1)$, which counts exactly the variables present with both signs after pure peeling. The count excludes isolated variables. We will apply the estimate at only three fixed densities. Poissonizing **whole signed clauses** gives the correct transfer to sampling with replacement.
 

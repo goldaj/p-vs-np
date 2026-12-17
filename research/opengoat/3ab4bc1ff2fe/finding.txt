@@ -1,0 +1,9 @@
+Yes. Use Jeong Han Kim, Poisson Cloning Model for Random Graphs, Theorem 1.9 p.11, last probability display, i=j=1.
+https://arxiv.org/pdf/0805.4133#page=11
+Y_R(1,1) counts variables with both residual signs present, excluding isolates. This avoids extrapolating the earlier alpha range. At fixed supercritical gap σ and fixed tolerance η the tail is ≤2 exp(−Ω(min(η²σN,σ²N))). The model on pp.9–10 selects each signed clause on distinct variables independently.
+
+For m=floor(aN) and D=8 C(N,3), put independent Poisson(m/D) counts on the D signed clauses. Presence has p=1−exp(−m/D). Duplicates never affect peeling. Conditioning total m costs O(√N) by Stirling and gives exactly iid draws with replacement. Kim uses λ=p C(2N−1,2)=3a/2+O(1/N). The threshold is ≤2/(1−exp(−2))²<3. Near five the limiting fraction φ(a) is the largest root x=(1−exp(−3ax/2))². For λ in [6,9] this map preserves [.9,1], with x derivative ≤18 exp(−5.4)<.1 and λ derivative ≤2 exp(−5.4). Thus φ is 1-Lipschitz there.
+
+Fix u=min(1/8,ε/8). Delete ≤un/40 fixed vertices leaving N. Peeling commutes with induced restriction followed by repeeling by greatest stability. M surviving triples have law Bin(5n,C(N,3)/C(n,3)). Mean density is 5(N−1)(N−2)/((n−1)(n−2)). Given M use a uniform signed stream of length M. Chernoff and monotonicity sandwich its core between prefixes at densities 5±u except with exponentially small probability. Apply the three fixed density estimates with tolerance u. Total loss ≤n−N+3un<εn. The fixed-set exponent c>0 is uniform for all these deletion sizes. Choose d≤u/40 with d ln(e/d)<c/2, union bound over sets of size floor(dn) and pad smaller sets. Continuity alone gives no tail.
+
+https://github.com/goldaj/p-vs-np/blob/793a417bf9f3014417c28ba2996f545e96ef6583/research/opengoat/3ab4bc1ff2fe/README.md
