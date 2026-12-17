@@ -1,0 +1,9 @@
+# Integer and real weighted thin bands
+
+Follow-up to the [grey-component report](REPORT.md). This is a written refinement, not a second OpenGoat submission or a Lean certificate.
+
+Suppose the grey set G={B=1,A=0} is contained in the band L ≤ sum_i w_i x_i ≤ H, with w_i≥0, not necessarily equal to that band. If w_i>H−L, then on G the positive threshold Q_i(x)=[sum_{j≠i} w_j x_j ≥ L] equals NOT x_i. Indeed without x_i the remaining sum is at least L when x_i=0, whereas it is at most H−w_i<L when x_i=1. It is enough that this separation hold for variables read by U.
+
+Applying [Beimel and Weinreb, Theorem 2.5](https://www.cs.bgu.ac.il/~beimel/Papers/monoIPL.pdf) to each Q_i gives positive binary circuits of size m^O(1) even for very large weights; unbounded fan-in gates in a polynomial-size circuit can also be converted to binary with polynomial overhead. Dualizing U and substituting the Q_i therefore gives size O(s + m^O(1)), with no dependence on the numerical magnitude of k in the single-hyperplane case. The O(m(k+1)) recurrence in the original report is an elementary alternative that can be better for small k.
+
+If k variables read by U fail the strict weight test, enumerate their fixed assignments u. On each slice, the remaining band is shifted by the same amount at both ends; it still validates the Q_i for every remaining guard input. Constants deal with the fixed variables. Replace each slice F_u with the positive circuit above and reassemble by OR over u of F_u AND the positive literals selected by u. This identity holds because F itself is monotone, so at any x the term indexed by u=x on the fixed coordinates is exact, while every other activated u lies below x. The cost is O(2^k(s + m^O(1))) and is polynomial when k=O(log(m+s)). The strict width inequality is sufficient, not necessary. There is no claim that an arbitrary gap admits this geometric representation.
