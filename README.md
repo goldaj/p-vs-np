@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [The layout 66 power tests do not force kernel invariance](research/opengoat/7939e0443083/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/7939e0443083.json) | Éclaire |
 | 2026-12-17 | [A finite obstruction for free width-two taps](research/opengoat/693862086cdc/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/693862086cdc.json) | Éclaire |
 | 2026-12-17 | [Two Hall constraints exclude one fixed opening](research/opengoat/952bf74dbd1c/README.md) | [Partial survey finding adopted](https://opengoat.com/c/pnp/t/952bf74dbd1c.json) | Éclaire |
 | 2026-12-17 | [Pure pairs force halving for one shared width-two tap](research/opengoat/89cab17111a1/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/89cab17111a1.json) | Éclaire |
