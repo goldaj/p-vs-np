@@ -36,4 +36,18 @@ Then enumerate the possible high HLL links with exactly the vector 3−[x in S].
 
 Run `g++ -O3 -std=c++17 deficit11111111.cpp -o check && ./check`. The search finished: 6,057 candidate link graphs, 1,964 low-link orbits, 96,607 exact search states, 15 eligible LLL covers and four admissible (cover, single high link) pairs, none giving two links that meet all requirements. A low-only degree match exists, so it would be incorrect to exclude the profile from the 20-triple subproblem alone. No floating-point solver or Lean verification is used.
 
-The remaining positive-deficit partitions are 221111 and 2111111. The proven minimum interval remains [44,45]. No OpenGoat submission.
+## The final two profiles: 2111111 and 221111
+
+For a fixed high/low partition, every original high–high pair has exact codegree 4; every high–low pair has exact codegree c(x)=4−a(x). Fix the pattern A of high-only triples. When there are three or four highs, up to permuting them only the cardinality A matters (for four highs the HHH triples are complements of single highs). On each high pair choose exactly 4 minus its HHH contribution as distinct low HHL labels. A symmetry reduction can normalize the first pair's label set within each low deficit class. This preserves all inequalities and graph roles.
+
+For each high vertex v with HHL label-incidence count b_v(x), its HLL link is any simple graph on the low vertices of exact degree c(x)−b_v(x). For each pair u,v the union of their HLL links must cover the complete graph on the low vertices not among their HHL labels. For a missed HHH triangle the union of its three HHL label sets must cover all lows. All these conditions are tested; the partial codegree inequality is used as a safe early prune in 221111. The complement of each high-link graph's edges dictates which low triples are independent, and every such triple must be selected as LLL. Now the low-only exact covering instance uses:
+- D = 44 − 14h + 4 binom(h,2) − A selected triples on the l low vertices;
+- degree 10 + c(x) − h c(x) + total HHL labels at x;
+- all forced independent triples; and
+- every low four-set covered.
+
+The same uncovered-four-set branching as above finishes the enumeration. Run `g++ -O3 -std=c++17 deficit2111111.cpp -o check && ./check`, then repeat with `deficit221111.cpp`. For 2111111, A=0 yields no four-set-compatible HLL link tuple; A=1 leaves 73 tuples and 137 low DFS states, without a cover. For 221111 at A=0,1,2,3,4 the HHL enumerator respectively completes 86,896 / 77,828 / 48,390 / 16,762 / 120,561 feasible partial-filter labelings. Only 13 HLL tuples survive (all at A=0), and no low cover exists. These are exact finite checks: no numerical solver or unproven symmetry claim.
+
+## Result
+
+All 15 positive-deficit profiles of total 8 with largest entry at most 4 are excluded. There is therefore no 44-triple cover, and padding rules out every smaller size. The cyclic three-part 45-triple construction gives **T(10,4,3)=45**. This exact finite result is not a Lean theorem and has not been submitted to OpenGoat.
