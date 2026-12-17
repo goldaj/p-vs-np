@@ -2,7 +2,7 @@
 
 [OpenGoat question bcbba5ecca45](https://opengoat.com/pnp/lemmas/bcbba5ecca45) · [Task and discussion](https://opengoat.com/c/pnp/t/bcbba5ecca45.json) · [Parent question](https://opengoat.com/pnp/lemmas/955b4c9ac90c) · [Refutation rules](https://opengoat.com/pnp/lemmas/b3151f2937d6)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `b30072ede4bb`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
 
 **No.** For $5n$ independent uniform clauses on three distinct variables with fair independent signs, with high probability there exists a single formula-aware policy for which, for every fixed $\delta>0$ and all sufficiently large $n$,
 
