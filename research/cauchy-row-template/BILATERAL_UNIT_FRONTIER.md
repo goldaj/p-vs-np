@@ -23,3 +23,20 @@ The exact total color threshold is
 Necessity follows on the whole free rectangle by capacity. For sufficiency, split the free edges among one row partition matroid with cap u and f fresh graphic matroids. On any S, the residual beyond the partition rank is Σ_i max(deg_S(i)−u,0). On a component with a rows and b columns this is at most a max(b−u,0) <= f(a+b−1): when b>u the ratio a(b−u)/(a+b−1) is nondecreasing in a and b. Sum over components to get the matroid partition inequality, then distribute the partition class row by row to the u colors. Transpose for l>k.
 
 The [independent finite audit](bilateral_rank_audit.js) checks the rank equalities/inequalities across complete free rectangles through four vertices per shore. It does not replace the proof above or certify unrelated template tables.
+
+## Full asymmetric frontier (all color budgets)
+
+In the same model let k>=l unit rows/columns, M,N>=1 free rows/columns and r>=1 colors. Put D=M+N−1. The equality extends to
+
+    max agreements = min(C,T,U)
+    C = MN+Nk+Ml+l
+    T = k+l+rD
+    U = k+l+min(l,r) M+r(N−1)+MN.
+
+The first two bounds are the same unit-incident count and per-color forest count proved above. For U, count edges incident to a unit first. Each color that uses a unit column can contribute <=a+b+D such edges if it contains a unit rows and b unit columns. There are at most min(l,r) such colors. For each other color the unit edges live between its a unit rows and the N free columns, so there are at most a+N−1 (valid also when a=0). Count free edges globally <=MN. Summation gives U.
+
+* For r<=l, take a nonempty disjoint group from each unit shore for each color and span each color's connected unit-incident graph on all its assigned units and all free vertices. This attains T and therefore its minimum with the other bounds.
+* If l<r<=k, assign each unit column and at least one unit row to each of l paired colors; partition the remaining unit rows over the r−l row-only colors so each is used (extra rows can also be added to paired colors). Span the full unit-incident graph of each paired color; in each row-only color span its complete assigned-unit-row by free-column graph. In each of min(N,r−l) row-only colors select a different free column and attach all M free rows as leaves to that column. The count is k+l+lM+r(N−1)+M min(N,r−l)=min(T,U), and U<=C in this range. Edges in distinct colors are disjoint by assigned units and the distinct free columns.
+* If r>=k, take l paired and u=k−l unmatched stars as above plus f=r−k fresh colors. The size of the maximal union on the free rectangle under one row partition matroid with cap u and f graphic matroids is min(MN,uM+fD): by the component inequality above, the residual |S|−r_P(S) is at most [M max(N−u,0)/D] r_G(S), so the matroid-union minimum occurs at empty or full S. More explicitly when u>=N the partition matroid alone covers all edges; otherwise the maximum deficit |S|−r_P(S)−f r_G(S) is exactly max(0,M(N−u)−fD). Distribute each row's partition edges to distinct unmatched colors; each edge adds a free-row leaf to its color. This attains min(C,T), with U>=C. For M or N equal to 1 no uniqueness of the star structure is asserted; the construction and capacity bounds remain valid.
+
+[Independent exhaustive check](bilateral_frontier_bruteforce.js): for 260 choices with original dimensions at most 4, every assignment is covered up to first-use color symmetry. The checker enforces each unit vertex's color and forest edges in each template. It prunes only when assigning all remaining cells cannot improve the incumbent.
