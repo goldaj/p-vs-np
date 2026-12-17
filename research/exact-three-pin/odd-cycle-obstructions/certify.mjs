@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function checkLength(n) {
-  let bits=20261217, reps=0, short=0, excluded=0, witnessCycles=0, maxWalks=0;
+  let bits=20261217, reps=0, short=0, excluded=0, witnessCycles=0, maxWalks=0, arithmetic=0;
   let rng=()=>{bits=(Math.imul(bits,1664525)+1013904223)|0;return bits>>>0;};
   const units=Array.from({length:n-1},(_,i)=>i+1).filter(x=>gcd(x,n)===1);
   const key=D=>D[0]*n*n+D[1]*n+D[2];
@@ -41,9 +41,20 @@ function checkLength(n) {
       assert(s.every((v,i)=>D.includes((s[(i+1)%s.length]-v+n)%n)));
       A=shapes(s,A);witnessCycles++;
     }
+    if(A!==null&&A.size){
+      const divisors=D.map(x=>gcd(n,x)).filter(g=>g>1);
+      const viable=key=>{
+        for(let i=0;i<4;i++){const pos=key%n;key=Math.floor(key/n);
+          if(divisors.some(g=>pos%g!==0))return false;
+        }
+        return true;
+      };
+      A=new Set([...A].filter(viable));
+      if(!A.size)arithmetic++;
+    }
     if(A!==null&&!A.size){excluded++;maxWalks=Math.max(maxWalks,walk);}
   }
   assert.equal(excluded,reps);
-  return {n,reps,short,excluded,witnessCycles,maxWalks};
+  return {n,reps,short,excluded,witnessCycles,maxWalks,arithmetic};
 }
-for(const n of [9,15,21,25,27,33,35,37,39,41,43,45,47,49,51,53,55,57,59])console.log(JSON.stringify(checkLength(n)));
+for(const n of [9,15,21,25,27,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63])console.log(JSON.stringify(checkLength(n)));
