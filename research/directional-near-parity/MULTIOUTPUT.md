@@ -1,0 +1,9 @@
+# Vector-valued directional near-affinity
+
+For any f:F2^n→F2^s, in each direction i pick a most frequent difference a_i (ties arbitrary). Let B be the sum over directions of the number of unordered i-edges not bearing that difference, and N=2^n. Form L(x)=sum x_i a_i over F2 and g=f−L. Fix b as a most frequent g-value, and write k=|{x:g(x)≠b}|. Then **k≤B**, including ties and the range B≥N/2. If B<N/2, b is unique.
+
+Indeed, the residual g changes across exactly B edges. For any set S of cube vertices, its boundary is at least |S| log2(N/|S|): the induced edge count is at most |S| log2|S|/2 by induction on the dimension. For a split with minority fraction p≤1/2, at most min(|S0|,|S1|) cross edges are internal, and the binary entropy lower bound h(p)≥2p closes the induction. Sum the boundary inequality over color fibers to get 2B≥N H(g). If the maximal fiber has size at least N/2, its complement of size k≤N/2 has boundary at least k. Otherwise each probability p_j≤1/2, and −log2 p_j≥2(1−p_j) by the tangent slope at 1/2 and convexity (or direct monotonicity on that interval). Hence H≥2(1−sum p_j²)≥2(1−max p_j)=2k/N. These arguments prove k≤B in both cases.
+
+In particular, for a genuine table, an affine baseline plus a lookup correcting at most B inputs gives a circuit with O(ns+(n+s)B) binary gates (literal comparisons and one correction bit selection per output, with shared tests). Directional counts do not supply the exceptional inputs, and this result does not give a vector decoder or lower bound for general circuits. The exact counting statement applies to any realizing f, irrespective of how it was found.
+
+The small checker evaluates all 65,808 two-output truth tables at dimensions one through three, including tied differences. It checks edge counts and k≤B exactly; the logged entropy check uses floating point with a tolerance. The proof covers all sizes; this is not a Lean or platform verification.
