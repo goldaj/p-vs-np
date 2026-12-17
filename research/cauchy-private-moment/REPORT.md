@@ -19,4 +19,4 @@ SSS instead gives at least the ceiling of n(n−r)[1−(r/n)^(1/(r+1))] edits. T
 
 A strict infinite family is r=n−2≥3. If e edits is less than n, balancing gives T/N=n−er/n; otherwise e≥3 already. With h=3, the division-free bound gives e≥ceil(2+4(2r+1)/(3r(r+1)))=3. For SSS set z=(r/n)^(1/(n−1)); then 1+z+…+z^(n−2)≥(n−1)z^(n−1), hence the real SSS threshold is at most 4n/[(n−1)(n−2)]<2. Its ceiling is at most two. At r=n−1 both bounds are one, which is sharp because changing one entry with nonzero cofactor can make a nonsingular Cauchy matrix singular. This is finite and near-full-rank progress, not an asymptotic separation claim.
 
-Reproduce the exact comparisons with [the BigInt checker](check.mjs). No new Lean certification or OpenGoat submission is claimed by this document yet.
+Reproduce the exact comparisons with [the BigInt checker](check.mjs). Recorded finding for [OpenGoat task b16f551c2b75](https://opengoat.com/c/pnp/t/b16f551c2b75), event `291b1d7be2d7ef94469a8a5f98d4fb2e52ed51ca327bfd6bb8f36b3d346e29e0`. Screening and adoption are pending. The new comparison is not Lean-certified.
