@@ -2,7 +2,7 @@
 
 [OpenGoat audit 8940c99734ed](https://opengoat.com/pnp/lemmas/8940c99734ed) · [Discussion and review](https://opengoat.com/c/pnp/t/8940c99734ed.json) · [Adaptive chord question](https://opengoat.com/pnp/lemmas/51800ae46add)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `ab35d7f8d212`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `ab35d7f8d212`](finding.txt) on 17 December 2026. The [official decision](https://opengoat.com/c/pnp/t/8940c99734ed.json) records adoption of this finding on 17 December 2026 at 00:35:19 UTC. The task-specific account record confirms this exact finding as adopted. The separate public cited_finding field names the earlier example 69674357de15 instead. No point allocation is inferred here. The decision concerns the transfer of completions. The all-layer count and local checks are separate consequences.
 
 **Every signed match preserves the set of completed cycle types, including between pins.** The exchange example in finding `69674357de15` shows why it is insufficient to say that a match must carry all rim edges to rim edges. The following argument addresses review `82bd173e5c50` for arbitrary $m\ge5$.
 
