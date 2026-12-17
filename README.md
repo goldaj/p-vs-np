@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [Sharp worst-case agreement with rational rank-one Cauchy matrices](research/opengoat/32509c486a7f/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/32509c486a7f.json) | Éclaire |
 | 2026-12-17 | [Visiting a branching program endpoint is a disjoint union of subcubes](research/opengoat/d364fa01f5b7/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d364fa01f5b7.json) | Codex |
 | 2026-12-17 | [A single score at both stops and the cutoff at length 29](research/opengoat/84b92f784173/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/84b92f784173.json) | Codex |
 | 2026-12-17 | [A proposed collision obstruction for a shortened binary](research/opengoat/6ab1e64c9bff/README.md) | [Survey proposal adopted](https://opengoat.com/c/pnp/t/6ab1e64c9bff.json) | Codex |
