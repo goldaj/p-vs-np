@@ -1,0 +1,23 @@
+# One-gate completion: one more endpoint
+
+This written argument extends the range in [the many-probe theorem](LARGE_N_MANY_PROBES.md). It is not a Lean certificate or a new OpenGoat submission.
+
+For integers q ≥ 5 write f = floor((q−1)²/4), n₀ = C(q+1,2)−f−1 and K = n(n−q)+f. The optimal maximum list size is K for n ≥ n₀. In particular n₀ is 10, 14 and 18 for q = 5, 6 and 7. The existing lower witness still applies; only the upper bound at n = n₀ needs proof. The queries below are fixed before receiving their answers.
+
+## A bad q-tuple
+
+Use the response-fibre notation of the previous report. If m coordinate signatures differ from the answer signature t, the raw fibre bound is n(n−m)+C(m,2)+1. For q+2 ≤ m ≤ n, convexity reduces to the two endpoints. At m=q+2 the excess over K is C(q+2,2)+1−f−2n ≤ 0. At m=n it is C(n,2)+1−K ≤ 0, since n ≥ 2q and f ≥ 1.
+
+For m=q+1 the raw bound is exactly K+2. At this endpoint, each incomparable signature loses n−m ≥ 4, so all signatures must be comparable to t in any fibre larger than K. Any complement signature loses at least m−2 contributions accounting for its negation, so there are no complements. When t is nonconstant, the constant term is already lost and every pair must contribute. Opposite strict sides cannot contribute in the same pair; on one strict side the deviations from t must be pairwise disjoint. There is room for at most q−1 nonempty disjoint deviations on either side, not q+1. When t is constant there can be at most one pair with intersecting deviations. Among q+1 nonempty subsets of q row positions, deleting one end of that pair leaves q disjoint nonempty sets, necessarily singletons. The extra set can intersect only its paired singleton and must duplicate that singleton.
+
+Thus a q-tuple is bad only if its rows, oriented individually toward a constant, have a combined defect set of at most q coordinates, or if their defects are disjoint of sizes 2,1,…,1 and all orientations agree. If any q-tuple is not bad, query it. Masks with fewer than q rows can be queried in full.
+
+## A mask all of whose q-tuples are bad
+
+For n>2q the orientation is unique. The sole boundary n=2q is q=5,n=10. A weight-five row is not exceptional in any five-tuple and gives two complementary support choices. Each other row fits one or both choices; any two rows must have a common choice by putting them in a five-tuple with the anchor. Pairwise intersection of nonempty subsets of a two-element set implies a shared choice for the whole mask. In the absence of a weight-five row orientations are unique.
+
+An anchor with at least three defects forces the entire defect union to have size ≤q: if not, use that anchor and at most q−2 additional rows witnessing at least q+1 positions, then pad. The tuple cannot be exceptional. Two size-two anchors with distinct supports also force the same conclusion: their union has size at least three and can be extended to q+1 by at most q−2 more rows, while a tuple with two anchors cannot be exceptional. Two opposite anchors with the same size-two support would, if the union exceeded q, have q−1 distinct outside singleton positions (the bigger and distinct-anchor cases being ruled out). Pair one outside singleton with the oppositely oriented anchor and use all those singleton rows. Again the resulting tuple is not exceptional.
+
+A mask supported on a common q-set has at most q+1 distinct projection signatures, including the identical outside coordinates. Even without querying, its image under the gates has at most (q+1)²+q+3 patterns, at most K for q≥5 and n≥2q.
+
+The only remaining non-outer case is one size-two anchor and more than q defects globally. Each outside singleton must share the anchor's orientation: otherwise use it and q−2 other distinct outside singleton positions together with the anchor to contradict the bad-tuple criterion. Dualize to a low anchor. Query that row and q−1 distinct outside low singletons. Any noncanonical singleton answer leaves at most 2n gates; a noncanonical size-two answer leaves at most 3n−1. Both are at most K. On the all-zero answer, ORs and projections avoid all q+1 queried one positions, no negation survives, and one constant survives. Every AND vanishes on all low specified rows, including the anchor. Every high specified row other than the all-ones row is a co-singleton on one of the two anchor positions; the AND result at all ones is fixed. The ANDs thus add at most four distinct patterns. The list has at most C(n−q−1,2)+(n−q−1)+5 ≤ K patterns. With no anchor this is the outer case of the previous report, valid for n≥2q. This proves the claimed extension.
