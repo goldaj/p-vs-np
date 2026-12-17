@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [Crossed tensor flattening has product rank](research/opengoat/3052a6a149ea/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/3052a6a149ea.json) | Éclaire |
 | 2026-12-17 | [A shared scan gives an explicit binary tally-winner circuit](research/opengoat/5b1090094db2/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/5b1090094db2.json) | Éclaire |
 | 2026-12-17 | [Mixed fixed modular gates can share a modulus without increasing depth](research/opengoat/bff50a8e57ce/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/bff50a8e57ce.json) | Éclaire |
 | 2026-12-17 | [Exact pair counts prevent two extreme opposite acceptance biases](research/opengoat/19c3aebe398b/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/19c3aebe398b.json) | Éclaire |
