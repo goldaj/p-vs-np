@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [A length-five colour test forces an integer kernel at colour 2](research/opengoat/64a457ca102d/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/64a457ca102d.json) | Codex |
 | 2026-12-17 | [Removing redundant rectangle tests when row 18 is free](research/opengoat/cf1b64113649/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/cf1b64113649.json) | Codex |
 | 2026-12-17 | [Exact clause reuse on a binary tree of bounded cuts](research/opengoat/da250791c296/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/da250791c296.json) | Codex |
 | 2026-12-17 | [Transferring the pure-core tail to sampling with replacement](research/opengoat/3ab4bc1ff2fe/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/3ab4bc1ff2fe.json) | Codex |
