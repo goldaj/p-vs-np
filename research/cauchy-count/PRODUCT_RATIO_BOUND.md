@@ -1,6 +1,6 @@
 # Cauchy edit count: a normalized hypergeometric product gives 1/4
 
-**Status:** written proof, not a Lean certificate for the improved constant. Scope: the rank range in [OpenGoat d08e6057a433](https://opengoat.com/c/pnp/t/d08e6057a433.json). The existing [verified 1/24 theorem](https://opengoat.com/c/pnp/t/fa09e26dd1ed.json) remains separate.
+**Status:** written proof, not a Lean certificate for the improved constant. Scope: the rank range in [OpenGoat d08e6057a433](https://opengoat.com/c/pnp/t/d08e6057a433.json). The existing [OpenGoat-verified 1/24 theorem](https://opengoat.com/c/pnp/t/fa09e26dd1ed.json) remains separate. The normalized finite expression is classical: [Shokrollahi, Spielman and Stemann (1997), Lemma 2.1](https://cs-www.cs.yale.edu/homes/spielman/PAPERS/rigid.pdf#page=2) gives exactly this expression with their clean-square size set to r+1. The proof below derives it directly and extracts the sharp concrete 1/4 comparator in the stated intermediate rank range; neither expression nor asymptotic order is claimed as new. Compare [Lokam's survey, Theorem 2.5](https://www.cs.toronto.edu/~toni/Courses/CommComplexity/Papers/lokam-book.pdf) for a related formulation normalized by r+1.
 
 Let n≥2 and positive integer r satisfy r²≤n≤2^r; let s entries differ from the original Cauchy matrix in a completion of rank at most r. All Cauchy minors of size r+1 are nonsingular, so the edits meet every square of r+1 rows and r+1 columns. This is the only algebraic property used below.
 
@@ -14,7 +14,7 @@ The last step is Jensen for the positive-part power, a convex function of the co
 
     s >= n(n-r) * (1-(r/n)^(1/(r+1))).
 
-Unlike a term-by-term unnormalized Kővári–Sós–Turán estimate, this retains the factor n-r rather than subtracting rn after the main term.
+The normalization retains the factor n-r rather than losing it in the weaker Kővári–Sós–Turán simplification that subtracts rn after the main term, as in some notes on this task.
 
 Write u=log2(n/r)/(r+1), in [0,1] because n≤2^r. Concavity of 1−2^(-u) gives the chord lower bound u/2. For r≥3, r²≤n then yields
 
