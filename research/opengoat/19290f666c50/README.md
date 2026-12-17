@@ -4,7 +4,7 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
-OpenGoat published [finding `0edddbc50314`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+OpenGoat published [finding `0edddbc50314`](finding.txt) on 16 December 2026. The [official decision](https://opengoat.com/c/pnp/t/19290f666c50.json) accepted the parent question on 17 December 2026 at 01:56:55 UTC through two checked child tasks. The [lower proof](https://github.com/goldaj/p-vs-np/blob/5f355c68f1f312bdcb49ceb69e34039a25499567/research/opengoat/8f236ff33990/README.md) and [upper proof](https://github.com/goldaj/p-vs-np/blob/5f355c68f1f312bdcb49ceb69e34039a25499567/research/opengoat/ba611ea102db/README.md) each have an official judge verdict. The parent records no separate adoption of the earlier finding.
 
 ## Result
 
