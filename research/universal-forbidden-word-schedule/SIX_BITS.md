@@ -35,3 +35,5 @@ encoder](independent_cnf.py) and [model extractor](certificate12_cnf.py);
 their correctness is separately checked by the verifier. These are GitHub
 research artifacts, not an OpenGoat submission or verdict, and do not resolve
 the unrestricted branching-program problem or P vs NP.
+
+**Lean cross-check of the optimal upper witness.** The exact checked input is packaged as [SixBitsTwelve.lean.gz.b64](SixBitsTwelve.lean.gz.b64). Decode it with `base64 -d SixBitsTwelve.lean.gz.b64 | gzip -d > SixBitsTwelve.lean`, then run Lean. The SHA-256 of the decompressed source is `83765f434ca2549494e73e897701d1d057c60905e98b26187332c88edd4e1bcd`. All 651 representative rows compiled offline in the pinned judge image using kernel `decide`; the first and last row's audit returns only `propext`. This checks the base wire tables and edges, not the translation argument, the lower bound, or an OpenGoat submission receipt.
