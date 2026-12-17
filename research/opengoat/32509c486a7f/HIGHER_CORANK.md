@@ -1,0 +1,9 @@
+# A singleton-edit lower bound for prescribed corank
+
+For a nonsingular n-by-n matrix A whose inverse has every square minor nonzero, making the rank at most n−d needs at least **d + floor((d−1)/2) + 1 edits** for d≥3. Every legal Cauchy matrix satisfies the inverse-minor hypothesis via complementary minors. This written observation is separate from the [exact corank-two criterion](CORANK_TWO.md) and is not a claim about priority, Lean verification, or a new OpenGoat submission.
+
+Suppose e≤d+t edits suffice, where t=floor((d−1)/2). At least d row sites and at least d column sites must be touched, because the rank of the sparse update is at least d. Let a=d+u be the number of row sites touched, with u≤t. Write the update as U D with U the inclusion of those row indices and D the corresponding a edit rows. The kernel correspondence reduces the desired nullity to that of M=I_a+D A inverse U; hence rank(M)≤u.
+
+There are at most e−a rows with more than one edit, and those rows account for at most 2(e−a) edits altogether: if there are k such rows, their edit count is k plus all e−a extra entries. At least d−2(e−a) distinct edited column sites therefore occur among singly edited rows. This count is at least d−2t+2u≥u+1.
+
+Choose u+1 singly edited rows whose edited column indices are all distinct. Because a=d+u≥2(u+1), choose u+1 column positions in M disjoint from the indices of these rows, so the identity contributes nothing to the resulting square block. That block is a nonzero row-scaled (u+1)-minor of A inverse: the distinct touched column indices select its rows, and the inclusion U selects distinct columns. It is nonsingular, contradicting rank(M)≤u. Hence the lower bound. It is not asserted sharp; the simple Schur-complement upper bound remains d² edits when an (n−d)-minor is available.
