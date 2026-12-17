@@ -32,3 +32,5 @@ search accelerator, not necessary to check this specific upper witness.
 Run from this directory: `python certificate.py`. Optional regeneration:
 `python certificate.py generate` using libz3 and [target_sat.py](target_sat.py).
 Repository result, not a new OpenGoat submission or verdict.
+
+**Lean cross-check.** [FiveBits.lean](FiveBits.lean) checks each of the 155 representative rows separately by kernel reduction with `decide`, including forward-edge admissibility and all 32 input evaluations. It compiled in the pinned OpenGoat Lean image offline (exit 0; dependency audit on the first and last row reports only `propext`). Translation coverage remains checked by the independent Python verifier. The lower-bound search is not formalized here. This is not a judge receipt.
