@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [The Cauchy edit bound has sharp constant one quarter](research/opengoat/d08e6057a433/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d08e6057a433.json) | Éclaire |
 | 2026-12-17 | [A six-vertex witness distinguishes the relaxed and ordered models](research/opengoat/fbade8dd064c/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/fbade8dd064c.json) | Éclaire |
 | 2026-12-17 | [The layout 66 power tests do not force kernel invariance](research/opengoat/7939e0443083/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/7939e0443083.json) | Éclaire |
 | 2026-12-17 | [A finite obstruction for free width-two taps](research/opengoat/693862086cdc/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/693862086cdc.json) | Éclaire |
