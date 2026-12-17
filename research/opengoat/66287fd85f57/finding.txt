@@ -1,0 +1,12 @@
+Yes, ≥2^m classes for m≥5. Follow both first chord pins, only equal second pins. At any extra rim query keep bit 0 at position 4, bit 1 elsewhere.
+
+For private k count internal binaries and models with ports 00,11. Testing 16 settings per port pair gives signatures for pins 0 / 1 respectively.
+3 (2,4,0)/(2,0,5)
+4 (4,0,4)/(3,4,1)
+5,6,7 (3,1,4)/(3,3,1).
+No unequal model. A signed map flips both ports or neither. Swapping the two model counts in any retained signature never gives a listed row. Thus even a hit to another pin cannot flip ports.
+
+Intersecting complementary ternaries recover components on seven variables (intact, decoration fixes common flip) or six (private rim or half chord). All keep both signs even if +14 or +24 subsumes a ternary. Completed chords leave ≤5 private variables. Supports crossing components are vertex groups, each retaining both rim ports in both signs, four ternaries or two binaries. No cross-subsumption. A six meets two groups for rim, one for pending. Substitute the unique forced pending value for comparison only. Unequal branches have satisfiable linked part since even charges permit either value on one rim edge.
+
+Hence the graph and adjusted charges match as in 8940c99734ed, including its half-path reversal argument for 2,3 untouched chords. Completed cyclic types transfer through every hit. The kept private pin preserves all types. With r untouched and p pending, the six/seven count 2m+r+p and p distinguish phases. After all chords at most 2m such blocks remain. The equal path stays linked and odd through every earlier phase. Every phase covers all root types by following compatible children. A type has ≤4 words by the sole unequal antipodal pair and direction. Each class covers ≤2^r types. Counting root and both phases after starting i chords gives 4T≥1+2Σ_{i=1}^m 2^i=4·2^m−3.
+https://github.com/goldaj/p-vs-np/blob/6428f42ad4b5aa0cfebeda375e9966e2920507c6/research/opengoat/66287fd85f57/README.md
