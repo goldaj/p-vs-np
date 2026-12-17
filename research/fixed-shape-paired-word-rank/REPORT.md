@@ -1,0 +1,16 @@
+# One- and two-shape bounds for the repeated-word polynomial
+
+Let `T = sum_b b b` in the free algebra over a field, for all length-k words b over n letters. Put r = ceil(2k/3). For a homogeneous binary circuit of size s (counting gates that can occur at the chosen parse node):
+
+* One ordered multiplication parse shape implies **s ≥ n^r**.
+* Two ordered shapes imply **s ≥ n^ceil((2r−k)/2)/2**, hence an exponential bound for fixed n≥2. The sharper requested bound **s ≥ n^r/2** is not shown in general. It does hold if the two shapes have a common central interval.
+
+Discard addition choices from the shape and suppress scalar degree-zero factors, which can be absorbed as parse coefficients. In each ordered binary multiplication skeleton with 2k letter leaves, descend to a child whenever its subtree has more than 2k−r leaves. At the final such node both children have at most 2k−r leaves; its larger child has at least r leaves. This identifies a fixed contiguous interval I in that shape, with r ≤ |I| ≤ 2k−r.
+
+Expand the circuit formally, preserving scalar coefficients and counting parse occurrences even when circuit gates are reused. Within a shape, group parses by the gate g appearing at the chosen occurrence. The inside parses of g are restricted to the required local subtree shape; the outside parses are the compatible contexts with a hole labeled g. Each compatible outside parse can be recombined with each such inside parse and the full shape stays fixed. The resulting coefficient matrix on I versus its complement is a sum, with at most s terms, of vectors of inside coefficients times vectors of outside coefficients. This is a linear identity with multiplicities; cancellation can occur but cannot raise the rank bound. Gate reuse creates no extra terms: g is at one fixed occurrence, not at every occurrence of that gate. For a common central interval across both shapes the same argument gives at most 2s terms.
+
+For a contiguous interval of length l, exactly min(l,2k−l) of the k pairs (i,i+k) cross it. After ordering indices by pair, crossing pairs give an identity matrix; pairs on a single side give a nonzero row or column filter. The rank is n to the number of crossing pairs over every field. This proves the one-shape bound.
+
+For two intervals I and J, at least 2r−k pairs cross both. Among such pairs, group them by whether the endpoint in I is the same as the endpoint in J, or the opposite one. Keep the larger group K of at least ceil((2r−k)/2) pairs. Fix both endpoints of all other pairs to one common letter. This restriction is a per-position tensor slice, so each rank-one term stays rank at most one on its own cut. On the surviving positions the two cuts now coincide up to transpose. The restricted target is the identity matrix of dimension n^|K|, whereas the summed terms have rank at most 2s on this shared cut. This proves the weaker bound. The obstruction to inferring the sharper bound is that pieces from distinct intervals need not have low rank at either chosen original interval; a stronger mixed-cut argument or guaranteed common larger interval is needed.
+
+[OpenGoat task](https://opengoat.com/c/pnp/t/aebef0b47179). This is an algebraic study, not a Lean theorem.
