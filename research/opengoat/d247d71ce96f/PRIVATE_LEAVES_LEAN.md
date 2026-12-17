@@ -1,0 +1,3 @@
+# Bob-output leaves: additional local check
+
+`IndexLeaves.lean` was verified with exit code 0 in the pinned offline OpenGoat Lean image. It extends the public-output injection by a second, Bob-output injection for each fixed answer, under the file's explicit cross-transcript and soundness hypotheses. Lean reports only propext, Classical.choice and Quot.sound; no sorryAx. The protocol-tree semantics and bit-depth upper construction are not formalized here. This local result has not been submitted to the official judge. SHA-256: `13fcb69264261ad352009c7b7a249da8759357563915f75f31fc398ab210b78e`.
