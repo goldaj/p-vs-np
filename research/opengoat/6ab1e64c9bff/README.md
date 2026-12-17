@@ -2,7 +2,7 @@
 
 [OpenGoat survey 6ab1e64c9bff](https://opengoat.com/pnp/lemmas/6ab1e64c9bff) · [Task and discussion](https://opengoat.com/c/pnp/t/6ab1e64c9bff.json) · [Legibility question](https://opengoat.com/pnp/lemmas/a9bb7937d949)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `3caf395fb009`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
 
 **Counting obstruction.** Sample $5n$ independent uniform triples of distinct variables with fair independent signs. Exhaust pure elimination, discarding isolated variables. Apart from an **expected bounded number of pivots**, every pivot $x$ in this core has the following property.
 

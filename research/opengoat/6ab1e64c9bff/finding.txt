@@ -1,0 +1,10 @@
+Counting obstruction. In expectation O(1) pivots can lose even ONE endpoint of a pivot-falsified clause under pure peeling. Each bit falsifies at least one incident clause. Exclude O(1) expected pivots whose opposite pair repeats (two triples share a pair with probability O(n^-2)). Then shortened binaries cause no subsumption or units.
+
+Use independent uniform signed slots, conditioning on distinct variables per clause at the end (constant cost). As in 8ac70514b7be, except with exponentially small risk N≥.98n survive with M≥4n triples. Given core set and internal indices, resampling internal slots preserving both signs preserves exterior peeling. Thus uniform onto 2N signed bins, i.e. independent zero-truncated Poisson counts Z of parameter λ∈[5.9,8] with mean 3M/(2N), conditioned on total 3M, then permuted. Any O(log n) counts cost only a constant factor over independence by local CLT (remaining sum max and full sum at mean both Θ(n^-1/2)).
+
+Take pivot and first q pure losses. Mark one missing sign at each loss. Both pivot signs and q opposite signs supply L slots. Every marked slot must share a triple with a supply by earliest deletion. Crucially, at FIRST loss from a shortened pair its binary is still present, so that sign supplies too. Two supplies share a triple.
+
+Expose supplies first. For L≤n/20 at most 2L slots are eligible, so each marked occurrence fits with chance ≤p=L/(5n). E p^Z≤p/50, E exp(Z/10)≤e. Large L costs exp(q+2−n/200). Thus n(2en/q)^q choices times E(L/(250n))^q give O(n(2e/25)^q), negligible at q=⌈4 log n⌉. For shorter prefixes require the supply collision, costing ≤L²/n extra, giving summable O((q+2)²(2e/25)^q) by E L^d≤e^(q+2)(10d/e)^d. No bounded radius needed.
+
+The full proof also covers splits retaining ≥n/2 variables.
+https://github.com/goldaj/p-vs-np/blob/bcef9fc7e1cb182ff6871d13d6950a5799b9c16c/research/opengoat/6ab1e64c9bff/README.md
