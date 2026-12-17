@@ -48,6 +48,10 @@ For each high vertex v with HHL label-incidence count b_v(x), its HLL link is an
 
 The same uncovered-four-set branching as above finishes the enumeration. Run `g++ -O3 -std=c++17 deficit2111111.cpp -o check && ./check`, then repeat with `deficit221111.cpp`. For 2111111, A=0 yields no four-set-compatible HLL link tuple; A=1 leaves 73 tuples and 137 low DFS states, without a cover. For 221111 at A=0,1,2,3,4 the HHL enumerator respectively completes 86,896 / 77,828 / 48,390 / 16,762 / 120,561 feasible partial-filter labelings. Only 13 HLL tuples survive (all at A=0), and no low cover exists. These are exact finite checks: no numerical solver or unproven symmetry claim.
 
+## Literature cross-check and scope
+
+This exact numerical value is known, not a novelty claim. [Chung and Lu, JCTA 87 (1999), p. 382](https://people.math.sc.edu/lu/papers/turan.pdf#page=2) state the exact small-size verification through 13 vertices and give the tetrahedron-free maximum formula, citing Spencer. Taking complements gives covering minima of 45, 63, 84 and 112 on 10, 11, 12 and 13 vertices respectively. The repository's contribution here is an independently reproducible, specialised integer exhaustion for n=10; any weaker deletion-only intervals for 11–13 in working notes are not the published state of the problem.
+
 ## Result
 
 All 15 positive-deficit profiles of total 8 with largest entry at most 4 are excluded. There is therefore no 44-triple cover, and padding rules out every smaller size. The cyclic three-part 45-triple construction gives **T(10,4,3)=45**. This exact finite result is not a Lean theorem and has not been submitted to OpenGoat.
