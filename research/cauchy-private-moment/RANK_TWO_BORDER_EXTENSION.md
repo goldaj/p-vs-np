@@ -1,0 +1,7 @@
+# Border extension of a matching-edit rank-r Cauchy panel
+
+If an n-by-n Cauchy panel is reduced to rank at most r by changing entries on a matching, and n≥2r+1, an added Cauchy row cannot agree in more than r columns while the old approximation is kept fixed. Likewise for an added column. This applies to one new row and one new column even when the new corner may be chosen freely.
+
+Fix any r+1 old columns on which the added row is claimed to agree. Because the old edits form a matching, these columns touch at most r edited rows **if at least one of the columns is unmatched**, and at most r+1 edited rows in general. With n≥2r+1 there are at least r unchanged old rows on those columns even in the worse case. If the new row also agrees there, those r unchanged rows together with the new row give a fully agreeing (r+1)-by-(r+1) Cauchy submatrix. Its determinant is nonzero, a contradiction.
+
+For n=5 and r=2, the five-edit rank-two witness with matching support cannot be turned into a ten-edit 6-by-6 witness by keeping that panel and adjoining a border. At least three entries of the new row among the five old columns and three entries of the new column among the five old rows must change. The two sets are disjoint, so the extension has at least eleven edits. This is not a lower bound of eleven for all 6-by-6 matrices, because a different edit pattern need not contain the five-edit matching witness unchanged. Compare the separate [universal ten-edit floor](HIGH_CORANK_TWO_D_PLUS_TWO.md) in this size and rank.
