@@ -50,6 +50,11 @@ function checkLength(n) {
         return true;
       };
       A=new Set([...A].filter(viable));
+      const fallback={"65":[[0,1,3,5,8,9,12,14,16,19,20,23,24,27,28,30,33,35,38,39,42,45,47,50,52,55,56,59,60,63],[0,2,5,6,7,9,11,13,16,18,20,23,26,29,30,33,34,35,37,39,41,43,45,48,49,50,53,54,55,58,60,63]],"67":[[0,2,4,5,6,9,10,13,16,18,21,22,25,26,28,31,32,35,36,39,40,43,45,46,49,50,53,56,59,60,61,63,65]]};
+      if(D.join(',')==='1,2,3') for(const s of fallback[n]??[]){
+        assert(s.every((v,i)=>D.includes((s[(i+1)%s.length]-v+n)%n)));
+        A=shapes(s,A);
+      }
       if(!A.size)arithmetic++;
     }
     if(A!==null&&!A.size){excluded++;maxWalks=Math.max(maxWalks,walk);}
@@ -57,4 +62,4 @@ function checkLength(n) {
   assert.equal(excluded,reps);
   return {n,reps,short,excluded,witnessCycles,maxWalks,arithmetic};
 }
-for(const n of [9,15,21,25,27,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63])console.log(JSON.stringify(checkLength(n)));
+for(const n of [9,15,21,25,27,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67])console.log(JSON.stringify(checkLength(n)));
