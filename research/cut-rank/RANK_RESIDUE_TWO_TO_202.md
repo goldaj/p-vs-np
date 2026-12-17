@@ -9,12 +9,9 @@ Since 21k+10 is 1 mod 3 and there are no leaves, some nonzero row has weight two
 The remainder has no leaf (such a pivot forces deficit at least nine). It has no intersecting distinct weight-two row supports or column supports either: deleting the union of two overlapping size-two supports removes at most nine ones and drops rank at least two by independence of the supports, forcing deficit at least six. Apply the [strong dimension inequality](CLEAN_EDGE_SLACK_AND_ODD_RANKS.md) to each connected non-Fano component in one fixed orientation. It also holds numerically on a Fano component (A=B=7,r=4,E=21 gives 1456<=1461). Removing zero rows/columns and summing is valid by additivity of incidence count and rank across components. Consequently 198A'+10B'<=339r'+5E' for the residual row and column counts A',B'.
 
 Before the deletion, both shores had at least ceil((21k+10)/3)=7k+4 vertices. The residual row shore loses exactly one, the column shore exactly two. Therefore
-[
-  198(7k+3)+10(7k+2)
-  =1456k+614
-  le 339(4k+1)+5(21k+4)
-  =1461k+359,
-]
+
+`198(7k+3)+10(7k+2) = 1456k+614 <= 339(4k+1)+5(21k+4) = 1461k+359`,
+
 forcing k>=51. This rules out the larger value throughout the stated range even for disconnected matrices.
 
 For attainment take (k−1) Fano incidence blocks and the [rank-six K5 triangle incidence block](RANK_SIX_EXACT.md) with 30 ones; their disjoint sum has rank 4(k−1)+6 and 21(k−1)+30 ones. The argument does not address k>=51 or other residues.
