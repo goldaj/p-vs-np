@@ -1,0 +1,9 @@
+# Rank eight: exact runner-up below the Fano extremum
+
+For subcubic C4-free binary matrices of rank eight, the maximum is 42 ones, realized only by two Fano blocks (up to zeros and permutations). The **largest incidence count strictly below 42 is 39**. A Fano block plus a Fano block with one row deleted attains 39 and still has rank eight. The rank-four deletion and its remaining rank are established [here](RANK_FOUR_NON_FANO.md).
+
+Suppose E is 40 or 41. A leaf deletion lowers rank by one and costs at most three ones, contradicting [the rank-seven cap of 33](RANK_SEVEN_EXACT.md). Two overlapping weight-two supports allow deletion of their three columns, dropping rank by at least two and losing at most nine ones, contradicting [the rank-six cap of 30](RANK_SIX_EXACT.md). Both conclusions also hold after transpose.
+
+A proper split into nonzero component ranks gives the possibilities 1+7, 2+6, 3+5, or 4+4 (any finer partition can be grouped into such a split). The first three have at most 36 ones by the earlier exact caps; the fourth has either exactly 42 (two Fano blocks) or at most 39 by the [rank-four refinement](RANK_FOUR_NON_FANO.md). Thus the putative example is connected and satisfies the hypotheses of the [strong dimension inequality](CLEAN_EDGE_SLACK_AND_ODD_RANKS.md). Both shores have at least 14 vertices by the degree bound. A shore of 15, after orienting it as rows, would imply 3110≤2917, impossible. Hence there are exactly 14 vertices on each shore and at least one degree-two row, because there are fewer than 42 ones and there are no leaves. Deleting its two support columns removes at most six ones and lowers rank by at least one. At least 34 ones survive, contradicting rank seven's cap of 33.
+
+This runner-up need not be connected; the construction above is disconnected. The argument relies on the earlier reproducible rank-seven computation, is not fully Lean-formalized, and has not been submitted to OpenGoat.
