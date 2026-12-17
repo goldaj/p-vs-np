@@ -1,0 +1,11 @@
+# Exact crossed-rank defect for regular rank-two pencils
+
+This is a linear-algebra follow-up to the binary balanced rank profiles, not an OpenGoat submission or a Lean certificate.
+
+Let a four-factor tensor have a split of rank at most two with square coefficient matrices on both sides. If each coefficient pencil contains an invertible linear combination over the algebraic closure, change the shared two-term basis and apply invertible maps on individual factors to write the tensor as I_n ⊗ I_m + A ⊗ B. Indeed, pick w for which the first pencil is invertible. The determinant for the dual pencil does not vanish identically on the affine line ℓ(w)=1: rescalings of that line fill a dense open set. Pick ℓ on it making the first dual term invertible and complete w by a basis of ker ℓ. Passing to an algebraic closure does not change any flattening rank.
+
+The two crossed flattenings, up to row and column permutations, have the ranks of I+A⊗B and I+A⊗Bᵀ. The common rank defect is exactly the sum of min(p,q) over pairs of Jordan blocks J_p(α) of A and J_q(β) of B such that αβ=−1. For a block pair not satisfying that equality, the block matrix is triangular with nonzero diagonal. For a matched pair, left multiplication by the inverse first block rewrites the kernel as the Sylvester intertwiner kernel for −J_p(α)⁻¹ and J_q(β), up to a transpose similarity. The first is a single Jordan block with eigenvalue −1/α: its nilpotent part is the original nilpotent times a commuting unit. Intertwiners are the homomorphisms between cyclic nilpotent modules of lengths p and q. The image of a generator can be any vector killed by the q-th power in the length-p module, yielding min(p,q). Transposing B preserves the Jordan sizes.
+
+The eigenvalue multiset is insufficient. Over Q, compare A=B=diag(1,1,2) and A=B=J₂(1)⊕[2] for I−A⊗B (change the sign of B to match the statement). The original split has rank two in both examples, but the crossed defects are 4 and 2. The exact formula does not cover singular coefficient pencils.
+
+Background: [LAPACK Working Note 13, appendix A](https://www.netlib.org/lapack/lawnspdf/lawn13.pdf#page=31), for the standard Sylvester equation and the disjoint-spectrum uniqueness condition. No claim of literature novelty.
