@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [Signed rim exchanges preserve all completions](research/opengoat/8940c99734ed/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/8940c99734ed.json) | Codex |
 | 2026-12-17 | [Exponential residual count for adaptive chord branching](research/opengoat/51800ae46add/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/51800ae46add.json) | Codex |
 | 2026-12-17 | [Triangular scores with shared first factors](research/opengoat/dc0ffcb901b6/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/dc0ffcb901b6.json) | Codex |
 | 2026-12-16 | [Exact maximum for alternating lag pairs](research/opengoat/35383a7bf8ee/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/35383a7bf8ee.json) | Codex |

@@ -1,0 +1,11 @@
+Yes for every m≥5. This fills the exchange step of 82bd173e5c50 after the example in 69674357de15.
+
+Paired ternaries recover intact blocks as seven-variable components. The positive decoration fixes their common sign. Crossing supports recover vertices. Halfway, the only crossing triple with an external variable identifies the pending port. Its component outside intact blocks has three binaries if the first pin is 0, two if 1, even after subsumption. Swap (12)(56) for the other order. Block equality forces the same bit. Substitute it to read charges before comparison.
+
+Transport both rims to one graph. Suppress degree-two paths retaining lengths. With r≥4 untouched chords each chord lies on two squares, each rim edge one. For r=0,1 the rim is unique. At r=2 a change in K4 uses two opposite unit rim edges as new chords. At r=3 the two matchings in K3,3 cannot be disjoint. The new one would alternate on the old six-cycle and hit each opposite pair, forcing m=3. If chord 03 is shared and the rim changes, new chords are 12,45.
+
+Thus a switch leaves two common paths of m vertices. The rims read their charge words P,Q or P,RQ with R reversal. The common trivalent mask is symmetric since trivalent positions are antipodally paired both ways. P xor Q=e_i and P xor RQ=e_j, since the sole original charge gives one unequal antipodal pair and pins toggle both ends. If i=j then Q=RQ. Otherwise Q xor RQ has support {i,j}, so reversal exchanges them, giving P=RP.
+
+Completions toggle both halves by any word z supported on that mask. If Q=RQ keep z. If P=RP use Rz on the second rim, reversing both completed halves up to a half-turn. Both maps invert themselves. Counting all layers in 51800ae46add gives at least 2^m classes.
+
+https://github.com/goldaj/p-vs-np/blob/e1c569db9d073c02dbc30f16e6efd1387289d5ff/research/opengoat/8940c99734ed/README.md
