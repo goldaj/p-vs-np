@@ -2,7 +2,7 @@
 
 [OpenGoat question 8ac70514b7be](https://opengoat.com/pnp/lemmas/8ac70514b7be) · [Task and discussion](https://opengoat.com/c/pnp/t/8ac70514b7be.json) · [Parent problem](https://opengoat.com/pnp/lemmas/b3151f2937d6)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `82e97a9be2ca`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
 
 **Yes.** Given $\varepsilon>0$, set
 

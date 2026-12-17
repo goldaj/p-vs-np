@@ -1,0 +1,11 @@
+Yes. Take a=min(ε,10^-4), δ=a/(10 ln(1/a)). Use iid signed slots. Conditioning all triples internally distinct costs a constant since its probability tends to e^-15.
+
+Whp core size N≥.98n with M≥4n triples. First .02n losses would select missing signs so no triple meets that set once in a chosen sign. Union exponent .02 ln(100e)−7.5(.02)(.98)^2<0. No .02n-set meets n triples whp since .02 ln(50e)+ln(.30e)<0.
+
+Fix core and internal clause indices only. Its slots are uniform conditioned on both signs per variable. Replacements preserving occupancy leave outside peeling unchanged. Use independent positive Poisson bins Z of mean 3M/(2N), parameter 5.9<λ<8, then shuffle given exact total. Chebyshev puts mass Ω(1/√n) within O(√n) of the mean at some total. Successive mass ratios there lie between λ/(j+1) and 2Nλ for totals j,j+1 by adding a ball to one fixed or any bin. Thus exact conditioning costs exp(o(n)).
+
+Take first t=⌊an⌋ losses including s=⌊δn⌋ seeds (pad within losses). Mark a missing sign per nonseed, also for isolates. Each triple with marks needs an unmarked slot on this set by earliest deletion. Lay out L slots of those t+s unmarked bins first. All D marked occurrences must fall in ≤2L positions without replacement among ≥12n−L. For L≤n/20 cost ≤p^D, p=L/(5n). Drop total conditioning at above cost. E[p^Z]=(exp(λp)−1)/(exp(λ)−1)≤p/50, E[exp(.1Z)]≤e. By independence with q=t−s cost ≤E[(L/(250n))^q]≤e^(t+s)(t/(25en))^q by maximizing x^q exp(−.1x).
+
+Over C(n,t)2^t C(t,s) choices this gives ≤(2e/25)^t(625n/s)^s=exp(−Ω(n)) since s ln(625n/s)≤.3an. Larger L costs exp(t+s−n/200) per choice, still exponential decay after multiplying by (4en/t)^t. Average over core data. Thus even adversarial seeds cannot cause t total losses whp.
+
+https://github.com/goldaj/p-vs-np/blob/79691461c31cc05b69e8550c521615052cf3a00a/research/opengoat/8ac70514b7be/README.md
