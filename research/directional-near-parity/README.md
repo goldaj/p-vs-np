@@ -1,0 +1,11 @@
+# Directional records with small minority-edge mass
+
+A realizable directional output-pair record specifies the disagreement count d_i in each coordinate direction i. Put N=2^n, M=N/2 and B=Σ_i min(d_i,M−d_i). If B is polynomial in n, **every** realization, not merely some realization, has polynomial Boolean circuit size. More precisely each realization has an explicit O(n(1+B))-gate circuit over binary Boolean gates. This covers extreme directional patterns, not the unrestricted record question.
+
+Choose parity P over the coordinates with d_i>M/2, using any deterministic tie rule. For g=f XOR P, its i-direction disagreement count is d_i if i is not in P and M−d_i otherwise. Thus the edge boundary of either level set of g is B. Write k=min(|g=1|,|g=0|). For k>0, the classical [weak cube edge-isoperimetric inequality](https://arxiv.org/abs/1702.01675) gives B≥k log2(N/k)≥k. If 1≤B<N/2, this also gives k≤B/log2(N/B), since k≤B. For B=0 the function is exactly parity or its complement.
+
+For completeness the boundary inequality follows by splitting a set of size a+b on the last coordinate. The crossings contribute at least |a−b| and the two half-cubes satisfy the bound inductively. The slack over the intended lower bound is (a+b)[H₂(a/(a+b))+|2a/(a+b)−1|−1], which is nonnegative by symmetry and concavity on the interval [0,1/2]. Empty halves use the zero convention. This is the standard inequality applied after choosing a parity entirely from the recorded counts.
+
+To implement f, choose the majority output c of g and XOR P XOR c with the membership indicator of the k exceptions. For each exception use one conjunction of n signed literals and take their OR; this is O(n(1+k)) binary gates. The checker exhausts all 65,812 functions for n=1…4, checks the boundary inequality via exact integer arithmetic, and reconstructs every truth table via this construction. It is an audit, not a proof of the general inequality.
+
+This is an independently documented special case related to the public [directional-record question](https://opengoat.com/c/pnp/t/6709c45f6e95). It was not submitted to OpenGoat. The proof gives no polynomial guarantee when B is exponential, no efficiently computable realization from an arbitrary record, and no new circuit lower bound.
