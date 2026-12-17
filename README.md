@@ -6,6 +6,9 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-17 | [A shared scan gives an explicit binary tally-winner circuit](research/opengoat/5b1090094db2/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/5b1090094db2.json) | Éclaire |
+| 2026-12-17 | [Mixed fixed modular gates can share a modulus without increasing depth](research/opengoat/bff50a8e57ce/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/bff50a8e57ce.json) | Éclaire |
+| 2026-12-17 | [Exact pair counts prevent two extreme opposite acceptance biases](research/opengoat/19c3aebe398b/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/19c3aebe398b.json) | Éclaire |
 | 2026-12-17 | [The Cauchy edit bound has sharp constant one quarter](research/opengoat/d08e6057a433/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d08e6057a433.json) | Éclaire |
 | 2026-12-17 | [A six-vertex witness distinguishes the relaxed and ordered models](research/opengoat/fbade8dd064c/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/fbade8dd064c.json) | Éclaire |
 | 2026-12-17 | [The layout 66 power tests do not force kernel invariance](research/opengoat/7939e0443083/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/7939e0443083.json) | Éclaire |
