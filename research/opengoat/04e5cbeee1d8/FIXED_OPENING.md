@@ -1,0 +1,5 @@
+# One fixed opening is separated despite feasible mixing
+
+As a diagnostic separate from the [submitted mixture](README.md), freeze its highest-weight opening (row mask 590599, column mask 680280576). The twelve-slot case reduces after the original three fixed boxes plus this opening to five distinct marked and five unrestricted unit slots. A nonnegative integer price vector on residual cells and quotas gives an **exact positive gap 803154/1000000**: priced residual demand exceeds the sum of the five marked maxima and five unrestricted maxima. It therefore excludes the fractional cover for **that opening only**, and in particular excludes any integer completion of that opening. It is not a separating vector for all openings.
+
+The [integer prices](fixed_opening_dual.json) were independently checked by `python verify_fixed.py` against all 262,930 closed boxes missing row 5. The optimizer only found candidate prices; the proof uses exact integer maxima. The coexistence of this individually excluded opening and a feasible convex mixture explains why the common-price shortcut cannot be used to settle the parent. No new OpenGoat submission is claimed.
