@@ -5,7 +5,7 @@ for(let i=0;i<n;i++){
  for(let j=i+1;j<n;j++)gates.push(x=>((x>>i)&(x>>j))&1,x=>((x>>i)|(x>>j))&1);
 }
 const rows=Array.from({length:N},(_,i)=>i), all=(1<<N)-1;
-const f=gates.map(g=>rows.reduce((s,i)=>s|g(i)<<i,0)), ans=Array.from({length:5},()=>[-1,-1,0,0]);
+const f=gates.map(g=>rows.reduce((s,i)=>s|g(i)<<i,0)), ans=Array.from({length:9},()=>[-1,-1,0,0]);
 for(let m=0;m<=all;m++){
  const avail=rows.filter(i=>m>>i&1), cache=new Map();
  function leaf(F){
@@ -42,7 +42,7 @@ for(let m=0;m<=all;m++){
   for(let i=s;i+q<=avail.length;i++)z=Math.min(z,fixed(q-1,reveal|1<<avail[i],i+1));
   return z;
  }
- for(let q=0;q<5;q++){let k=Math.min(q,avail.length),a=adaptive(f,k),b=fixed(k);
+ for(let q=0;q<9;q++){let k=Math.min(q,avail.length),a=adaptive(f,k),b=fixed(k);
   if(a>ans[q][0]){ans[q][0]=a;ans[q][2]=m}
   if(b>ans[q][1]){ans[q][1]=b;ans[q][3]=m}
  }
