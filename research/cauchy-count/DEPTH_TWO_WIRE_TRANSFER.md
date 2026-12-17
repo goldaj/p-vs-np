@@ -10,7 +10,7 @@ The last inequality follows by completing the square and permits any tie orderin
 
     W >= 4 sqrt(r R(r)).
 
-The same wire budget must fund both the r large terms and the omitted supports: dropping the rt term weakens the resulting constant. The bound is genuinely one scale; applying it for multiple r gives their maximum, not a sum, because the top-r selections are nested and the same wires enter many bounds.
+The same wire budget must fund both the r large terms and the omitted supports: dropping the rt term weakens the resulting constant. This specific inequality alone gives the maximum over its one-scale bounds, not a direct sum of nested selections. The separate [dyadic tail argument](DYADIC_WIRE_TRANSFER.md) gives a legitimate summation by changing the charges.
 
 For Cauchy and any admissible positive r with n≥2 and r²≤n≤2^r, combine with the [written 1/4 edit constant](PRODUCT_RATIO_BOUND.md) to obtain
 
