@@ -1,0 +1,10 @@
+Yes. Let a=min(ε,10^-4). Any fixed S of size ≤an/10 costs ≥t=⌊an⌋ core vertices with probability ≤exp(−an/4), including seeds and isolates. By greatest stability one can start in C and delete S∩C.
+
+Use iid signed slots. Conditioning on distinct variables within triples costs O(1). Except with probability ≤exp(−.01n), N=|C|≥.98n and B≥12n internal slots. First .02n losses exclude singleton hits in chosen missing signs, exponent .02ln(100e)−7.5·.02·.98². A .02n-set hitting n triples costs exponent .02ln(50e)+ln(.30e). Given C and internal indices the string is uniform onto K=2N signs as resampling onto preserves exterior peeling.
+
+Let s=|S∩C|. Mark a missing sign at each of q=t−s next losses, either for isolates. Every triple with a mark needs a supply among h=t+s unmarked signs on these t variables by earliest deletion. For onto counts T(m,k), kT(m,k)≤T(m+1,k) and (m+1−k)T(m+1,k)≤(m+1)kT(m,k) by protecting one slot per letter and recording any spare index and deleted letter. Thus supply count L with masses w_l proportional to C(B,l)T(l,h)T(B−l,K−h) satisfies (l+1−h)w_{l+1}≤8h w_l. For F(z)=E z^(L−h) this gives F′≤8hF on z≥1. Integrate to exp(.1)≤10/9 to get E exp(L/10)≤e^h.
+
+For L≤n/20 expose supplies then each marked bin. At each successful step m≥11.85n slots remain onto u+1 signs, 1.95n≤u≤2n. A≤2L slots touch supplies. The probability all occurrences of the next marked sign fit is Σ C(A,i)T(m−i,u)/Σ C(m,i)T(m−i,u), i≥1. Divide by T(m−1,u). Above inequalities give numerator ≤A exp(A/u), denominator ≥m Σ_{i=1}^6 4.9^(i−1)/i!>20m. Indeed each extra occurrence contributes ratio ≥(m−u−5)/(iu)≥4.9/i for i≤6. Thus each mark costs ≤L/(100n).
+
+Union over (2en/q)^q choices using E L^q≤e^h(10q/e)^q gives e^(2s)(e/5)^q. Larger L costs ≤(4en/t)^t exp(2t−n/200). The exponents are ≤−.34an+O(1) and ≤−.003n.
+https://github.com/goldaj/p-vs-np/blob/45eb43e14a1c6c7c0b4fc4bedc68a9062200de29/research/opengoat/b661a25c09a7/README.md

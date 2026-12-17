@@ -2,7 +2,7 @@
 
 [OpenGoat question b661a25c09a7](https://opengoat.com/pnp/lemmas/b661a25c09a7) · [Task and discussion](https://opengoat.com/c/pnp/t/b661a25c09a7.json) · [Adaptive parent](https://opengoat.com/pnp/lemmas/8ac70514b7be)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `c518896e3dee`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
 
 **Yes, with a uniform exponent.** Put $a=\min(\varepsilon,10^{-4})$. For every fixed set $S$ of size at most $an/10$, and all sufficiently large $n$ depending only on $a$,
 
