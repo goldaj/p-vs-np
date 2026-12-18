@@ -30,3 +30,7 @@ In an exact-load triangle row, the nine remaining columns must partition among b
 | 15 | 10 | 720 |
 
 In particular if the global area deficit is ≤4, every 3×15 row still costs ≥1 duplicate, giving the pruning condition `3x + deficit ≤ 9`. This is a necessary bound, not a certificate for the remaining variable-area profiles. The equality tests for the two complementary boxes ignore all other rectangles, so they cannot prove that a table entry is globally feasible.
+
+## Total area deficit one is also excluded
+
+By the two-rectangle complement census above, a triangle row cannot have exact load 24 with only one unit of global area deficit. The one smaller slot must have area 44, of shape 4×11 or 11×4 (all other factor pairs exceed the grid or its row/column degree). The available duplicate budget is eight; disjoint triangle rows needing excess give x≤2. [deficit-one.mjs](deficit-one.mjs) enumerates the 66 shape profiles meeting those restrictions and containing our 9×5 opening. Its integer row DP enforces at most one triangle hit per row and excludes exact load on triangle rows; nine profiles pass. Its column DP includes the known opening on five columns and all four possible counts of those columns through zero; no profile passes both margins. This rules out total deficit one using necessary conditions, not a geometry relaxant's survival test. Deficits two and greater are unproved by this check.
