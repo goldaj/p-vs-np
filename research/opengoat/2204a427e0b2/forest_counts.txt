@@ -1,0 +1,12 @@
+FIELD 3
+charts 460728
+0 cut-rank-3 165 three-independent-axis-passes 0
+1 cut-rank-3 159 three-independent-axis-passes 0
+2 cut-rank-3 165 three-independent-axis-passes 0
+3 cut-rank-3 165 three-independent-axis-passes 0
+FIELD 5
+charts 29979500
+0 cut-rank-3 305 three-independent-axis-passes 0
+1 cut-rank-3 243 three-independent-axis-passes 0
+2 cut-rank-3 305 three-independent-axis-passes 0
+3 cut-rank-3 305 three-independent-axis-passes 0
