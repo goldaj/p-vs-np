@@ -49,4 +49,36 @@ noncomputable def fiberKer
   right_inv z := Subtype.ext (add_sub_cancel_right z.val x)
 #print axioms mem_affineDirection
 #print axioms fiberKer
+theorem neg_cube (x : V n) : -x = x := by
+  calc
+    -x = -x + (x+x) := by rw [add_self_cube, add_zero]
+    _ = x := by abel
+
+theorem affine_quotient_fiber (S : Finset (V n)) (p x : V n) (hp : p ∈ S)
+    (ht : ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x+y+z ∈ S) :
+    (affineDirection S p hp ht).mkQ x = (affineDirection S p hp ht).mkQ p ↔ x ∈ S := by
+  let L := affineDirection S p hp ht
+  change L.mkQ x = L.mkQ p ↔ x ∈ S
+  rw [← sub_eq_zero, ← map_sub, ← LinearMap.mem_ker, Submodule.ker_mkQ]
+  rw [sub_eq_add_neg, neg_cube]
+  exact mem_affineDirection S p x hp ht
+
+noncomputable def pointsDirectionEquiv (S : Finset (V n)) (p : V n) (hp : p ∈ S)
+    (ht : ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x+y+z ∈ S) :
+    {x : V n // x ∈ S} ≃ affineDirection S p hp ht where
+  toFun x := ⟨x.val+p,(mem_affineDirection S p x.val hp ht).2 x.property⟩
+  invFun x := ⟨x.val+p,x.property⟩
+  left_inv x := Subtype.ext (by change (x.val+p)+p=x.val; rw [add_assoc,add_self_cube,add_zero])
+  right_inv x := Subtype.ext (by change (x.val+p)+p=x.val; rw [add_assoc,add_self_cube,add_zero])
+
+theorem affineDirection_card (S : Finset (V n)) (p : V n) (hp : p ∈ S)
+    (ht : ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, x+y+z ∈ S) :
+    Nat.card (affineDirection S p hp ht) = S.card := by
+  classical
+  calc
+    Nat.card (affineDirection S p hp ht) = Nat.card {x : V n // x ∈ S} :=
+      (Nat.card_congr (pointsDirectionEquiv S p hp ht)).symm
+    _ = S.card := by rw [Nat.card_eq_fintype_card, Fintype.card_coe]
+#print axioms affine_quotient_fiber
+#print axioms affineDirection_card
 end CubicAffineBridge
