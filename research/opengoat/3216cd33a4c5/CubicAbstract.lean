@@ -17,7 +17,9 @@ def flagOK (d a b c ab ac bc m : Nat) (z0 : Bool) : Bool :=
   vertexOK d a z0 p && vertexOK d b z0 q && vertexOK d c z0 r &&
   vertexOK d ab z0 pq && vertexOK d ac z0 pr && vertexOK d bc z0 qr &&
   pairOK a b ab p q pq z0 && pairOK a c ac p r pr z0 && pairOK b c bc q r qr z0 &&
-  (z0 || a+b+c != d || !pq || !pr || !qr)
+  (z0 || a+b+c != d || !pq || !pr || !qr) &&
+  (ab != a || ac != a+c || !p || !qr || q) &&
+  (ac != a || ab != a+b || !p || !qr || r)
 def term (base dim : Nat) (p : Bool) : Int := if p then Int.ofNat (base / 2^dim) else 0
 def score (a b c ab ac bc m : Nat) (z0 : Bool) : Int :=
   (if z0 then 4 else 0) - term 16 a (bits m 0) - term 16 b (bits m 1) - term 16 c (bits m 2) +
@@ -31,7 +33,7 @@ def check (d a : Nat) : Bool :=
       if !flagOK d a b c ab ac bc m z0 then true else
       let q:=score a b c ab ac bc m z0
       if d == 4 then decide (q ≤ 28) else
-        decide (q ≤ 36 ∨
+        decide (q ≤ 34 ∨
           (q=38 ∧ a=3 ∧ b=1 ∧ c=0 ∧ z0=false ∧ m=59) ∨
           (q=50 ∧ a=3 ∧ b=0 ∧ c=0 ∧ z0=true ∧ m=63))
 set_option maxRecDepth 8192 in
