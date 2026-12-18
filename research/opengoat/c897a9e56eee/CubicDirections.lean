@@ -51,4 +51,14 @@ set_option maxHeartbeats 15000000 in
 theorem directions_count : matrices.length = 1395 := by decide
 #print axioms signature_intersection
 #print axioms directions_count
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 15000000 in
+theorem zero_block_signature :
+    matrices.filter (fun m => mask m == 1) = [(1,2,4)] := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 15000000 in
+theorem one_block_signature :
+    matrices.filter (fun m => mask m == 524288) = [(8,16,32)] := by decide +kernel
+#print axioms zero_block_signature
+#print axioms one_block_signature
 end CubicDirections
