@@ -1,0 +1,17 @@
+# Sharp ordinary cut rank of an interleaved Pfaffian signature
+
+Fix odd characteristic. Normalize a nonzero matchgate signature at some nonzero word and move that word to the empty word by local bit flips. Let r be the rank of the resulting cross skew block and d the GF(2) rank of the wire-inversion matrix D (right wire precedes left wire). Allow sufficiently many modes. The [grouped-versus-ordinary comparison](PFAFFIAN_CONTIGUOUS_CUT.md) gives 2^(r−d)≤rank≤2^(r+d).
+
+The exact minimum possible rank for fixed (r,d) is 1 if r=0 and max(2,2^(r−d)) if r>0. To see the extra bound, a rank-one ordinary flattening with empty coordinate 1 equals the product of its empty row and column. Each has no odd entries, by evenness of the normalized signature. Thus all cross entries on one left singleton and one right singleton are zero, which says r=0. The exact maximum is 2^(r+d). The bounds are statements without fixed mode-dimension caps and do not imply a complexity separation.
+
+## Attaining the minimum
+
+For k alternating left/right wire pairs in order L1,R1,L2,R2,…, set every skew entry above the diagonal to one. All even principal Pfaffians are one, by the alternating sum recursion. The resulting ordinary flattening is parity agreement, rank two. Its cross skew matrix has row i equal to i−1 negative ones followed by positive ones; successive row differences give independent pivots of size ±2, so the cross rank is k. D has k−1 distinct nonzero prefix rows, independent. Thus r=k, d=k−1 and rank two.
+
+If r>d, take k=d+1 and add r−k disjoint matched cross edges with their left wires before the entire old block, and their right wires afterward. This adds r−k to cross rank and multiplies ordinary rank by 2^(r−k), without altering d. Indeed, relative to putting the added pure matched-edge tensor beside the old tensor, moving its right wires across the full old block contributes no signs on supported words because the old block has even total weight; any internal permutation of the newly grouped wires scales local rows/columns. If 1≤r≤d, take k=r then append d−(r−1) alternating isolated left/right pairs (skew coefficients zero). Each adds one independent nonzero prefix row, but isolated modes are pinned to zero in the signature, preserving ordinary rank and r. For r=0, zero skew matrix realizes rank one in a prescribed interleaving.
+
+## Attaining the maximum
+
+Use d disjoint internal skew edges (L_i^a,L_i^b), d internal edges (R_i^a,R_i^b), and no cross edges initially. Give each skew edge coefficient one. External order: all L_i^a first, then for i=1,…,d the triples R_i^a,L_i^b,R_i^b. After grouping sides there is an all-ones block indexed by arbitrary decisions l_i,r_i to select the entire respective pair or neither. Ordinary ordering multiplies it by (−1)^(Σ_i l_i r_i). Each earlier completed right pair contributes an even crossing count; within triple i exactly one right bit precedes L_i^b. The allowed square block is therefore a 2^d-by-2^d Walsh matrix, invertible in odd characteristic. There are exactly d independent nonzero prefix rows of D. Add r disjoint cross edges using the same outside placement as above to reach 2^(r+d).
+
+In characteristic two all inversion signs vanish, so rank is exactly 2^r for every interleaving. These constructions describe ranks of matchgate signatures; they do not prove any network simulation or establish a bound for unrestricted Boolean circuits. Analytic only, neither Lean-certified nor submitted to OpenGoat.
