@@ -25,3 +25,9 @@ A bounded heuristic run (seed 121843; 100 restarts × 10,000 single-box proposal
 The exact checker finds the three uncovered zeros (1,0), (0,6), (5,15). The crossed cells (1,6), (0,15), and (5,0) are matrix ones, giving a triangle of forced opposition. No anchor choices can put these three residual vertices into two slots. This is a small certificate against this one prefix; one failed prefix cannot exclude the profile.
 
 To reproduce the heuristic, generate records `rowmask colmask area isHeightThree` from the `can` list in `solve.py`, restricted to areas 45,48,49; run `g++ -O3 -std=c++17 hunt.cpp -o hunt && ./hunt` in the same directory. Check `best.tsv` as a list of ten masks, with least significant bit = index zero. A useful next search can enforce a clause for each observed triangle: at least one of its residual zero cells must already be covered by the prefix.
+
+## Iterating exact triangle cuts
+
+The [optional heuristic](lazy_driver.py) adds the exact necessary disjunction “cover at least one vertex of this odd cycle” for each failed candidate (here each vertex encountered was a concrete zero cell). Run after preparing the same candidate bank: `g++ -std=c++17 -O3 lazy_hunt.cpp -o lazy_hunt && python lazy_driver.py`. This is a soft-penalty search, not an exhaustive solver; the independent final audit checked cut satisfaction rather than relying on the objective.
+
+[24 iterations](lazy.log) produced necessary-condition prefixes, all rejected by the full slot checker with triangles. The [last candidate](lazy_best.tsv) satisfies all [24 accumulated cuts](cuts.txt) but remains invalid: (1,13), (0,1), (5,5) give another odd cycle. This illustrates why a finite list of known triangles does not certify a surviving prefix. It does not show that the full m=0 problem is infeasible.
