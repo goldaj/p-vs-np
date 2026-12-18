@@ -76,5 +76,50 @@ theorem modular_flag (A B C : Submodule (ZMod 2) X)
   exact h ▸ hb
 
 #print axioms modular_flag
+theorem rank_conditions (A B C : Submodule (ZMod 2) X)
+    (hspan : A ⊔ B ⊔ C = ⊤) :
+    let d := rk (⊤ : Submodule (ZMod 2) X)
+    let a := rk A; let b := rk B; let c := rk C
+    let ab := rk (A ⊔ B); let ac := rk (A ⊔ C); let bc := rk (B ⊔ C)
+    (a ≤ ab ∧ b ≤ ab ∧ a ≤ ac ∧ c ≤ ac ∧ b ≤ bc ∧ c ≤ bc) ∧
+    (ab ≤ a+b ∧ ac ≤ a+c ∧ bc ≤ b+c) ∧
+    (ab ≤ d ∧ ac ≤ d ∧ bc ≤ d) ∧
+    (d ≤ ab+c ∧ d ≤ ac+b ∧ d ≤ bc+a) ∧
+    (d+a ≤ ab+ac ∧ d+b ≤ ab+bc ∧ d+c ≤ ac+bc) := by
+  dsimp only
+  have mono {L R : Submodule (ZMod 2) X} (h : L ≤ R) : rk L ≤ rk R :=
+    Submodule.finrank_mono h
+  have hspanAC : (A ⊔ C) ⊔ B = ⊤ := by calc
+    (A ⊔ C) ⊔ B = A ⊔ B ⊔ C := by ac_rfl
+    _ = ⊤ := hspan
+  have hspanBC : (B ⊔ C) ⊔ A = ⊤ := by calc
+    (B ⊔ C) ⊔ A = A ⊔ B ⊔ C := by ac_rfl
+    _ = ⊤ := hspan
+  have hA : (A ⊔ B) ⊔ (A ⊔ C) = ⊤ := by calc
+    (A ⊔ B) ⊔ (A ⊔ C) = A ⊔ B ⊔ C := by ac_rfl
+    _ = ⊤ := hspan
+  have hB : (A ⊔ B) ⊔ (B ⊔ C) = ⊤ := by calc
+    (A ⊔ B) ⊔ (B ⊔ C) = A ⊔ B ⊔ C := by ac_rfl
+    _ = ⊤ := hspan
+  have hC : (A ⊔ C) ⊔ (B ⊔ C) = ⊤ := by calc
+    (A ⊔ C) ⊔ (B ⊔ C) = A ⊔ B ⊔ C := by ac_rfl
+    _ = ⊤ := hspan
+  have submod (L P Q : Submodule (ZMod 2) X) (hp : L ≤ P) (hq : L ≤ Q)
+      (hs : P ⊔ Q = ⊤) : rk (⊤ : Submodule (ZMod 2) X) + rk L ≤ rk P + rk Q := by
+    have hh := Submodule.finrank_sup_add_finrank_inf_eq P Q
+    change rk (P ⊔ Q) + rk (P ⊓ Q) = rk P + rk Q at hh
+    rw [hs] at hh
+    have hi := mono (le_inf hp hq)
+    omega
+  exact ⟨⟨mono le_sup_left, mono le_sup_right, mono le_sup_left, mono le_sup_right,
+      mono le_sup_left, mono le_sup_right⟩,
+    ⟨upper A B, upper A C, upper B C⟩,
+    ⟨mono le_top, mono le_top, mono le_top⟩,
+    ⟨hspan ▸ upper (A ⊔ B) C, hspanAC ▸ upper (A ⊔ C) B, hspanBC ▸ upper (B ⊔ C) A⟩,
+    ⟨submod A (A ⊔ B) (A ⊔ C) le_sup_left le_sup_left hA,
+     submod B (A ⊔ B) (B ⊔ C) le_sup_right le_sup_left hB,
+     submod C (A ⊔ C) (B ⊔ C) le_sup_right le_sup_right hC⟩⟩
+
+#print axioms rank_conditions
 end CubicRankGeometry
 
