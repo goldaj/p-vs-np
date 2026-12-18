@@ -1,5 +1,6 @@
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Basic
@@ -37,5 +38,38 @@ theorem quotient_card_from_direction_card (n d : Nat) (L : Submodule (ZMod 2) (V
 
 #print axioms finite_binary_card
 #print axioms quotient_card_from_direction_card
+noncomputable def fiberKer
+    {W : Type*} [AddCommGroup W] [Module (ZMod 2) W]
+    {n : Nat} (f : V n →ₗ[ZMod 2] W) (x : V n) :
+    {z : V n // f z = f x} ≃ f.ker where
+  toFun z := ⟨z.val - x, by simp [LinearMap.mem_ker, map_sub, z.property]⟩
+  invFun z := ⟨z.val + x, by
+    have h : f z.val = 0 := LinearMap.mem_ker.mp z.property
+    simp [map_add, h]⟩
+  left_inv z := Subtype.ext (sub_add_cancel z.val x)
+  right_inv z := Subtype.ext (add_sub_cancel_right z.val x)
+
+theorem nonempty_fiber_card {W : Type*} [AddCommGroup W] [Module (ZMod 2) W]
+    {n : Nat} (f : V n →ₗ[ZMod 2] W) (x : V n) :
+    Nat.card {z : V n // f z = f x} = 2 ^ (n - Module.finrank (ZMod 2) f.range) := by
+  have h := f.finrank_range_add_finrank_ker
+  rw [Module.finrank_fin_fun] at h
+  have hk : Module.finrank (ZMod 2) f.ker = n - Module.finrank (ZMod 2) f.range := by omega
+  rw [Nat.card_congr (fiberKer f x), finite_binary_card, hk]
+
+theorem fiber_card_if {W : Type*} [AddCommGroup W] [Module (ZMod 2) W]
+    {n : Nat} (f : V n →ₗ[ZMod 2] W) (y : W) :
+    Nat.card {z : V n // f z = y} =
+      (by classical exact if y ∈ f.range then 2 ^ (n - Module.finrank (ZMod 2) f.range) else 0) := by
+  classical
+  split_ifs with h
+  · obtain ⟨x, hx⟩ := LinearMap.mem_range.mp h
+    subst y
+    exact nonempty_fiber_card f x
+  · let _ : IsEmpty {z : V n // f z = y} :=
+      ⟨fun z => h (LinearMap.mem_range.mpr ⟨z.1, z.2⟩)⟩
+    exact Nat.card_of_isEmpty
+
+#print axioms fiber_card_if
 end CubicQuotientCard
 
