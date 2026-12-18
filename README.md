@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-18 | [Clause-address versus flat-bit access in Jahanjou–Miles–Viola](research/opengoat/bc51e32ceca5/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/bc51e32ceca5.json) | Éclaire |
 | 2026-12-17 | [Exact communication cost for public and private Index outputs](research/opengoat/d247d71ce96f/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d247d71ce96f.json) | Éclaire |
 | 2026-12-17 | [Crossed tensor flattening has product rank](research/opengoat/3052a6a149ea/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/3052a6a149ea.json) | Éclaire |
 | 2026-12-17 | [A shared scan gives an explicit binary tally-winner circuit](research/opengoat/5b1090094db2/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/5b1090094db2.json) | Éclaire |
