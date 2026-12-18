@@ -1,0 +1,7 @@
+# Two-column pin normal form
+
+Task: [OpenGoat cb6bb2408eba](https://opengoat.com/c/pnp/t/cb6bb2408eba). The preserved statement is the one proposed on its parent, with the original 25 row masks and the exact definitions of nonincidence and common columns.
+
+[PinNormalForm.lean](PinNormalForm.lean) proves the list-normalization step and specializes it to that table as `officialPinNormalForm`. The two singleton differences identify the exclusive boxes; the two-element intersection identifies the shared boxes. All four are distinct. Permutations move them to the front without dropping any box occurrence. The two degree-three hypothesis equations then force the tail to contain neither pinned column. Both shared row sets lie in the common rows; the given common-row hypothesis and disjointness of the exclusive row sets give the converse inclusion. The shared columns follow from the fact that a column avoids a union precisely when it avoids both parts. A final swap orders the shared pair by row count.
+
+Offline Lean in the official OpenGoat image exited **0** on this exact file. The printed type of the specialization gives the fixed row masks and the requested hypotheses and conclusion. `#print axioms` lists only `propext`, `Classical.choice`, and `Quot.sound`. The inferred specialization is a proof-valued definition, which triggers a style-only linter warning; no `sorryAx` or custom axiom. This does not exclude any more covers by itself and is not an OpenGoat adoption verdict.
