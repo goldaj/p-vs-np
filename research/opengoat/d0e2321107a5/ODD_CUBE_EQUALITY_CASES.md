@@ -1,0 +1,19 @@
+# Equality cases for a center-crossing gray component
+
+**Analytic follow-up, not Lean-checked or submitted.** In dimension `2r+1` with `r≥2`, let `M=binom(2r+1,r)`. Under the hypotheses of the [sharp bound](ODD_CUBE_STRADDLING_COMPONENT.md), there are `M−r` components if and only if, up to inclusion reversal, the region consists of all r-sets not contained in a fixed (r+1)-set y, together with y and a nonempty selection of its immediate predecessors. In particular there is exactly one nonsingleton component.
+
+## Residual independent sets at equality
+
+Fix a central edge x⊂y in one crossing component. In the corrected bound, bins P_j,Q_j have `c_j²` vertices, where `c_j=binom(r,j)`, and L_a,U_a have `c_a c_{a+1}` vertices. Allocate demand a to bins a and a+1 in proportion to `c_a²:c_{a+1}²`. A bin receives at most half its capacity from either neighboring demand by AM–GM. It retains strictly positive capacity: boundary bins receive at most one demand, and saturation at an interior bin would require three successive positive binomial coefficients to be equal, which the successive ratios exclude.
+
+Use the same uniform class-pair routing and pivot edges as in the sharp bound. Every actual vertex has incident weight one, and every allowed residual edge has strictly positive weight. The residual graph is connected: from any surviving lower set, replace a non-W element by a missing W element using their union as the intervening upper neighbor, where W is the complement of y. Adding a W element cannot complete X=x; the path therefore stays in the graph and ends at W. Every surviving upper set contains a W element and has a surviving lower neighbor. An independent set of one shore's size must meet every edge exactly once. Otherwise the positive mass of an uncovered edge would make the total weights of its incident edges less than the full mass. Connectivity then forces that independent set to be a whole shore.
+
+## Equality cannot involve strict compression
+
+Take any representatives of all components other than the one containing x⊂y. The compression of the sharp bound yields a full central shore. If it is the lower shore, no representative started above rank r. Suppose the last nonempty move into rank r moves t>0 vertices. At rank r−1 all moved vertices meet W, since they are incomparable with y. Every upper neighbor in rank r is therefore a surviving lower-shore vertex. The degree ratio (r+2)/r exceeds one, so they have more than t such neighbors. None can already be occupied by an unmoved rank-r representative (that would violate incomparability). The move cannot fill the whole shore, a contradiction. Inclusion reversal handles the upper shore.
+
+Thus every choice of representatives already occupies an entire shore. There are at least two such representatives when r≥2. Fix one while changing another: the fixed representative anchors the same shore, and an entire shore cannot change. Hence each of these components is a singleton. If their shore is lower, any vertex below rank r has an r-superset meeting W, and any vertex above rank r other than y has an r-subset meeting W. Neither can lie in the crossing component since it would be comparable to a different component. The crossing component is necessarily y and some nonempty selection of its immediate predecessors. Conversely each such choice is order-convex and the count is immediate.
+
+## Small checks and the dimension-three exception
+
+In dimension five a full enumeration of the 7,828,354 ordered monotone pairs gives 140 center-crossing equality regions; the construction supplies 2·10·(2³−1)=140 distinct regions. In dimension three the same form gives 18 regions. Enumerating all 168 ordered monotone pairs also finds three other equality regions with two crossing components. For example, the region consisting of {1}, {1,2}, {3}, {2,3} has two components and is order-convex. The numerical bound remains valid there.
