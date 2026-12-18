@@ -1,0 +1,7 @@
+# How far does the independent price transfer?
+
+The one price from [the exact pair audit](README.md) was tested against **all 67,592,000 ordered (54,42) pairs**. It strictly separates **one**, the original (3238,243). This rules out using that vector as a shared certificate for more pairs; it does not rule out a better shared vector or prove feasibility for an uncovered pair. By symmetry its reflected price certifies the reflected pair, which lies in the same slot orbit.
+
+Let the base residual demand be after the two fixed rectangles, before the extras. For each extra compute its price benefit separately on coordinates of strictly positive baseline demand. The demand price after both equals base price minus both benefits, plus the price on their overlap **only** on coordinates with baseline demand 1. This follows by checking clipping for demands 0,1,2,3. An overlap is bounded by the smaller benefit, allowing an exact early failure. The certified competitor barrier remains 250,020, independent of the two extras. The scan uses exact integer arithmetic within the safe range and keeps no floating solver output.
+
+Run `node verify.js PAIR_CERTIFICATE.json` then `node audit_price_reuse.js PAIR_CERTIFICATE.json`. Expected output: `{"first":700,"second":96560,"pairs":67592000,"strict":1,"early":1,"overlap":0,"survivor":[3238,243],"priceBeforeExtras":251320,"barrier":250020}`. This is a reuse diagnostic, not replay of the full bank of separate certificates.
