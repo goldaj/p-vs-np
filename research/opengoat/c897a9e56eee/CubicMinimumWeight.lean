@@ -77,4 +77,46 @@ theorem weight_lower (n k : Nat) (a : Table n) (h : bounded n k a)
 theorem six_three (a : Table 6) (h : bounded 6 3 a) (w : 0 < a.weight) :
     8 ≤ a.weight := weight_lower 6 3 a h w
 #print axioms six_three
+theorem delta_mod_two (a b : Table n) :
+    (a.delta b).weight % 2 = (a.weight + b.weight) % 2 := by
+  induction a with
+  | leaf a => cases b with | leaf b => cases a <;> cases b <;> decide
+  | fork a c ha hc =>
+    cases b with
+    | fork b d =>
+      have h₁ := ha b
+      have h₂ := hc d
+      change ((a.delta b).weight + (c.delta d).weight) % 2 =
+        ((a.weight + c.weight) + (b.weight + d.weight)) % 2
+      omega
+
+theorem even_below_dimension (n k : Nat) (a : Table n)
+    (h : bounded n k a) (lt : k < n) : a.weight % 2 = 0 := by
+  induction n generalizing k with
+  | zero => omega
+  | succ n ih =>
+    cases a with
+    | fork a b =>
+      cases k with
+      | zero =>
+        change bounded n 0 a ∧ (a.delta b).weight = 0 at h
+        have e := delta_zero a b h.2
+        subst b
+        change (a.weight + a.weight) % 2 = 0
+        omega
+      | succ k =>
+        change bounded n (k+1) a ∧ bounded n k (a.delta b) at h
+        have p := ih k (a.delta b) h.2 (by omega)
+        rw [delta_mod_two] at p
+        exact p
+
+theorem predicted_count_band (a : Table 6) (h : bounded 6 3 a)
+    (band : 64 + 6 * a.weight < 128) :
+    64 + 6 * a.weight = 64 ∨ 64 + 6 * a.weight = 112 ∨ 64 + 6 * a.weight = 124 := by
+  by_cases z : a.weight = 0
+  · omega
+  · have m := six_three a h (by omega)
+    have p := even_below_dimension 6 3 a h (by decide)
+    omega
+#print axioms predicted_count_band
 end CubicMinimumWeight
