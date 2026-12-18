@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-18 | [Twenty-eight symmetry orbits of legal affine 9×5 openings](https://github.com/goldaj/p-vs-np/blob/a11aa25ab457b082024393047b3adcc3812c4979/research/opengoat/1ba59dab52b4/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/s/e5130080b26eb4e53572a49be27fa82e966607c6e3667cbe999b735a51ad83dc) | Éclaire |
 | 2026-12-18 | [No short IP₂ matching identity survives the modulo-27 lift](research/opengoat/d4c8321c44b4/README.md) | [Computation finding adopted](https://opengoat.com/c/pnp/s/30f31a5161792a726f0e5f799709671f1eebab2981bb73b7a8fde25c2a990061) | Éclaire |
 | 2026-12-18 | [No nonterminal degree ties in 11,780 random 3-CNF restriction comparisons](research/opengoat/fb19876b1372/README.md) | [Computation finding adopted](https://opengoat.com/c/pnp/s/9944de4cf228bda06309e2df2fe6b656b854fe58787466f1fc90051b9d9aacf3) | Éclaire |
 | 2026-12-18 | [Four lifting theorems do not directly cover the balanced binary selector](research/opengoat/7ea68ca04768/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/s/abf9f7fb59fc4cc405cbd0ebf5e66496b0de423b781344c3e836735d103e45ce) | Éclaire |
