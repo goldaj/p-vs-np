@@ -42,7 +42,52 @@ theorem dim3 : check 3 0 = true ∧ check 3 1 = true ∧ check 3 2 = true ∧ ch
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 15000000 in
 theorem dim4 : check 4 0 = true ∧ check 4 1 = true ∧ check 4 2 = true ∧ check 4 3 = true := by decide +kernel
+theorem certificate
+    (d a b c ab ac bc m : Nat) (z0 : Bool)
+    (hd : d=3 ∨ d=4) (ha : a≤3) (hb : b≤a) (hc : c≤b)
+    (hab : ab≤d) (hac : ac≤d) (hbc : bc≤d) (hm : m<64)
+    (hD : dimOK d a b c ab ac bc = true)
+    (hF : flagOK d a b c ab ac bc m z0 = true) :
+    let q := score a b c ab ac bc m z0
+    if d=4 then q≤28 else
+      q≤34 ∨ (q=38 ∧ a=3 ∧ b=1 ∧ c=0 ∧ z0=false ∧ m=59) ∨
+      (q=50 ∧ a=3 ∧ b=0 ∧ c=0 ∧ z0=true ∧ m=63) := by
+  have ha' : a=0 ∨ a=1 ∨ a=2 ∨ a=3 := by omega
+  have H : check d a = true := by
+    rcases hd with hd'|hd' <;> subst d
+    · rcases ha' with h|h|h|h <;> subst a
+      · exact dim3.1
+      · exact dim3.2.1
+      · exact dim3.2.2.1
+      · exact dim3.2.2.2
+    · rcases ha' with h|h|h|h <;> subst a
+      · exact dim4.1
+      · exact dim4.2.1
+      · exact dim4.2.2.1
+      · exact dim4.2.2.2
+  unfold check at H
+  have Hb := List.all_eq_true.mp H b (List.mem_range.mpr (by omega))
+  have Hc := List.all_eq_true.mp Hb c (List.mem_range.mpr (by omega))
+  have Hab := List.all_eq_true.mp Hc ab (List.mem_range.mpr (by omega))
+  have Hac := List.all_eq_true.mp Hab ac (List.mem_range.mpr (by omega))
+  have Hbc := List.all_eq_true.mp Hac bc (List.mem_range.mpr (by omega))
+  simp only [hD, Bool.not_true, Bool.false_eq_true, if_false] at Hbc
+  have Hz := List.all_eq_true.mp Hbc z0 (by cases z0 <;> simp)
+  have Hm := List.all_eq_true.mp Hz m (List.mem_range.mpr hm)
+  simpa [hF] using Hm
+
+#print axioms certificate
 #print axioms dim3
 #print axioms dim4
+def pack (p q r pq pr qr : Bool) : Nat :=
+  p.toNat + 2*q.toNat + 4*r.toNat + 8*pq.toNat + 16*pr.toNat + 32*qr.toNat
+
+theorem packing (p q r pq pr qr : Bool) :
+    let m:=pack p q r pq pr qr
+    bits m 0 = p ∧ bits m 1 = q ∧ bits m 2 = r ∧ bits m 3 = pq ∧
+    bits m 4 = pr ∧ bits m 5 = qr ∧ m < 64 := by
+  cases p <;> cases q <;> cases r <;> cases pq <;> cases pr <;> cases qr <;> decide
+
+#print axioms packing
 end CubicAbstract
 
