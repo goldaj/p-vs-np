@@ -1,0 +1,16 @@
+# A five-mask Pfaffian shore has odd-characteristic-invariant rank
+
+**Theorem.** Consider a normalized Pfaffian signature with zero cross-shore skew block, in any interleaving. If one shore's local support contains at most five masks, the rank of the normalized ordinary flattening depends only on the two local supports and is identical over every odd field. The other shore can have any finite width. In comparing fields, hold both supports fixed. The result does not concern nonzero cross blocks or coefficients whose reduction changes support.
+
+As in the [five-mask classification](FIVE_MASK_SHORE.md), every supported mask is the binary sum of edges from a surviving perfect matching. Unless the short shore has exactly a four-edge star, its supported binary span has dimension at most three: either there are at most three edges, or the absence of higher masks forces the four nonzero edges with a disjoint pair to form a 4-cycle. Thus the [H8 Walsh minor bound](PAIRING_RANK_THRESHOLD.md) settles the non-star cases.
+
+For a star, rotate the center to the first position and order the four leaves. Moving a selected wire across the origin of the cyclic order changes inversion parity by the selected opposite-shore weight, which is even; hence this rotation preserves the phase. Number the five gaps 0 through 4 in order (gap k is after k leaves). A single right wire in gap k gives a suffix of ones in coordinates k+1,…,4 for its phase against the four star edges. A right skew edge joining gaps i<j therefore produces the binary interval vector 1 on coordinates i+1,…,j and 0 elsewhere. A same-gap edge gives zero.
+
+Let G be the simple graph on the five gaps with an edge for each realized inter-gap edge type (at least one nonzero right skew entry). Empty gaps are isolated vertices. Every right graph edge gives a supported two-mode mask. Every other supported right mask has a perfect matching of graph edges, so its projected phase vector lies in the same binary edge span.
+
+Apply the invertible integer difference operation (v₁,v₂,v₃,v₄) ↦ (v₁,v₂−v₁,v₃−v₂,v₄−v₃) to the interval columns. This turns the edge i<j into reduced oriented incidence eᵢ₊₁−eⱼ₊₁ with coordinate 5 omitted. The incidence column rank over GF(2) is 5−c(G): a vector in its left kernel, extended by fixing coordinate 5 to zero, must be constant on each of the c(G) components with zero on the component containing 5.
+
+- **Connected G:** the four edge columns of a spanning tree have determinant ±1 (successively expand the incidence row of a leaf other than the deleted vertex). Choose the corresponding four supported right edge masks and the empty mask. Subtract the empty Walsh row from each other row and expand along the empty column; the resulting determinant is the interval determinant times (−2)⁴. These five columns force full rank five in every odd field.
+- **Disconnected G:** the pairing rank of the four star masks with the right support is at most 5−c(G)≤3. The same H8 minor theorem makes rank independent of odd characteristic.
+
+This supersedes the width limit of the [six-right-mode census](SIX_RIGHT_STAR.md), which remains a finite cross-check. The incidence claim was checked for all 1,024 five-gap graphs over GF(2), GF(3), GF(5), and GF(7); numbers by rank 0–4 are 1, 10, 55, 230, 728. No Lean check or new OpenGoat submission.
