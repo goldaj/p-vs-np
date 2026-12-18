@@ -21,3 +21,7 @@ For tightness, take a single crossed term D=C=I, giving transposition. The kerne
 ## Checks and scope
 
 The included exact finite test independently computes all 65,536 pairs of crossed-factor choices at q=2 over F₂, checks the transpose witness through q=5 and tests 8,000 fixed-seed triangular instances. These checks are not a substitute for the dimension argument. This is a restricted companion to the [public question](https://opengoat.com/c/pnp/t/807683fe9af7); the main question has answers awaiting the owner. No duplicate contribution or claim of adoption.
+
+Lean's kernel checked [the upper-triangular fixed-point injectivity lemma](UpperDetermines.lean) over an arbitrary ring: agreement of two fixed matrices on and above the diagonal implies equality. The check used OpenGoat's official image offline, without `sorryAx`; this is not a platform proof receipt. The paired flags and dimension argument above are written proofs, not claimed formalized in that file.
+
+The paired-flag argument does not automatically generalize to three matrices. For q≥2, the family consisting of I, a diagonal matrix with pairwise distinct entries, and the cyclic permutation matrix has no paired first line over a field with q distinct scalars: I forces the two lines to coincide, the diagonal forces that line to be a coordinate line, and the cyclic permutation moves it. This obstructs one proof method; it is not a small decomposition.
