@@ -37,4 +37,23 @@ theorem upperDetermines {K : Type*} [Ring K] {n s : Nat}
   exact fun i j => work (n - i.val) i j rfl
 
 #print axioms DotPencil.upperDetermines
+theorem upperInjective {K : Type*} [Ring K] {n s : Nat}
+    (D C : Fin s → Fin n → Fin n → K)
+    (X Y : Fin n → Fin n → K)
+    (htri : ∀ a i u, u < i → D a i u = 0)
+    (hX : ∀ i j, X i j =
+      ∑ a, ∑ u, ∑ v, D a i u * X v u * C a j v)
+    (hY : ∀ i j, Y i j =
+      ∑ a, ∑ u, ∑ v, D a i u * Y v u * C a j v)
+    (hupper : ∀ i j, i ≤ j → X i j = Y i j) :
+    X = Y := by
+  have hd := upperDetermines D C (fun i j => X i j - Y i j) htri
+    (by intro i j
+        simp only [mul_sub, sub_mul, Finset.sum_sub_distrib]
+        rw [← hX i j, ← hY i j])
+    (by intro i j h; simp [hupper i j h])
+  funext i j
+  exact sub_eq_zero.mp (hd i j)
+
+#print axioms DotPencil.upperInjective
 end DotPencil
