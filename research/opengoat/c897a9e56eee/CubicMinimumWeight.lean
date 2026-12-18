@@ -119,4 +119,103 @@ theorem predicted_count_band (a : Table 6) (h : bounded 6 3 a)
     have p := even_below_dimension 6 3 a h (by decide)
     omega
 #print axioms predicted_count_band
+def Table.constant (b : Bool) : (n : Nat) → Table n
+  | 0 => .leaf b
+  | n+1 => .fork (Table.constant b n) (Table.constant b n)
+@[simp] theorem zero_weight (n : Nat) : (Table.constant false n).weight = 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [Table.constant, Table.weight, ih]
+@[simp] theorem delta_self (a : Table n) : a.delta a = Table.constant false n := by
+  induction a with
+  | leaf a => cases a <;> rfl
+  | fork a b ha hb => simp [Table.delta, Table.constant, ha, hb]
+@[simp] theorem zero_delta (a : Table n) : (Table.constant false n).delta a = a := by
+  induction a with
+  | leaf a => cases a <;> rfl
+  | fork a b ha hb => simp [Table.delta, Table.constant, ha, hb]
+theorem delta_exchange (a b c d : Table n) :
+    (a.delta b).delta (c.delta d) = (a.delta c).delta (b.delta d) := by
+  induction a with
+  | leaf a =>
+    cases b with | leaf b =>
+    cases c with | leaf c =>
+    cases d with | leaf d =>
+    cases a <;> cases b <;> cases c <;> cases d <;> rfl
+  | fork a a' ha ha' =>
+    cases b with | fork b b' =>
+    cases c with | fork c c' =>
+    cases d with | fork d d' =>
+    simp [Table.delta, ha b c d, ha' b' c' d']
+theorem bounded_constant (b : Bool) (n k : Nat) : bounded n k (Table.constant b n) := by
+  induction n generalizing b k with
+  | zero => trivial
+  | succ n ih =>
+    cases k with
+    | zero => exact ⟨ih b 0, by simp⟩
+    | succ k =>
+      refine ⟨ih b (k+1), ?_⟩
+      rw [delta_self]
+      exact ih false k
+theorem bounded_delta (n k : Nat) (a b : Table n)
+    (ha : bounded n k a) (hb : bounded n k b) : bounded n k (a.delta b) := by
+  induction n generalizing k with
+  | zero =>
+    cases a with | leaf a =>
+    cases b with | leaf b =>
+    trivial
+  | succ n ih =>
+    cases a with | fork a c =>
+    cases b with | fork b d =>
+    cases k with
+    | zero =>
+      change bounded n 0 a ∧ (a.delta c).weight = 0 at ha
+      change bounded n 0 b ∧ (b.delta d).weight = 0 at hb
+      have ec := delta_zero a c ha.2
+      have ed := delta_zero b d hb.2
+      subst c
+      subst d
+      change bounded n 0 (a.delta b) ∧ ((a.delta b).delta (a.delta b)).weight = 0
+      exact ⟨ih 0 a b ha.1 hb.1, by simp⟩
+    | succ k =>
+      change bounded n (k+1) a ∧ bounded n k (a.delta c) at ha
+      change bounded n (k+1) b ∧ bounded n k (b.delta d) at hb
+      change bounded n (k+1) (a.delta b) ∧ bounded n k ((a.delta b).delta (c.delta d))
+      rw [delta_exchange]
+      exact ⟨ih (k+1) a b ha.1 hb.1, ih k (a.delta c) (b.delta d) ha.2 hb.2⟩
+
+/-- A squarefree product with at most k distinct selected coordinates. -/
+inductive Monomial : Nat → Nat → Type where
+  | unit : Monomial 0 k
+  | skip : Monomial n k → Monomial (n+1) k
+  | take : Monomial n k → Monomial (n+1) (k+1)
+def Monomial.eval : Monomial n k → Table n
+  | .unit => .leaf true
+  | .skip p => .fork p.eval p.eval
+  | .take (n := n) p => .fork (Table.constant false n) p.eval
+theorem Monomial.eval_bounded (p : Monomial n k) : bounded n k p.eval := by
+  induction p with
+  | unit => trivial
+  | @skip n k p ih =>
+    cases k with
+    | zero => exact ⟨ih, by simp⟩
+    | succ k =>
+      refine ⟨ih, ?_⟩
+      rw [delta_self]
+      exact bounded_constant false n k
+  | @take n k p ih =>
+    refine ⟨bounded_constant false n (k+1), ?_⟩
+    rw [zero_delta]
+    exact ih
+def evalPoly {n k : Nat} : List (Monomial n k) → Table n
+  | [] => Table.constant false n
+  | p :: ps => p.eval.delta (evalPoly ps)
+theorem evalPoly_bounded (ps : List (Monomial n k)) : bounded n k (evalPoly ps) := by
+  induction ps with
+  | nil => exact bounded_constant false n k
+  | cons p ps ih => exact bounded_delta n k p.eval (evalPoly ps) p.eval_bounded ih
+theorem degree_three_six_min (ps : List (Monomial 6 3)) (w : 0 < (evalPoly ps).weight) :
+    8 ≤ (evalPoly ps).weight :=
+  six_three _ (evalPoly_bounded ps) w
+#print axioms degree_three_six_min
 end CubicMinimumWeight
