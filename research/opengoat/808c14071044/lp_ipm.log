@@ -1,0 +1,7 @@
+{"iteration": 0, "constraints": 491, "objective_restricted": 13.400527663558067, "max_competitor": 2.2641453742980957, "candidate_ratio": 5.918580942582958}
+{"iteration": 1, "constraints": 747, "objective_restricted": 12.266362048463858, "max_competitor": 1.9679419994354248, "candidate_ratio": 6.233091245566641}
+{"iteration": 2, "constraints": 1003, "objective_restricted": 11.4356085408803, "max_competitor": 1.6473865509033203, "candidate_ratio": 6.941666808321187}
+{"iteration": 3, "constraints": 1259, "objective_restricted": 10.744979718207638, "max_competitor": 1.470590353012085, "candidate_ratio": 7.306575686559898}
+{"iteration": 4, "constraints": 1515, "objective_restricted": 10.253644763498004, "max_competitor": 1.432618260383606, "candidate_ratio": 7.15727632897296}
+{"iteration": 5, "constraints": 1771, "objective_restricted": 10.015104952334896, "max_competitor": 1.3090646266937256, "candidate_ratio": 7.650580993567763}
+{"iteration": 6, "constraints": 2027, "objective_restricted": 9.825458075901, "max_competitor": 1.220325231552124, "candidate_ratio": 8.051507763552559}
