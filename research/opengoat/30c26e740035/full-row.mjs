@@ -24,7 +24,6 @@ for(let p=0;p<25;p++){
  for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){
   const a=R[i],b=R[j],ab=B[a]|B[b];
   assert.ok(pc(ab)<=17);
-  if(p&&pc(ab)!==17)continue;
   for(let k=j+1;k<R.length;k++){
    const c=R[k],m=pc(ab|B[c]);if(!p)hloc[m]=(hloc[m]??0)+1;
    if(m!==24)continue;
