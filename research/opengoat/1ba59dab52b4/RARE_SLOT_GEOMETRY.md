@@ -1,4 +1,4 @@
-# Rare slots rule out deficit four and three of the four deficit-three margins
+# Rare slots rule out deficits three and four
 
 This extends [the integer margin reduction](ALL_AREA_45.md). It is about a cover by thirteen legal rectangles with a fixed 9×5 opening and all individual areas ≤45. For total area deficit δ, the duplicate incidence allowance is exactly 9−δ if the cover exists. An off-origin line has 19 retained nonincidences; a line through the deleted origin has 20. Every retained row has 24. Whole-tuple collisions count as duplicate incidences only after the first hit.
 
@@ -26,4 +26,15 @@ The eleven combined rows now imply s≤4: any five shared lines meet at least 15
 
 The mixture has two triangle slots (3×15), three 5×9, five 9×5, two 4×11, and one 11×4. There are six distinct triangle rows, each above exact load, and only six duplicates. Thus each triangle row has load exactly 25 and uses two width-5 slots besides its triangle; it cannot touch any 4×11 or 11×4 slot. Every other row has exact load 24. On a row of a width-11 slot, a second width-11 is impossible (would leave two unfilled) and width 11 alone with widths five/nine cannot attain 24; the width-four slot must also occur, together with a width-nine. All four points of each width-11 slot therefore lie in the width-four slot's row shore. They would need to avoid 11+4 distinct lines (no row duplicates are allowed), impossible: any four points meet at least 18 lines and avoid at most 12. Thus the x=2 profile cannot cover.
 
-Only the deficit-three mixture with **one** 3×15, four 5×9, five 9×5, two 4×11 and one 11×4 remains among the exact degree margins for δ≤4. Higher deficits have not been exhausted. These are geometric counting arguments; the earlier Lean helper does not certify these claims.
+
+## The remaining deficit-three mixture (x=1) is also impossible
+
+The last profile has one triangle slot (3×15), four 5×9, five 9×5, two 4×11 boxes A and B, and one 11×4 box T. The eight row memberships of A and B count with multiplicity. For a row outside T, let b be the number of these memberships; if it is not a triangle row, its excess is at least b: without T, a width 11 alone with widths five/nine reaches ≥25, and two width 11 require another width at least five (≥27). If it is a triangle row, excess is at least 1+b (with one such width its load already reaches 26). For a triangle row inside T, the load starts at 19 and cannot be exact by the complementary-column test at deficit three, so the first attainable load is ≥28 if it has no width-11 slot, and ≥30 if it does. Thus the global six-duplicate budget pays for three triangle rows and each width-11 row membership outside T. At least five width-11 memberships must be inside T.
+
+For either A or B, four shared rows with T would force at least three shared columns: four points avoid at most twelve lines, and the two column counts add to 15. That already costs at least 12 duplicate incidences. So each shares at most three rows with T, and at least one shares exactly three. Call that box A and its three shared points R.
+
+If A and T share even one column, each point of R incurs one duplicate. This is additional to the earlier charge at these rows, since none of them is outside T, and any of them that is also a triangle row has at least four excess, enough for both charges. Now the earlier charge is at least 3+(8−6)=5, and these three extra duplicates exceed the budget.
+
+Thus A and T have disjoint column sets. Together their 15 lines avoid R, so R is noncollinear and they exhaust all lines avoiding R. For A's fourth point p, at most three of its six lines meet R, leaving at least three that avoid R. All of these must belong to T (they cannot belong to A, which contains p). This makes three of T's lines concurrent. Four lines with a concurrent triple have at most five *distinct-pair intersection savings* in their united point count: the concurrent point saves two, not three, and other pairs can save at most three. Hence their union has at least 20−5=15 points, allowing at most ten off-line points, incompatible with the 11 rows of T. The final profile is impossible.
+
+Together with [the deficit-zero, one, and two result](ALL_AREA_45.md), every total deficit through four is excluded. Deficits five through nine are still open here. These are analytic geometric arguments; the earlier Lean helper only covers duplicate-incidence arithmetic.
