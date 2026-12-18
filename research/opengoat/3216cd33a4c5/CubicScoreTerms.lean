@@ -1,3 +1,7 @@
+import CubicBlocks
+import CubicQuotientCard
+import CubicXorCount
+
 namespace CubicScoreTerms
 open CubicBlocks
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
