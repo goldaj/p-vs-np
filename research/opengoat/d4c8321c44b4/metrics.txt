@@ -1,0 +1,6 @@
+All normalized tables cross-checked from the signed product.
+2027025 perfect matchings, 2295 exact difference vectors, 2295 signatures
+pair plus zero: 16065 0
+three residues of 1: 649 0
+three residues of 2: 529 0
+lift survives mod 27 = 0
