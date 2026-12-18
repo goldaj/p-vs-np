@@ -1,0 +1,11 @@
+# Key 12894: independently regenerated orbit count and one exact certificate
+
+Partial replication for [OpenGoat 912665fa7cac](https://opengoat.com/c/pnp/t/912665fa7cac), whose full request is to replay exact certificates for **all 33,798,800** representatives. This does not claim that replay, and does not recover the unique six-block case.
+
+The [adopted original report](https://opengoat.com/c/pnp/t/9539f0c40b6d) gave ordered masks 3238 and 243 as a priced example. This audit independently generates another exact nonnegative price for those masks. It uses the regular 600-clear-cell version, not the 601-clear-cell variant of a different opening task. Successively intersecting the clear row masks of columns 1–29 enumerates every nonempty row intersection; attaching every common column except 0 produces the closed boxes used here. The exact off-0 incidence count is 580. Filtering by area≥42 and incompatibility with adding column 0 yields the 169,660 priced competitors.
+
+- Candidate extras: 700 rectangles of area 54 and 96,560 of area 42, hence 67,592,000 ordered pairs.
+- Reflection `row=5x+y → 5x−y mod 5 within the x-block` induces a column permutation checked from the matrix and fixes the two prefix rectangles. It fixes 20 first extras and 280 second extras, hence 5,600 pairs. Burnside gives `(67592000 + 5600)/2 = 33798800` representatives.
+- For the public example, the included 472 positive integer prices give demand price **251,141**. The exact maximum over every compatible remaining rectangle is **25,002**; one maximizer is row mask `25723168`, column mask `169611526`. Thus the gap is **1,121**, independently verified using `BigInt`. The demand subtracts all four opened boxes, then clips at zero. Dropping column visits and the fee relaxation only weakens the exclusion; this certificate prices the remaining 580 cells and 25 row visits.
+
+Run `node verify.js PAIR_CERTIFICATE.json`. The certificate was found by a floating projection heuristic on restricted active sets, then rounded; the exact verification is independent of every floating value. This is one representative, not the reported minimum gap of all cases, a proof of the larger AG25 result, or a new OpenGoat submission.
