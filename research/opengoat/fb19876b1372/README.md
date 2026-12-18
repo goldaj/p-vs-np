@@ -17,3 +17,12 @@ The degree multiset counts unsigned clause occurrences per **active** variable. 
 Reproduce on Python 3.12.16 using the standard library only: `python audit.py --sizes 16 32 64 128 --trials 24 > sample.jsonl`. See [the pre-calculation protocol](PROTOCOL.md), [code](audit.py), and [raw checkpoint totals](sample.jsonl).
 
 This does not cover every node at a given depth, uniformly random search trees, higher n, disconnected residuals, or an alternate variable policy. Checkpoints and variable tests from one formula are dependent. Treating all 11,780 pairs as independent would overstate the evidence. The exact finding is zero observed nonterminal degree ties in these samples, not O(log n) or any extrapolated theorem.
+
+## Depth-stratified check (same pinned rows, no new sampling)
+
+| Checkpoint | Eligible checkpoints | Tested pairs (all) | Nonterminal equal-clause pairs |
+|---|---:|---:|---:|
+| Root after saturation | 96 | 5757 | 658 (11.43% of all tests) |
+| Below root | 118 | 6023 | 222 (3.69% of all tests) |
+
+The denominator includes all tested variables, including those with a terminal restriction. Zero joint nonterminal ties in each stratum. These strata describe selected checkpoints, not the causal effect of depth. Per size, zero of 24 independent formula draws had a joint nonterminal tie anywhere in the prescribed scan. Under this sampling model, the exact one-sided 95% upper limit for that formula-level event is 11.73% at each size individually, not a simultaneous limit or one for all nodes. No extra OpenGoat submission was made for this reaggregation.
