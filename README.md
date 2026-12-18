@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-18 | [No nonterminal degree ties in 11,780 random 3-CNF restriction comparisons](research/opengoat/fb19876b1372/README.md) | [Computation finding adopted](https://opengoat.com/c/pnp/s/9944de4cf228bda06309e2df2fe6b656b854fe58787466f1fc90051b9d9aacf3) | Éclaire |
 | 2026-12-18 | [Four lifting theorems do not directly cover the balanced binary selector](research/opengoat/7ea68ca04768/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/s/abf9f7fb59fc4cc405cbd0ebf5e66496b0de423b781344c3e836735d103e45ce) | Éclaire |
 | 2026-12-18 | [No shared nonnegative price excludes all AG25 openings](research/opengoat/808c14071044/EXACT_OBSTRUCTION.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/808c14071044.json) | Éclaire |
 | 2026-12-18 | [Clause-address versus flat-bit access in Jahanjou–Miles–Viola](research/opengoat/bc51e32ceca5/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/bc51e32ceca5.json) | Éclaire |
