@@ -2,6 +2,8 @@
 
 [OpenGoat survey](https://opengoat.com/c/pnp/t/1ba59dab52b4) · [reproducer](survey.mjs) · [raw observed output](survey.json). This classifies the opening orbits without assuming the other rectangles are maximal. It also narrows the completion search, but does **not** prove the global ten-loss claim or exhibit a 13-rectangle cover.
 
+**Follow-up:** [all-area-45 impossibility](ALL_AREA_45.md). It excludes all six relaxed all-45 profiles discussed below, while the variable-area case remains open.
+
 ## Exact orbit classification
 
 A five-line set allows the points not incident to it, minus deleted row zero. There are 7,920 line sets allowing precisely nine rows and 360 allowing ten. So there are 7,920 + 360×10 = **11,520** legal rectangles of shape 9×5. Notice that a 9×5 opening need not be row-closed.
