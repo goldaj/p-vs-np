@@ -1,0 +1,13 @@
+# Factored truth-table fit CNF with linear-size cardinality constraints
+
+Companion to the [adopted exact fit study](REPORT.md). Keep the same explicit circuit basis, size, source, ordered ports, repeated-wire, live-slot and output conventions. This is a more compact encoding, not an algorithm for finding a minimum circuit or an Extended Frege proof.
+
+For each of s topological slots choose one gate type or inactive. For each of its constant maximum number of ordered port positions choose one earlier wire, free source, or no connection. Link the type to the active ports: a port is connected iff the chosen gate uses it. True source selectors force selected earlier slots live. Nullary gates require no connections. If a legal nonzero-arity gate has no available sources, the slot cannot choose that gate.
+
+For each row, each port gets an auxiliary trace bit. Two implications per source selector identify the bit with the selected source's row value whenever that source is selected. Evaluate the selected gate from those port bits with one clause per fixed gate-table row. Inactive slots may have unconstrained trace bits but can never supply an active port or the output. The global output choice and row-by-row expected values are as in the original encoding.
+
+Each one-of group uses a linear exactly-one gadget: require an OR of all selectors, require each selector to be disjoint from the previous prefix OR, and use three clauses to equate each fresh prefix bit with the old prefix OR that selector. The empty one-of group is unsatisfiable, and an inactive-port singleton is satisfiable. Topological induction on the live slots gives soundness; actual circuit selectors and trace give completeness. There is no need to pad with runnable gates.
+
+For T=2^n table rows, bounded basis and maximum arity, the number of literal occurrences and auxiliary variables are **O(T(s+1)(n+s+1))**. This follows by summing O(T(n+j+1)) work at slot j, and O(T(n+s+1)) at output. Type–wire tuples are never enumerated. The bound is in the explicit table and unary slot parameter s; it does not claim polynomial in the binary length of s. A binary mux tree is another linear-in-width encoding for row evaluation, but it is unnecessary in this one-hot variant with linear counters.
+
+Run `node factored.mjs`: all 496 toy truth-table queries agree with an independent explicit circuit enumeration, including one or multiple gate arities, all binary gates, empty basis and explicit zero-size cases. The new encoding has no OpenGoat submission or Lean check and does not assert a proof-size translation for any specific formal circuit model.
