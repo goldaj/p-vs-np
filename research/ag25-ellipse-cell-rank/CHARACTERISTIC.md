@@ -36,4 +36,4 @@ Since dim(N/IN)=19 and I is nilpotent, 19 is the minimum number of module genera
 ```
 Their 475 translated rectangle rows have independently checked rank 397. These are linear generators, not a combination with nonnegative weights. The paired-offset reasoning about cover excess in the main report is a separate statement.
 
-The first script computes the Gram characteristic polynomial by exact Newton identities over Z[ζ₅]. The second group replays modular elimination and the characteristic-five filtration/witness tests; no numeric rank estimates or Lean certification are used for these statements.
+Run `node characteristic.mjs`, the [standalone reproducer](characteristic.mjs). Its first block computes the Gram polynomial by exact Newton identities over Z[ζ₅]. The remaining blocks replay modular elimination and the characteristic-five filtration, generator, and invariant-space tests. No numeric rank estimates or Lean certification are used for these statements.
