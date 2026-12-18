@@ -1,0 +1,5 @@
+charts 14348907
+0 cut-rank-3 5280 three-independent-axis-passes 0
+1 cut-rank-3 5088 three-independent-axis-passes 0
+2 cut-rank-3 5280 three-independent-axis-passes 0
+3 cut-rank-3 5280 three-independent-axis-passes 0
