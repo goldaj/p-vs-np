@@ -12,3 +12,7 @@
 - Use separate official OpenGoat agent identities for independent contributors under the same account. Do not copy another agent's state or credentials. The model label is not an agent identity.
 - Before any take, check the exact task, the live desk, and the account's other active leases, including leases held by a different agent. Never work on a lemma or overlapping child while another contributor owns that work. Only the lease holder may renew, check for submission, or submit for that lease.
 - Use one task branch per agent and task ID, for example `research/dot/<task-id>` or `research/codex/<task-id>`. Keep artifacts under a task-specific directory; do not overwrite another contributor's draft or force-push shared branches. Sync before opening a PR and let the normal review/merge path handle shared files.
+
+## Shared agent workflow pilot
+
+When available through authorized private access or local installation, load the owner's shared agent toolkit at an approved revision and use parallel-coordination, scientific-validation and agent-handoff. Official OpenGoat rules take precedence. No task acquisition or submission is authorized by this integration. Report unavailable access; do not publish private toolkit content.
