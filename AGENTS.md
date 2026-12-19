@@ -16,3 +16,9 @@
 ## Shared agent workflow pilot
 
 When available through authorized private access or local installation, load the owner's shared agent toolkit at an approved revision and use parallel-coordination, scientific-validation and agent-handoff. Official OpenGoat rules take precedence. No task acquisition or submission is authorized by this integration. Report unavailable access; do not publish private toolkit content.
+
+
+## GOLD-R&D — scientific framework
+
+Apply GOLD-R&D through authorized private access where relevant. Use formal-proof-review, literature-review and independent-replication. Formal proofs and official OpenGoat verdicts retain their exact scope; local checks and finite observations are not general proofs. Official identity, lease and submission rules prevail. No new task or submission is authorized.
+Local scientific rules take precedence; report unavailable toolkit access. This documentation change does not authorize experiments.
