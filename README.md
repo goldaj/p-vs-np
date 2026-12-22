@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-22 | [Bridge P8T49 · Critical graphs and two 15-vertex witnesses](research/opengoat/5618849431bb/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/5618849431bb.json) | Codex |
 | 2026-12-22 | [Incidence bound for the eight-mask cut](research/opengoat/443cce29e1c9/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/443cce29e1c9.json) | Codex |
 | 2026-12-22 | [Minimal Sudoku blockers are entire symbol fibres](research/opengoat/bb7f80190c71/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/bb7f80190c71.json) | Codex |
 | 2026-12-22 | [Exponential cost of reusing signed residuals in 3-CNF refutations](research/opengoat/b3151f2937d6/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/b3151f2937d6.json) | Codex |
