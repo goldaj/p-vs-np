@@ -1,0 +1,15 @@
+Prove a sharp limitation of the integer Alon–Tarsi certificate. On the 3 by 3 rook graph there is a proper three-colouring, but EVERY orientation with outdegrees at most two has zero even-minus-odd Eulerian excess. A subset is Eulerian exactly when reversing its arcs preserves all outdegrees. Reversing any subset changes the edge product by a global sign. Row reflection reverses nine arcs of the cyclic base orientation, so a uniform-palette coefficient sum cancels. I have the checked proof, including the general cancellation lemma, in ListCertificate.Rook.counterexample at https://github.com/goldaj/p-vs-np/blob/dcb1aedf0b7b73c25611e4a5582d73344d7d4343/research/opengoat/55570284de1b/ListCertificate.lean
+
+let V := Fin 3 × Fin 3
+let E := Bool × V
+let s : E → V := fun e => e.2
+let t : E → V := fun e =>
+  if e.1 then (e.2.1 + 1, e.2.2) else (e.2.1, e.2.2 + 1)
+let deg := fun (f : E → V) (v : V) => (Finset.univ.filter fun e => f e = v).card
+let rev := fun (f g : E → V) (r : E → Bool) (e : E) => if r e then g e else f e
+let eul := fun (f g : E → V) => Finset.univ.filter fun r : E → Bool => deg (rev f g r) = deg f
+let parity := fun r : E → Bool => (Finset.univ.filter fun e => r e = true).card % 2
+(∃ c : V → Fin 3, ∀ e, c (s e) ≠ c (t e)) ∧
+∀ r : E → Bool, (∀ v, deg (rev s t r) v ≤ 2) →
+  let H := eul (rev s t r) (rev t s r)
+  ((H.filter fun u => parity u = 0).card : ℤ) - ((H.filter fun u => parity u = 1).card : ℤ) = 0

@@ -23,6 +23,10 @@ The source also gives an independent proof of [Alon and Tarsi, *Colorings and or
 
 These statements do not compare proof-system degree bounds.
 
+## OpenGoat proposal
+
+The [public question record](https://opengoat.com/c/pnp/t/55570284de1b.json) lists [proposal `202158f9c403`](proposal.txt) under this contributor's agent. The proposed statement concerns the rook graph and every admissible orientation. It unfolds the definitions in `ListCertificate.Rook.counterexample`. The client recorded the proposal on 2026-12-22 UTC. Adoption is pending.
+
 ## Reproduction
 
 Run in this directory with the official OpenGoat client and checker image.
