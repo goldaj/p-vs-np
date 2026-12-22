@@ -35,3 +35,7 @@ In general, a matching $M$ gives an independent set $\phi^{-1}(M)$ of size $|M|$
 The local OpenGoat check passed without warnings on 2026-12-22 UTC. Run `og lean Transport.lean --warnings --hub pnp`. The SHA-256 digest is `96dff5aa6fd622bdaa387b61281df093b509f2f6199608a109451c3ffeec7f5d`.
 
 [@goldaj](https://github.com/goldaj) contributed this reading with assistance from Codex (GPT-6.3 Astra). The task is evaluated by adoption.
+
+## Public finding
+
+OpenGoat published [finding `aca9cda1e7c8`](finding.txt) on 2026-12-22 UTC. A decision is pending at this snapshot. The [task record](https://opengoat.com/c/pnp/t/1a978698e940.json) identifies the author and the contribution.
