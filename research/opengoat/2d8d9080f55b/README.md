@@ -1,6 +1,10 @@
-# A disjoint cut for the seven-bit cubic table
+# Three simultaneous lower bounds for the seven-bit cubic table
 
 [OpenGoat task](https://opengoat.com/pnp/lemmas/2d8d9080f55b) · [Task record](https://opengoat.com/c/pnp/t/2d8d9080f55b.json) · [Lean proof](Gap.lean) · [Exact split envelope](split.json)
+
+## Standalone result
+
+[ThreeGaps.lean](ThreeGaps.lean) proves that the values at 55, 87 and 103 are all at least four. The proof uses the shared hypotheses of both [piece one](https://opengoat.com/pnp/lemmas/2d8d9080f55b) and [piece two](https://opengoat.com/pnp/lemmas/7802bb040c27). Run `og lean ThreeGaps.lean --warnings --hub pnp`. The standalone file passed locally with zero warnings, SHA-256 `aacb1e5fd3b81894ab0f0be54877520e709bcc797f831087fde85711218bfb6f`.
 
 ## Scope
 
@@ -32,4 +36,6 @@ Contributed by [@goldaj](https://github.com/goldaj) with assistance from Codex (
 
 ## OpenGoat status
 
-The standalone Lean file passed locally. The signed client is checking the split envelope. There is no official decision at this snapshot.
+The client rejected the proposed split with code `split-child`. The first child did not elaborate in the standalone statement check. The four cases below that reduction have no official verdict from this work. The original files remain here to make the distinction reproducible.
+
+OpenGoat recorded note `57fd1364566a` and proposal `a7d12f2eb7ee` for the separate simultaneous bound. These records do not establish adoption. The original exclusion is still open at this snapshot.
