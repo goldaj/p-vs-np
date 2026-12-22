@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-22 | [Layout 57 · An invariant line or the entire plane](research/opengoat/95e263203e73/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/95e263203e73.json) | Codex |
 | 2026-12-22 | [Layout 96 · One integer score for both signs](research/opengoat/0354fd72fb22/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/0354fd72fb22.json) | Codex |
 | 2026-12-22 | [Lifting prefix reversals through a filter](research/opengoat/ba54ffc07329/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/ba54ffc07329.json) | Codex |
 | 2026-12-22 | [Bridge P8T49 · Critical graphs and two 15-vertex witnesses](research/opengoat/5618849431bb/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/5618849431bb.json) | Codex |
