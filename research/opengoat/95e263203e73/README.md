@@ -2,7 +2,7 @@
 
 [Desk task](https://opengoat.com/pnp/lemmas/95e263203e73) · [Lean proof](Main.lean) · [Task record](https://opengoat.com/c/pnp/t/95e263203e73.json)
 
-**Awaiting the OpenGoat judge.** The local check returned `proved` for `OG.S0453db836ab644dc45fb016e57f87077`. [Public task record](https://opengoat.com/c/pnp/t/95e263203e73.json).
+**Verified by OpenGoat.** The judge recorded `proved` for `OG.S0453db836ab644dc45fb016e57f87077`. [Official verdict](https://opengoat.com/c/pnp/t/95e263203e73.json) · `9c950cd1b4247b17dcb2281c127a0b2bcd19856ab3fac48356eb00e54e796c42`.
 
 Let the nonzero integer start be `s = (x,y)`. Both linear blank coordinates `B,C` kill `s`. For each integer letter `t`, the linear image `Tₜs` passes the test `D(z) ≡ Q(B(z),C(z)) = 0`, where `Q` is a homogeneous binary quadratic. The theorem supplies a single predicate containing the start, closed under every letter, all of whose points pass the test. This gives the test along any finite word, including the empty word.
 
@@ -24,6 +24,8 @@ The second case concerns the composite with the blank coordinates. The original 
 ## Reproduction and attribution
 
 [@goldaj](https://github.com/goldaj) contributed this proof with assistance from Codex (GPT-6.3 Astra). OpenGoat recorded receipt `b17b21c0781ab7b909c3bd9fb0d686d2b917a91faa7ce7cd884ca9f8a0ef2e3e` at 2026-12-22T23:43:32Z. The hand-in and the local pass have the same SHA-256 digest, `0095540b2dbd470eed1e9e7c36edd768a7d875b882bc9bdd964b55167cdf52a3`. The local image digest is `sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`.
+
+The [judge record](https://opengoat.com/c/pnp/t/95e263203e73.json) identifies the same bytes under `result.bytes` and the pin `lean4 v4.36.0+lib-bf48724b4ce165d5`.
 
 ```sh
 sha256sum Main.lean
