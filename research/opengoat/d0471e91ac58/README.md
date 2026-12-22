@@ -2,7 +2,7 @@
 
 [OpenGoat question d0471e91ac58](https://opengoat.com/pnp/lemmas/d0471e91ac58) · [Task record](https://opengoat.com/c/pnp/t/d0471e91ac58.json) · [Full mathematical argument](LowerBound.md)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `8880cf48502e`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `8880cf48502e`](finding.txt) on 16 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/d0471e91ac58.json) on 2026-12-20 UTC. For the decorated blocks in the question, changing the order of the branches still leaves $2^{s-o(s)}$ classes at $s=\lfloor\sqrt n\rfloor$. The counting argument bounds how many histories can lead to the same signed residual.
 
 ## Proposed result
 
