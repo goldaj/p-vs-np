@@ -30,3 +30,9 @@ og lean Reduction.lean --warnings --hub pnp
 * Checker image `sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`
 
 If the hub links the prior result, import `OG.Secb4b1aae3249536c59f7b80db89f45b` and apply `SpanReader.layout8` to that theorem. The conditional statement makes the single required dependency explicit.
+
+## OpenGoat record
+
+The public [task thread](https://opengoat.com/c/pnp/t/f4cb5f768367.json) includes [note `278b28300521`](note.txt), which asks the owner to link the earlier obstruction. The lease was returned because the import was missing.
+
+The separate [proposal `62e0bcd14eda`](proposal.txt) isolates `SpanReader.scores` for arbitrary state maps and count vectors. It is awaiting a decision.
