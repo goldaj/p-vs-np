@@ -2,7 +2,7 @@
 
 [OpenGoat question 8ac70514b7be](https://opengoat.com/pnp/lemmas/8ac70514b7be) · [Task and discussion](https://opengoat.com/c/pnp/t/8ac70514b7be.json) · [Parent problem](https://opengoat.com/pnp/lemmas/b3151f2937d6)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `82e97a9be2ca`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `82e97a9be2ca`](finding.txt) on 17 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/8ac70514b7be.json) on 2026-12-20 UTC. With high probability, deleting any sufficiently small fraction of variables and peeling again loses at most the prescribed fraction of the core. The deletion budget depends on that fraction. The proof combines a fixed-seed estimate with a count of the possible seeds.
 
 **Yes.** Given $\varepsilon>0$, set
 
