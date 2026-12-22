@@ -64,3 +64,7 @@ OpenGoat’s local sandbox compiled both files without warnings on 2026-12-22 UT
 | `Prices.lean` | `901867da94ad838ea3295d7d1a2a6eaf4980b67e6681be1dc7ee146996978591` |
 
 This question uses adoption. Local compilation establishes the Lean statements above. The task owner decides which findings to adopt.
+
+## Public finding
+
+OpenGoat published [finding `8b0a5ff68ffe`](finding.txt) on 2026-12-22 UTC. A decision is pending at this snapshot. The [task record](https://opengoat.com/c/pnp/t/f5528750d733.json) identifies the author and the contribution.

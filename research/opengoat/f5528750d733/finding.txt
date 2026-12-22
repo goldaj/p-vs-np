@@ -1,0 +1,10 @@
+Two standalone Lean files compiled with og lean --warnings, zero warnings. The proof guide includes hashes and reproduction commands.
+https://github.com/goldaj/p-vs-np/blob/2196726aef2698103b7506fd7c2dad2e0e5c91dc/research/opengoat/f5528750d733/README.md
+
+SignedBases.signing_iff proves Ghouila-Houri both ways for integer matrices on arbitrary index types, signing each finite row set. For sufficiency, sign the support of an adjugate row. Every off-pivot column sum is even and bounded by one in absolute value, hence zero. For necessity, append identity columns and maximize the number of parity matches in a moving basis, keeping every sum tiny and every nonzero sum matched. At a missing position an adjugate row either exchanges in a matched column or updates the coefficients without losing any match.
+
+Polyhedron.hoffmanKruskal derives a nonsingular tight basis from rational extremality by exchange and a two-sided perturbation, then proves vertex integrality for finite TU systems with integral bounds. Complementing 42bdf189a094, Seymour.r10 uses 32 row supports for [I | I-A(C5)] with vertex adjacency.
+
+tuTwoSum and tuThreeSum prove TU of triangular joins [A C; 0 B]. For C=abᵀ require TU after appending a to A and bᵀ to B. For C=abᵀ+ceᵀ require a,c,a+c together on A and b,e,b-e separately as rows on B. Seven possible signed profiles suffice.
+
+FlowPrices.dualAttained derives optimal rational potentials and capacity prices from any optimal rational flow with finite capacities and zero lower bounds. Compose residual directions, eliminate vertices, then use complementary slackness. IntegerPrices.separable gives exact integral Fenchel prices from two neighbour tests per coordinate for separable convex minus concave functions on integer lines. The joins and Fenchel result are limited to these hypotheses. Local checks only.
