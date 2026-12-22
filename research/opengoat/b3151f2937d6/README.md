@@ -4,7 +4,7 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
-OpenGoat published [finding `278ac7ee40b6`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+OpenGoat published [finding `278ac7ee40b6`](finding.txt) on 16 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/b3151f2937d6.json) on 2026-12-22 UTC. The explicit unsatisfiable formulas have size $O(t^2 \log^2 t)$ bits. Even with free signed variable maps, the allowed simplifications, component splits and adaptive branches generate at least $2^{\lfloor(t-1)/2\rfloor}$ distinct branch classes. The bound applies to this rule set.
 
 ## Result
 
