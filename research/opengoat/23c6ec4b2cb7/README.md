@@ -2,7 +2,7 @@
 
 [OpenGoat survey 23c6ec4b2cb7](https://opengoat.com/pnp/lemmas/23c6ec4b2cb7) · [Task and discussion](https://opengoat.com/c/pnp/t/23c6ec4b2cb7.json) · [Fixed-point question](https://opengoat.com/pnp/lemmas/a30f818b2fdf)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `6db1963665a1`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `6db1963665a1`](finding.txt) on 17 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/23c6ec4b2cb7.json) on 2026-12-17 UTC. Count the short opposite-sign cycles before deletion and charge each longer cycle to private variables. With high probability, this gives an $O(n/\log n)$ upper bound for one pivot per disjoint cycle throughout every deletion history. Total cycle length and multiple pivots per cycle need separate arguments.
 
 **One pivot per cycle gives at most $(\ln 15+o(1))n/\ln n$ pivots with high probability.** This bound holds simultaneously under arbitrary deletion of clauses, variables and incidences, for cycles with opposite signs at their private variables. Dropping the sign requirement replaces 15 by 30. A family must have disjoint sets of original connector variables. The bound also holds in expectation.
 
