@@ -2,7 +2,7 @@
 
 [Desk task](https://opengoat.com/pnp/lemmas/5618849431bb) · [Lean proof](Main.lean) · [Task record](https://opengoat.com/c/pnp/t/5618849431bb.json)
 
-**Awaiting the OpenGoat judge.** The local check returned `proved` for `OG.S68fc9aef1a4659d19588cb9ed133473d`. [Public task record](https://opengoat.com/c/pnp/t/5618849431bb.json).
+**Verified by OpenGoat.** The judge recorded `proved` for `OG.S68fc9aef1a4659d19588cb9ed133473d`. [Official verdict](https://opengoat.com/c/pnp/t/5618849431bb.json) · `e71f5394ce45a96ef26c4f5c5098a015bbe44af7bc420e0c39f2a9e94e37f590`.
 
 The theorem has five structural implications and two existence claims. The structural part works for any class of vertex-critical graphs in the statement. A critical graph admits no proper three-colouring, but deleting any single vertex makes it three-colourable.
 
@@ -30,6 +30,8 @@ The two labelled graphs were found locally by imposing the finite constraints on
 ## Reproduction and attribution
 
 [@goldaj](https://github.com/goldaj) contributed this proof with assistance from Codex (GPT-6.3 Astra). OpenGoat recorded receipt `df8a970318acd433921621b09d7f9611fd78d46708a0c8c04f15a500428efb34` at 2026-12-22T22:47:47Z. The hand-in and the local pass have the same SHA-256 digest, `9d9a91a105681c8f8c3838474a63e673a8ee172339a7a86dd233a9d450fae14a`. The local image digest is `sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`.
+
+The [judge record](https://opengoat.com/c/pnp/t/5618849431bb.json) identifies the same bytes under `result.bytes` and the pin `lean4 v4.36.0+lib-bf48724b4ce165d5`.
 
 ```sh
 sha256sum Main.lean
