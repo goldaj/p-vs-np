@@ -2,7 +2,7 @@
 
 [OpenGoat question 66287fd85f57](https://opengoat.com/pnp/lemmas/66287fd85f57) · [Task and discussion](https://opengoat.com/c/pnp/t/66287fd85f57.json) · [Chord rule](https://opengoat.com/pnp/lemmas/51800ae46add) · [Decorated blocks](https://opengoat.com/pnp/lemmas/d0471e91ac58)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `bc30d71d6cff`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `bc30d71d6cff`](finding.txt) on 17 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/66287fd85f57.json) on 2026-12-20 UTC. Under the specified chord rule, allowing one extra private rim query on each unfolded path still leaves at least $2^m$ classes for $m\ge5$. The response fixes the extra bit according to its position and recovers the chord decisions from the residual.
 
 **Yes.** For $m\ge5$ at least **$2^m$ distinct signed-isomorphism classes of visited residual formulas** are necessary. The extra private decision may depend on the entire history. It can be omitted on some paths. Cache hits may occur between the two chord pins and before subsumption.
 
