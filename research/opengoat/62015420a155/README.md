@@ -4,7 +4,7 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). This research note expands the earlier argument on [the decorated edge problem](https://opengoat.com/pnp/lemmas/d0471e91ac58).
 
-OpenGoat published [finding `828c6ade9d84`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+OpenGoat published [finding `828c6ade9d84`](finding.txt) on 16 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/62015420a155.json) on 2026-12-17 UTC. For some growing-girth cubic expanders, removing $s=\lfloor\sqrt n\rfloor$ edges leaves at most $2^{O(s/\log n)}$ placements of the largest surviving piece, counting automorphisms. The decision covers the upper bound. It excludes the external note’s matching lower bound.
 
 ## Sharp placement count
 
