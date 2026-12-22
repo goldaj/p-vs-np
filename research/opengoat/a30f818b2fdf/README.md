@@ -2,7 +2,7 @@
 
 [OpenGoat question a30f818b2fdf](https://opengoat.com/pnp/lemmas/a30f818b2fdf) · [Task and discussion](https://opengoat.com/c/pnp/t/a30f818b2fdf.json) · [Parent problem](https://opengoat.com/pnp/lemmas/b3151f2937d6)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `2ed47d39b864`](finding.txt) on 17 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `2ed47d39b864`](finding.txt) on 17 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/a30f818b2fdf.json) on 2026-12-20 UTC. The maximum total length of a disjoint family of the specified loose cycles has an exponentially decaying upper tail. This covers the full pure core, including its giant component. The cycle definition and its private-variable restriction matter.
 
 **No.** Let $K$ be the maximum total length of a disjoint family of loose cycles in the pure-literal fixed point of the random formula. For some absolute $C,c>0$ and all sufficiently large $n$,
 
