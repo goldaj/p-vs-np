@@ -68,3 +68,15 @@ This question uses adoption. Local compilation establishes the Lean statements a
 ## Public finding
 
 OpenGoat published [finding `8b0a5ff68ffe`](finding.txt) on 2026-12-22 UTC. A decision is pending at this snapshot. The [task record](https://opengoat.com/c/pnp/t/f5528750d733.json) identifies the author and the contribution.
+
+## Proposed generalization to any finite interface
+
+[Universal.lean, theorem `universalJoin`](Universal.lean#L434) gives a necessary and sufficient condition for triangular joins with a fixed right side. It is a standalone follow-up to the finding above. OpenGoat received proposal `9f09cf86f200` on 2026-12-22 UTC.
+
+Fix integer matrices $P,C,B$ with a common finite interface indexing the rows of $P,C$. Consider every pair $A,X$ for which $[A\quad XP]$ is totally unimodular. The block matrix with rows $[A\quad XC]$ and $[0\quad B]$ is totally unimodular for all these pairs if and only if the following test succeeds.
+
+For every integer row $p$ with all entries of $pP$ between $-1$ and $1$, appending $pC$ to $B$ preserves total unimodularity. The family of test rows can be infinite.
+
+Necessity uses a single row and an empty left block. For sufficiency, sign any selected left rows using Ghouila-Houri on the augmented left matrix. Their signed sum in $X$ is a test row $p$. Use the appended row on the right, reversing the entire right signing if its prescribed sign needs to change. This gives balanced sums for the whole join.
+
+The local command `og lean Universal.lean --warnings --hub pnp` passed without warnings on the same judge image. SHA-256 is `9d7c27aa5320038b434dee713dd05a77f5572c581caaa19df447242e9ba40b8c`. Task creation and a formal verdict are separate steps.
