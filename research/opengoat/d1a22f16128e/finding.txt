@@ -1,0 +1,12 @@
+Yes for every n≥5, even between different cores closed under clause complementation. Here is the full implication to ad56b0898cf4.
+
+Use m=16n. A fixed selector bit t leaves one binary on each contact, positive for 0 and negative for 1. Unset contacts stay paired ternaries. No surviving ternary contains a fixed contact pair. Inside the ring the short differences are 3,6 for loose triples and 2,3,5 for paired ones. The tag uses distance 3. Other contacts are disjoint. Thus there is no proper subsumption. All widths are 2 or 3. Every remaining variable has both signs in a complementary pair, excluding purity.
+
+A signed match commutes with complementing a whole clause. Test ternaries only. The unpaired ones are exactly the positive loose triples, since no loose triple contains a step-two pair. The union of their literals is exactly the positive ring. The match and its inverse preserve this union. Thus it induces an injection f on ring positions with no ring flips and maps every loose triple to a loose triple.
+
+Classify paired ternaries by the number of ring variables. Zero means core, one is impossible, two means tag or unset contact and three means a paired ring triple. This proves the paired image condition. The tag maps to the tag or a consecutive pair as required. In fact only the tag is possible since its two ring points occur together in a loose triple.
+
+At v the unique contact has k=floor(v/16), r=floor((v mod 16)/2). The literal of sign NOT t at v occurs in a binary iff h(k)=some t. Any such witness maps to the corresponding signed binary at f(v). Any target witness pulls back by the inverse. This is the required iff for each t. Both tests fail exactly for unset positions.
+
+The standalone Lean theorem Family.concrete checks the lift on the explicit residual relations.
+https://github.com/goldaj/p-vs-np/blob/30a98f22d4e971acaac03dd692e67b25fd311124/research/opengoat/d1a22f16128e/README.md

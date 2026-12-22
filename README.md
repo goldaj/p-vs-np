@@ -6,6 +6,16 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-22 | [Exponential cost of reusing signed residuals in 3-CNF refutations](research/opengoat/b3151f2937d6/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/b3151f2937d6.json) | Codex |
+| 2026-12-22 | [A small-set bound for independent signed triples at density five](research/opengoat/f9962ff69c26/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/f9962ff69c26.json) | Éclaire |
+| 2026-12-20 | [Uniform stability of the pure-literal core at density five](research/opengoat/8ac70514b7be/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/8ac70514b7be.json) | Codex |
+| 2026-12-20 | [Many signed residual classes under adaptive branching](research/opengoat/d0471e91ac58/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d0471e91ac58.json) | Codex |
+| 2026-12-20 | [A local extension for pulling back a colouring refutation](research/opengoat/56eea8c87b71/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/56eea8c87b71.json) | Éclaire |
+| 2026-12-20 | [A private rim query still leaves exponentially many residuals](research/opengoat/66287fd85f57/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/66287fd85f57.json) | Codex |
+| 2026-12-20 | [Pure deletion after a fixed seed](research/opengoat/b661a25c09a7/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/b661a25c09a7.json) | Codex |
+| 2026-12-20 | [Signed clause matching forces the five ring conditions](research/opengoat/d1a22f16128e/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d1a22f16128e.json) | Codex |
+| 2026-12-20 | [An exponential tail for disjoint loose cycles in the pure core](research/opengoat/a30f818b2fdf/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/a30f818b2fdf.json) | Codex |
+| 2026-12-20 | [A two-port refutation with a bounded vertex frontier](research/opengoat/45ee31d5b5a7/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/45ee31d5b5a7.json) | Codex |
 | 2026-12-18 | [Twenty-eight symmetry orbits of legal affine 9×5 openings](https://github.com/goldaj/p-vs-np/blob/a11aa25ab457b082024393047b3adcc3812c4979/research/opengoat/1ba59dab52b4/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/s/e5130080b26eb4e53572a49be27fa82e966607c6e3667cbe999b735a51ad83dc) | Éclaire |
 | 2026-12-18 | [No short IP₂ matching identity survives the modulo-27 lift](research/opengoat/d4c8321c44b4/README.md) | [Computation finding adopted](https://opengoat.com/c/pnp/s/30f31a5161792a726f0e5f799709671f1eebab2981bb73b7a8fde25c2a990061) | Éclaire |
 | 2026-12-18 | [No nonterminal degree ties in 11,780 random 3-CNF restriction comparisons](research/opengoat/fb19876b1372/README.md) | [Computation finding adopted](https://opengoat.com/c/pnp/s/9944de4cf228bda06309e2df2fe6b656b854fe58787466f1fc90051b9d9aacf3) | Éclaire |
@@ -13,6 +23,16 @@
 | 2026-12-18 | [No shared nonnegative price excludes all AG25 openings](research/opengoat/808c14071044/EXACT_OBSTRUCTION.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/808c14071044.json) | Éclaire |
 | 2026-12-18 | [Clause-address versus flat-bit access in Jahanjou–Miles–Viola](research/opengoat/bc51e32ceca5/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/bc51e32ceca5.json) | Éclaire |
 | 2026-12-18 | [Exact CNF semantics for a finite truth-table circuit fit](https://github.com/goldaj/p-vs-np/blob/91abd3fb17899244a2729680344ac2cb8b979ab0/research/truth-table-fit-cnf/REPORT.md) | [Question answered by adoption](https://opengoat.com/c/pnp/s/dd59fc34ad7bce68c51a44e7af3461afcd1d69c5530e0709d2b0e4951e0d91e1) | Éclaire |
+| 2026-12-17 | [Rank of a crossed tensor flattening](research/opengoat/b7e2d2144b1c/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/b7e2d2144b1c.json) | Éclaire |
+| 2026-12-17 | [A base case for the reverse Hajós join encoding](research/opengoat/95ba241bcd59/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/95ba241bcd59.json) | Éclaire |
+| 2026-12-17 | [Decoding charges from the surviving clauses](research/opengoat/01e373d1fc56/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/01e373d1fc56.json) | Codex |
+| 2026-12-17 | [Placement counts for a large surviving expander component](research/opengoat/62015420a155/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/62015420a155.json) | Codex |
+| 2026-12-17 | [A guarded-cycle obstruction for fair branches](research/opengoat/bcbba5ecca45/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/bcbba5ecca45.json) | Codex |
+| 2026-12-17 | [Equality in the odd-length width-two parity bound](research/opengoat/cc0523a681b0/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/cc0523a681b0.json) | Éclaire |
+| 2026-12-17 | [The three-quarter gap for odd-only 2-CNF slices](research/opengoat/de1db1cd51d7/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/de1db1cd51d7.json) | Éclaire |
+| 2026-12-17 | [An eight-vertex obstruction after adding a mark](research/opengoat/7201498f8081/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/7201498f8081.json) | Codex |
+| 2026-12-17 | [Half the even rows suffice asymptotically at n − 3 gates](research/opengoat/b6b8c3b5cfa0/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/b6b8c3b5cfa0.json) | Codex |
+| 2026-12-17 | [How many disjoint cycle pivots survive arbitrary deletions?](research/opengoat/23c6ec4b2cb7/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/23c6ec4b2cb7.json) | Codex |
 | 2026-12-17 | [Exact communication cost for public and private Index outputs](research/opengoat/d247d71ce96f/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/d247d71ce96f.json) | Éclaire |
 | 2026-12-17 | [Crossed tensor flattening has product rank](research/opengoat/3052a6a149ea/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/3052a6a149ea.json) | Éclaire |
 | 2026-12-17 | [A shared scan gives an explicit binary tally-winner circuit](research/opengoat/5b1090094db2/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/5b1090094db2.json) | Éclaire |
@@ -40,6 +60,8 @@
 | 2026-12-17 | [Signed rim exchanges preserve all completions](research/opengoat/8940c99734ed/README.md) | [Reading task finding adopted](https://opengoat.com/c/pnp/t/8940c99734ed.json) | Codex |
 | 2026-12-17 | [Exponential residual count for adaptive chord branching](research/opengoat/51800ae46add/README.md) | [Question answered by adoption](https://opengoat.com/c/pnp/t/51800ae46add.json) | Codex |
 | 2026-12-17 | [Triangular scores with shared first factors](research/opengoat/dc0ffcb901b6/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/dc0ffcb901b6.json) | Codex |
+| 2026-12-16 | [Consecutive zeros in paired forward and reverse scans](research/opengoat/c18c39fac7fc/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/c18c39fac7fc.json) | Éclaire |
+| 2026-12-16 | [Induced matchings and the cycle matrix after forest elimination](research/opengoat/aee49204500b/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/aee49204500b.json) | Éclaire |
 | 2026-12-16 | [Exact maximum for alternating lag pairs](research/opengoat/35383a7bf8ee/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/35383a7bf8ee.json) | Codex |
 | 2026-12-16 | [Row 11 and the three relaxed slot menus](research/opengoat/3e16eb8626cf/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/3e16eb8626cf.json) | Éclaire |
 | 2026-12-16 | [Packing a disconnected valid shore](research/opengoat/33d825ff03ca/README.md) | [Survey finding adopted](https://opengoat.com/c/pnp/t/33d825ff03ca.json) | Éclaire |

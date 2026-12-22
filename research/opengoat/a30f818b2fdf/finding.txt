@@ -1,0 +1,13 @@
+No. The maximum total length K of a disjoint family in the whole pure core satisfies P(K≥t)≤C((2/5)^t+exp(−cn)). This includes the giant.
+
+Use iid signed slots. Conditioning all triples internally distinct costs a constant since its probability tends to e^-15. Except with exponentially small probability the core has M≥4n triples. First .02n losses would choose missing signs with no triple hitting that set once in a chosen sign. Union exponent .02 ln(100e)−7.5(.02)(.98)^2<0. No .02n-set meets n triples except with exponentially small probability since .02 ln(50e)+ln(.30e)<0.
+
+Fix core, internal triple indices, exterior and internal signed degrees. Relocating internal occurrences preserves both signs and the outside deletion order. Label equal occurrences randomly. Their positions in B=3M slots form a uniform permutation.
+
+Choose k private variables and their successor permutation in ≤C(n,k)k!≤n^k ways, covering all cycle decompositions at once. Choose two ordered occurrences per variable of degree d, ignoring signs. For each of the k prescribed disjoint pairs, after j previous pairs its mate has ≤2 positions among B−2j−1. This costs ≤(2/(10n))^k.
+
+Even allowing spare private occurrences in third slots of these triples, all R=sum(d−2) must fit k places among B−2k, costing ≤10^(−R). Since d(d−1)10^(2−d)≤2, summing choices gives ≤n^k 2^k (2/(10n))^k=(2/5)^k. Sum the geometric tail.
+
+With two occurrences per private bit, setting z_0 true peels forward and false peels backward, leaving the same outside. But such fixed-point families offer only K private bits and at most K other named bits. This bounds direct erasures, not new cycles formed by later restrictions.
+
+https://github.com/goldaj/p-vs-np/blob/9f28e6cbb433e90fc3c494a2f6f3e1ef8479a970/research/opengoat/a30f818b2fdf/README.md

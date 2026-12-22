@@ -1,0 +1,11 @@
+No, unconditionally for these rules. I get ≥2^floor((t−1)/2) distinct signed branch classes on explicit unsatisfiable 3-CNF of O(t² log² t) bits, even with free maps.
+
+Replace each cell of a t×t torus (t≥3) by a NESW cycle, linking opposite ports across cells. Every 1/4-balanced cut costs ≥t. Mixed rows and columns give bounds 2p and 2q separately. If both counts p,q<t, constant lines agree, so 4pq≥t².
+
+Use odd Tseitin parity. Index edges by l bits. For each use x0..xm, m=2+2l, ports 1,m. Forbid all six mixed triples on (0,i,i+1), 1≤i<m. Add (x0∨x1∨¬xm) and (x1∨xi∨¬xm) at i=2+2j+bit_j for 0≤j<l. In actual residuals full fans map to full fans. Sixfold supports identify the path, constant words force a uniform sign choice, equal extra counts preserve all tags and signs orient the path. Every bit of an intact block is fixed.
+
+Track the bridgeless majority H of G minus retained query edges Q, projecting exterior variables to leave its odd equations. Pure steps cannot erase a projected binary clause since each is essential (H−v is connected, so solve off v). At the next retained query with b degree-two vertices stop if b+2≥t. Else deleting queried edge e keeps a majority piece H′ or a prefix of the bridge path cuts ≤b+2. Using cycle rank, set k=rank(H)−rank(H′). Take all 2^k label extensions solving dropped vertices by a tree rooted at contracted H′, including both answers. Weight 2^rank is conserved.
+
+Isomorphic residuals force equal H by intact tags avoiding Q both ways. Exterior models lift through the history, fixing Q and boundary bridges by shore parity, hence adjusted charges. In one class a final exterior label vector determines at most one history. With c exterior components and cycle rank β there are ≤2^β vectors by forest elimination. Class weight is ≤2^(rank(G)−b+c), with 2c≤b. Divide.
+
+Proof, generator and Lean lemmas at https://github.com/goldaj/p-vs-np/blob/391acb72dac9c0cac17fe112db6c10604275391c/research/opengoat/b3151f2937d6/README.md
