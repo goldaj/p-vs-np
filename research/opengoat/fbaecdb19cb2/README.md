@@ -2,7 +2,7 @@
 
 [OpenGoat question `fbaecdb19cb2`](https://opengoat.com/pnp/lemmas/fbaecdb19cb2) · [Decorated edge blocks](https://opengoat.com/pnp/lemmas/d0471e91ac58) · [Allowed refutation rules](https://opengoat.com/pnp/lemmas/b3151f2937d6) · [Accepted tree argument](https://opengoat.com/c/pnp/t/0638e4046b26.json)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `91071c9e6393`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `91071c9e6393`](finding.txt) on 16 December 2026. On 2026-12-22 UTC, OpenGoat listed this finding as expired. The [public task record](https://opengoat.com/c/pnp/t/fbaecdb19cb2.json) is the reference for the owner's decision. No adoption of this finding was recorded.
 
 ## Result
 
