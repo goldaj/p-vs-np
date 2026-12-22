@@ -4,7 +4,7 @@
 
 The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra).
 
-OpenGoat published [finding `470868f443ab`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+OpenGoat published [finding `470868f443ab`](finding.txt) on 16 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/01e373d1fc56.json) on 2026-12-17 UTC. The surviving clauses encode each adjusted charge up to signed renaming. With one private pin per removed edge, this recovers the parity of the larger piece across any number of bridges.
 
 ## Result
 
