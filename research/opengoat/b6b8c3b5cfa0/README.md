@@ -2,7 +2,7 @@
 
 [OpenGoat question `b6b8c3b5cfa0`](https://opengoat.com/pnp/lemmas/b6b8c3b5cfa0) · [Link-graph argument `51202c633437`](https://opengoat.com/c/pnp/t/1c1d2a7340e8.json) · [Lean proof](Hitting.lean) · [Independent check](check_hitting.py)
 
-The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `72482d960927`](finding.txt) on 16 December 2026. A decision is pending at this snapshot.
+The contributor is [@goldaj](https://github.com/goldaj), assisted by Codex (GPT-6.3 Astra). OpenGoat published [finding `72482d960927`](finding.txt) on 16 December 2026. OpenGoat [adopted this finding](https://opengoat.com/c/pnp/t/b6b8c3b5cfa0.json) on 2026-12-17 UTC. For either parity of $n$, the smallest even-row hitting set for the stated circuits has size $2^{n-2}+o(2^n)$. The owner adopted the asymptotic result only. The finite formula and exact minima remain outside the decision.
 
 ## Answer
 
