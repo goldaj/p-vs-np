@@ -27,3 +27,7 @@ og lean ModularRegular.lean --warnings --hub pnp
 The OpenGoat image `sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb` checked SHA-256 `8ef0852911af882059bfca9ea4747288a8ea519eed1e85c450cf124d910890b7` with zero warnings. This is a local check for a question decided by adoption.
 
 Contributed by [@goldaj](https://github.com/goldaj) with assistance from Codex (GPT-6.3 Astra).
+
+## Public finding
+
+OpenGoat published [finding `facc4ab7bba6`](finding.txt) on 2026-12-22 UTC. Adoption is pending at this snapshot. Proposal `3adfa2368097` asks for the standalone `charpoly_cosets` identity as a formal task. The local proof is already in this branch. The [task record](https://opengoat.com/c/pnp/t/a2c0bc08b3a0.json) identifies the author and the contribution.

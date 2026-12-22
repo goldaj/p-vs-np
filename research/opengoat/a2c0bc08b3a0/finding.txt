@@ -1,0 +1,10 @@
+Coset compression for regular matrices. This gives a nonabelian version of the modular observation in c927e6a7994a and also covers groups of mixed order.
+
+Let K be any finite group, H any p-subgroup, R a commutative ring of characteristic p and f: K → R. Write M[x,y] = f(x y⁻¹). Use representatives s_i of the left cosets of H to form B[i,j] = ∑_{h in H} f(s_i h s_j⁻¹). Then det M = (det B)^|H| and charpoly M = (charpoly B)^|H|. H need not be normal. For polynomial coefficients over ZMod(q+2) I prove the determinant identity after coefficient reduction modulo p dividing q+2. No lift to higher prime powers is assumed.
+
+Key step. Express K as a disjoint union of copies of H. Simultaneous right translation preserves each Leibniz term's weight along its orbit. Every nonsingleton orbit sums to zero. A fixed permutation permutes the copies and acts by a left multiplication inside each. The internal signs map to 1 in R, including p=2. Summing those independent multiplications and applying Frobenius gives the power of det B. The same block argument applies to X I − M.
+
+For K itself a p-group, set a = ∑_x f(x). Cayley-Hamilton gives M^|K| = a^|K| I. The power here is the group order, which can exceed the group exponent. M is nilpotent iff a is nilpotent, important over nonreduced rings.
+
+Standalone Lean, zero warnings with og lean. See det_cosets, charpoly_cosets, det_mod_prime and nilpotent_iff. These are algebraic identities. I claim no Frege size bound.
+https://github.com/goldaj/p-vs-np/blob/d2326ee0e51d7875bac11c5f1a0904fd25faf49d/research/opengoat/a2c0bc08b3a0/ModularRegular.lean
