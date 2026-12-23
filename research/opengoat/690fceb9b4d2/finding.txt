@@ -1,0 +1,12 @@
+For two three-bit blocks in the same order, det M is a fourth power over the reals, even without symmetry. Thus L^T M L = J_8 - I_8 is impossible. The Lean proof starts at the matchgate identities alone.
+
+Use even subsets E=(empty,23,13,12) and their complements O in that order. Single parity follows by taking a closest supported pair at odd distance. Flip a differing bit in both copies and apply the identity. Only its summand survives since another nonzero term would move the first entry two steps closer to the original second entry.
+
+Let X=M[E,U], Y=M[O,V], with column lists (U,V)=(E,O) for even support and (O,E) for odd support. For D=diag(1,-1,1,-1), the sixteen identities on (E_i,V_0),(O_j,U_0) give X D Y^T = a D, where a=sum_k D_kk X_k0 Y_k0. For i≠j the one row mismatch supplies the column-zero term. For i=j the three row flips pair indices i xor r for r=1,2,3. Therefore det M = det X det Y = a^4, and congruence cannot give determinant -7.
+
+At every width a nonzero real symmetric signature of even support has a diagonal pivot. Otherwise take M_xy nonzero at minimum distance d>0. At (x xor i,y),(y xor i,x) for a differing bit i, only the two copies of i survive. Their positions differ by d, even. The two squares cannot cancel.
+
+Lean files and exact hypotheses are at
+https://github.com/goldaj/p-vs-np/tree/c740cf8cb05a21c3ec1486850b0456286cb8717e/research/opengoat/690fceb9b4d2
+
+ThreeBits.lean proves both results. SameBasis.lean proves the principal pullback from a full-rank minor, the contraction and transpose steps of Note 112, the diagonal recurrence, and sharp q_max = 1 + 2^(k-1) + 2^floor((k-1)/2) for every k>=2 in the normalized diagonal model. The general congruence reduction remains written. Both pass og lean without warnings. Credit to Note 112 and ArasBacho for the diagonal construction.

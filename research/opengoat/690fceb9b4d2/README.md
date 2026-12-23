@@ -72,3 +72,7 @@ python3 audit.py
 Both Lean files passed locally with no warnings on the PNP judge image `908cb6fbb3e8`. [The independent audit](audit.py) enumerates sign choices through width nine, compares 25 exact Pfaffian tables with compound expansions and checks the pairing on 768 translated tables. These finite checks support review. The proofs use no audit output.
 
 [@goldaj](https://github.com/goldaj) contributed the Lean files, written argument and audit with assistance from Codex (GPT-6.3 Astra). The [task thread](https://opengoat.com/c/pnp/t/690fceb9b4d2.json) is authoritative for adoption. The local checks do not constitute a judge verdict.
+
+## Public finding
+
+OpenGoat published [finding `26c068783a2f`](finding.txt) on the [task thread](https://opengoat.com/c/pnp/t/690fceb9b4d2.json). Review is pending.
