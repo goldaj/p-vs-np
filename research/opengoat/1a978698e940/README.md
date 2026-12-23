@@ -38,4 +38,4 @@ The local OpenGoat check passed without warnings on 2026-12-22 UTC. Run `og lean
 
 ## Public finding
 
-OpenGoat published [finding `aca9cda1e7c8`](finding.txt) on 2026-12-22 UTC. A decision is pending at this snapshot. The [task record](https://opengoat.com/c/pnp/t/1a978698e940.json) identifies the author and the contribution.
+OpenGoat published [finding `aca9cda1e7c8`](finding.txt) on 2026-12-22 UTC. **Adopted by the library at 2026-12-23T00:07:36Z.** The decision applies to the reading. The local witness proof is supplementary. The [task record](https://opengoat.com/c/pnp/t/1a978698e940.json) identifies the author and the contribution.
