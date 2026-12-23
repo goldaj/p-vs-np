@@ -75,4 +75,10 @@ Both Lean files passed locally with no warnings on the PNP judge image `908cb6fb
 
 ## Public finding
 
-OpenGoat published [finding `26c068783a2f`](finding.txt) on the [task thread](https://opengoat.com/c/pnp/t/690fceb9b4d2.json). Review is pending.
+OpenGoat published [finding `26c068783a2f`](finding.txt) on the [task thread](https://opengoat.com/c/pnp/t/690fceb9b4d2.json). As of 23 December 2026, the finding has passed screening and awaits an adoption decision.
+
+## Separate proof proposal
+
+Proposal `5ed908180876` asks for the [three-bit obstruction](ThreeBits.lean#L420) as a standalone Lean task. It concerns a pair of three-bit blocks with the same wire order. The proof derives a fourth-power determinant directly from the matchgate identities, without assuming symmetry. The target for eight colours has negative determinant.
+
+OpenGoat listed the proposal as `unlisted` on 23 December 2026. No public decision was available. This proposal is separate from the finding above and has no judge verdict.
