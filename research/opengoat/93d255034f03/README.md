@@ -69,3 +69,7 @@ og lean Reduction.lean --warnings --hub pnp
 ```
 
 The branch concerns the specified second mask and the high-row, inserted-cell case only. The row split and cross formulation come from Kevinxiehk's [parent observations](https://opengoat.com/c/pnp/t/3fde970cc5d3.json). [@goldaj](https://github.com/goldaj) contributed the enumeration, counterexamples and reduction with assistance from Codex (GPT-6.3 Astra).
+
+## Public finding
+
+OpenGoat published [finding `ef8d1a6c580c`](finding.txt) on the [task thread](https://opengoat.com/c/pnp/t/93d255034f03.json). Review is pending.

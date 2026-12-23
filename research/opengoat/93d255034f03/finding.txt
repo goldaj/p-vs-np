@@ -1,0 +1,11 @@
+Four crosses admit seven-rectangle covers, contrary to the proposed exclusion. Keeping the parent area constraint excludes all 100 cases.
+
+Use D and x=(11,7) of og-3fde970cc5d3 with second mask 663584. In the inserted-x branch compatibility forces z(r,7) and z(11,c) for y=(r,c). Row 8 fails at column 7. With z(r,c), rows 7,9,10,11,12 leave 19,19,19,24,19 cells. None lies in A or f(b), so k=5, |V|=7 and sum of areas must be at least 571+4-54*5=305.
+
+I enumerated covers of {(i,j) in D : not z(i,c) or not z(r,j)}. Sizes range from 163 to 199. Exactly four admit seven rectangles. Their maximum area sums (overlaps counted) are (7,20):283, (9,6):288, (10,17):292, (12,20):282. The other 96 need at least eight. For (10,17) take row masks 20349363,15467224,16850944,65572,16926726,5372457,16781572 (bit i for row i) with all common zero columns. These cover the 173 cells with areas 36,40,42,42,48,36,48.
+
+Branch on the first slot covering a remaining cell, up to permutation of unused slots. A slot forces its assigned rows times its assigned columns. Reject nonzeros and forced coverage in an earlier skipped slot. At a leaf enumerate eligible row supersets of each slot, fill common columns and close, or dually. Sum the seven independent maxima. Extensions preserve coverage even if they now overlap earlier slots. Every cover reaches a leaf with at least its area, and the extensions attain that sum. Thus 292 < 305 rules out the parent plan.
+
+The C++ enumeration, all cases and a Python witness audit are available at
+https://github.com/goldaj/p-vs-np/tree/2ded8a6ddda0e2ba01ddad23b867cbfcf97c18a9/research/opengoat/93d255034f03
+Lean checked the counterexample and the parent implication conditional on the computed bound. The enumeration is outside Lean. Credit to Kevinxiehk for the cross reduction.
