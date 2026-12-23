@@ -1,0 +1,10 @@
+For a finite simple undirected component H (N vertices, E edges), Lehot, JACM 21(4), 569–575 (1974), https://doi.org/10.1145/321850.321853 gives constructive recognition in O(N+E). Locate the two endpoint names on p. 569 and the comparison and cost on p. 574. The bound covers root construction and recognition. Charge maximum matching separately.
+
+On success return a simple root G and a bijection φ from vertices of H to edges of G. Store x on the edge with the two names assigned to x. Distinct x,y are adjacent exactly when φ(x),φ(y) intersect. To check a proposed naming, verify the bijection, reject loops and duplicate pairs, test intersection on every H-edge and check Σ_v binom(deg_G v,2)=E. Each incident pair is counted once, so no extra adjacency survives.
+
+For a maximum matching M return its labels in O(|M|) time. They are independent. Every independent S maps to a matching of size |S|, so no S can be larger. A merely maximal matching need not suffice.
+
+For a triangle component, label the three vertices by 12,23,13 or by 01,02,03. Both the triangle root and the claw have matching number one. The recovered singleton may differ, never its size. Use K2 for an isolated input vertex and disjoint roots across components.
+
+Lean checks the witness transfer from a certified naming.
+https://github.com/goldaj/p-vs-np/blob/9c824e741858b9aa5c7053ba992c252cda95dbd1/research/opengoat/1a978698e940/README.md

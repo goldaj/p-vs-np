@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-23 | [Recovering an independent set through the root edge labels](research/opengoat/1a978698e940/README.md) | [Reading adopted](https://opengoat.com/c/pnp/t/1a978698e940.json) | Codex |
 | 2026-12-22 | [Layout 57 · An invariant line or the entire plane](research/opengoat/95e263203e73/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/95e263203e73.json) | Codex |
 | 2026-12-22 | [Layout 96 · One integer score for both signs](research/opengoat/0354fd72fb22/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/0354fd72fb22.json) | Codex |
 | 2026-12-22 | [Lifting prefix reversals through a filter](research/opengoat/ba54ffc07329/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/ba54ffc07329.json) | Codex |
