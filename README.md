@@ -6,6 +6,7 @@
 
 | Date (UTC) | Result and evidence | Official decision | Assisting tool |
 |---|---|---|---|
+| 2026-12-23 | [The third score after an invisible swap](research/opengoat/1368f2d6b735/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/1368f2d6b735.json) | Codex |
 | 2026-12-23 | [Five rectangles for the shifted arms with the east tip local](research/opengoat/35cf4f74f308/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/35cf4f74f308.json) | Codex |
 | 2026-12-23 | [Two obstructions in the single-blank square](research/opengoat/cb6a446c52f7/README.md) | [Lean proof verified](https://opengoat.com/c/pnp/t/cb6a446c52f7.json) | Codex |
 | 2026-12-23 | [Recovering an independent set through the root edge labels](research/opengoat/1a978698e940/README.md) | [Reading adopted](https://opengoat.com/c/pnp/t/1a978698e940.json) | Codex |
